@@ -17,6 +17,16 @@ class Setting extends Model
 
     protected $fillable = ['key', 'value', 'group', 'type'];
 
+    public const MEMO = 'mavyn.settings';
+
+    /** Drop the per-request copy; called whenever the shared all_settings cache key is forgotten. */
+    public static function forgetMemo(): void
+    {
+        if (app()->bound('request')) {
+            app('request')->attributes->remove(self::MEMO);
+        }
+    }
+
     public function save(array $options = [])
     {
         $pricing = app(PricingService::class);
@@ -50,11 +60,19 @@ class Setting extends Model
      */
     protected static function allCached(): array
     {
-        return Cache::rememberForever('all_settings', function () {
+        // Pages call setting() dozens of times; read the cache store once per request.
+        $request = app()->bound('request') ? app('request') : null;
+        if ($request && is_array($memo = $request->attributes->get(self::MEMO))) {
+            return $memo;
+        }
+        $settings = Cache::rememberForever('all_settings', function () {
             return static::all()->mapWithKeys(fn ($s) => [
                 $s->key => ['value' => $s->value, 'type' => $s->type],
             ])->toArray();
         });
+        $request?->attributes->set(self::MEMO, $settings);
+
+        return $settings;
     }
 
     /**

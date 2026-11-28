@@ -31,7 +31,11 @@ use App\Services\Themes\ProductPresentation;
 use App\Services\Themes\ThemeRuntime;
 use App\Services\Themes\ThemeViewFinder;
 use Illuminate\Database\Eloquent\Relations\Relation;
+use Illuminate\Cache\Events\CacheFlushed;
+use Illuminate\Cache\Events\KeyForgotten;
+use Illuminate\Cache\Events\KeyWritten;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
@@ -71,6 +75,11 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        // Keep the per-request settings copy in step with the shared cache key.
+        Event::listen(KeyForgotten::class, fn (KeyForgotten $event) => $event->key === 'all_settings' && Setting::forgetMemo());
+        Event::listen(KeyWritten::class, fn (KeyWritten $event) => $event->key === 'all_settings' && Setting::forgetMemo());
+        Event::listen(CacheFlushed::class, fn () => Setting::forgetMemo());
+
         if (! ($this->app->runningInConsole() && in_array('platform:extensions:build', $_SERVER['argv'] ?? [], true))) {
             $catalogs = app(InstalledPluginCatalog::class);
             foreach ($catalogs->load()->all() as $package) {

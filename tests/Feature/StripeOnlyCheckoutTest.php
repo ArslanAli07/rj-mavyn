@@ -90,7 +90,7 @@ class StripeOnlyCheckoutTest extends TestCase
 
         $page = $this->get(route('checkout.index'))->assertOk();
         $page->assertSee('id="shipping-section"', false)->assertSee('Ships after production');
-        $this->assertMatchesRegularExpression('/<section class="ck-section" id="shipping-section"\s+hidden\s*>/', $page->getContent());
+        $this->assertMatchesRegularExpression('/<fieldset class="ck-step" id="shipping-section"\s+hidden\s*>/', $page->getContent());
         $this->get(route('cart.index'))->assertOk()->assertDontSee('Depends on location');
     }
 

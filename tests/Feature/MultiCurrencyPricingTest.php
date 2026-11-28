@@ -342,8 +342,8 @@ class MultiCurrencyPricingTest extends TestCase
     public function test_bundled_checkout_renders_the_server_review_workflow(): void
     {
         $this->checkout();
-        $this->get(route('checkout.index'))->assertOk()->assertSee('Review final total')->assertSee('Confirm reviewed order')
-            ->assertSee('name="review_token"', false)->assertSee('Review the total above, then confirm your order.');
+        $this->get(route('checkout.index'))->assertOk()->assertSee('Review final total')->assertSee('Confirm order')
+            ->assertSee('name="review_token"', false)->assertSee('name="accept_terms"', false)->assertSee('Your final total is ready.');
     }
 
     public function test_every_bundled_template_compiles_with_the_current_core(): void

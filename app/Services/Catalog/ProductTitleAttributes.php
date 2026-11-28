@@ -126,7 +126,8 @@ final class ProductTitleAttributes
             return;
         }
 
-        $rows = (clone $query)->select('id', 'title')->get();
+        // Ids and titles only: the cloned query must not hydrate every product or run the listing's eager loads.
+        $rows = (clone $query)->setEagerLoads([])->select('id', 'title')->toBase()->get();
 
         $ids = $rows
             ->filter(fn ($product) => self::matches($product->title, $color, $gender))

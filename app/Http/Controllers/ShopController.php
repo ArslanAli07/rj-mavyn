@@ -89,9 +89,18 @@ class ShopController extends Controller
     /** Colour + gender choices across the active catalogue, from titles. */
     private function facets(): array
     {
-        $titles = Product::active()->get('title')->pluck('title');
+        // Scanning every title is the slowest part of the shop page; it only changes with the catalogue, so the
+        // cache key follows the active product count and latest edit (imports that bypass models included).
+        $stamp = Product::active()->toBase()->selectRaw('count(*) as total, max(updated_at) as touched')->first();
+        $key = 'shop_title_facets:'.md5(($stamp->total ?? 0).'|'.($stamp->touched ?? ''));
 
-        return [ProductTitleAttributes::colors($titles), ProductTitleAttributes::genders($titles)];
+        [$colors, $genders] = Cache::remember($key, 86400, function () {
+            $titles = Product::active()->toBase()->pluck('title');
+
+            return [ProductTitleAttributes::colors($titles)->values()->all(), ProductTitleAttributes::genders($titles)->values()->all()];
+        });
+
+        return [collect($colors), collect($genders)];
     }
 
     /** Colour requested by the shopper, only if the store carries it. */

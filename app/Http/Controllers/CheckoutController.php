@@ -37,7 +37,7 @@ class CheckoutController extends Controller
             if ($order) {
                 session(['placed_order_id' => $order->id]);
 
-                return redirect()->route(app(PaymentService::class)->forOrder($order->id) ? 'payments.show' : ($order->payment_method === 'cod' ? 'checkout.success' : 'checkout.payment-instructions'), $order);
+                return redirect()->to($this->continuationUrl($order));
             }
 
             return redirect()->route('cart.index')->with('error', 'Your cart is empty.');
@@ -131,8 +131,8 @@ class CheckoutController extends Controller
                 'replayed' => $placement->replayed,
                 'tracking_url' => route('orders.track-guest', $order->tracking_token),
                 'payment_action' => app(PaymentService::class)->checkoutAction($order),
-                // Where a non-gateway order continues: COD confirmation, or manual payment instructions.
-                'next_url' => $order->payment_method === 'cod' ? route('checkout.success', $order->id) : route('checkout.payment-instructions', $order->id),
+                // Where the order continues when no payment step is pending (e.g. a replay after a card payment succeeded).
+                'next_url' => $this->continuationUrl($order),
             ]);
         }
 
@@ -152,6 +152,10 @@ class CheckoutController extends Controller
     public function paymentInstructions(Order $order): View|RedirectResponse
     {
         $this->access->authorizeCustomer($order);
+        // Card-gateway orders have no manual instructions: their status (paid or pending) lives on the payment page.
+        if ($order->usesPaymentGateway() || app(PaymentService::class)->forOrder($order->id)) {
+            return redirect()->route('payments.show', $order);
+        }
 
         $snapshot = $order->payment_instructions_snapshot;
         $paymentInstructions = $snapshot ? new PaymentInstructions($snapshot['label'], $snapshot['instructions'], $snapshot['requires_receipt']) : $this->payments->historical($order->payment_method);
@@ -164,6 +168,16 @@ class CheckoutController extends Controller
         $this->access->authorizeCustomer($order);
 
         return view('pages.order-success', compact('order'));
+    }
+
+    /** Gateway orders → payment/thank-you page; COD → confirmation; manual methods → payment instructions. */
+    private function continuationUrl(Order $order): string
+    {
+        if ($order->usesPaymentGateway() || app(PaymentService::class)->forOrder($order->id)) {
+            return route('payments.show', $order->id);
+        }
+
+        return $order->payment_method === 'cod' ? route('checkout.success', $order->id) : route('checkout.payment-instructions', $order->id);
     }
 
     /** Without fulfillment plugins there is nothing to choose, so the single built-in option applies. */

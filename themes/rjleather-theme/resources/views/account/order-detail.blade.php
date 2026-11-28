@@ -22,7 +22,7 @@
                         <div class="rj-panel__head">
                             <h2>Order #{{ $order->order_number }}</h2>
                             <div style="display:flex;align-items:center;gap:16px">
-                                @if($order->payment_method !== 'cod' && $order->status === 'pending')
+                                @if($order->needsManualPaymentInstructions())
                                     <a class="rj-textlink" style="font-size:10px" href="{{ route('checkout.payment-instructions', $order->id) }}">Payment instructions</a>
                                 @endif
                                 <span class="rj-chip {{ $order->status === 'cancelled' ? 'rj-chip--danger' : 'rj-chip--accent' }}">{{ str_replace('_', ' ', $order->status) }}</span>

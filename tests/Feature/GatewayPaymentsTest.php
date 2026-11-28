@@ -103,6 +103,21 @@ class GatewayPaymentsTest extends TestCase
         }
     }
 
+    public function test_paid_gateway_orders_never_route_customers_to_manual_payment_instructions(): void
+    {
+        [$order, $id, $input] = $this->place();
+        app(Payments::class)->apply('test.gateway.card', $this->verifiedResult($id, 'paid', 'paid-event'));
+        $this->assertSame('pending', $order->fresh()->status);
+
+        $this->postJson(route('checkout.place-order'), $this->withHoneypot($input))->assertOk()
+            ->assertJsonPath('replayed', true)->assertJsonPath('payment_action', null)
+            ->assertJsonPath('next_url', route('payments.show', $order->id));
+        $this->get(route('checkout.payment-instructions', $order))->assertRedirect(route('payments.show', $order));
+        $this->get(route('checkout.index'))->assertRedirect(route('payments.show', $order));
+        $this->get(route('payments.show', $order))->assertOk()->assertSee('Thank you, your order is confirmed')->assertDontSee('Continue payment');
+        $this->get(route('orders.track-guest', $order->tracking_token))->assertOk()->assertDontSee('Payment Instructions');
+    }
+
     public function test_order_commit_records_intent_without_gateway_calls_and_start_is_owned(): void
     {
         [$order, $id] = $this->place();

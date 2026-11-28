@@ -155,6 +155,19 @@ class Order extends Model
         return $this->shipping_snapshot['label'] ?? ($this->delivery_area ?: null);
     }
 
+    /** Paid by a card gateway (e.g. Stripe), so manual payment instructions never apply. */
+    public function usesPaymentGateway(): bool
+    {
+        return (bool) ($this->payment_instructions_snapshot['gateway'] ?? false);
+    }
+
+    /** Manual (bank transfer / wallet) orders still awaiting payment get the instructions link. */
+    public function needsManualPaymentInstructions(): bool
+    {
+        return $this->payment_method !== 'cod' && ! $this->usesPaymentGateway()
+            && $this->status === 'pending' && ! in_array($this->payment_status, ['paid', 'refunded'], true);
+    }
+
     public function getPaymentMethodLabelAttribute(): string
     {
         return $this->payment_instructions_snapshot['label'] ?? self::PAYMENT_METHODS[$this->payment_method] ?? $this->payment_method;

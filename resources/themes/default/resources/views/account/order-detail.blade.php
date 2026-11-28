@@ -57,7 +57,7 @@
                             <span class="status-{{ $order->status }} uppercase text-xs px-3 py-1 rounded-full font-bold">
                                 {{ str_replace('_', ' ', $order->status) }}
                             </span>
-                            @if($order->payment_method !== 'cod' && $order->status === 'pending')
+                            @if($order->needsManualPaymentInstructions())
                                 <a href="{{ route('checkout.payment-instructions', $order->id) }}" class="text-xs font-semibold text-primary-600 hover:underline">
                                     View Payment Instructions →
                                 </a>

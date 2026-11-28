@@ -5,8 +5,11 @@ namespace App\Services\Seo;
 use App\Models\Category;
 use App\Models\Post;
 use App\Models\Product;
+use App\Http\Controllers\GuideController;
 use App\Services\Catalog\CategoryTree;
 use App\Services\Pricing\PricingService;
+use App\Services\ShippingService;
+use App\Support\Countries;
 use Illuminate\Support\Collection;
 use Illuminate\Support\HtmlString;
 
@@ -20,6 +23,8 @@ use Illuminate\Support\HtmlString;
  */
 final class StructuredDataService
 {
+    private ?array $merchantPolicies = null;
+
     public function __construct(
         private readonly PricingService $pricing,
         private readonly CategoryTree $tree,
@@ -187,6 +192,8 @@ final class StructuredDataService
             ];
         }
 
+        $offer += $this->merchantPolicies();
+
         $description = trim(strip_tags((string) ($product->meta_description ?: $product->short_description ?: $product->title)));
 
         return [
@@ -198,6 +205,65 @@ final class StructuredDataService
             'brand' => ['@type' => 'Brand', 'name' => $storeName],
             'offers' => $offer,
         ];
+    }
+
+    /**
+     * Shipping and returns for Google merchant listings, built from the same facts the storefront shows
+     * (How It Works guide settings and checkout fees), so search results never promise something checkout doesn't.
+     */
+    private function merchantPolicies(): array
+    {
+        if ($this->merchantPolicies !== null) {
+            return $this->merchantPolicies;
+        }
+        $facts = GuideController::facts();
+        $countries = array_keys(Countries::NAMES);
+        $policies = [];
+
+        // Only the built-in dispatch has a known, fixed rate (free); plugin rates depend on the address.
+        if (app(ShippingService::class)->usesBuiltInDispatch()) {
+            $shipping = [
+                '@type' => 'OfferShippingDetails',
+                'shippingRate' => ['@type' => 'MonetaryAmount', 'value' => 0, 'currency' => $this->pricing->context()->currency],
+                'shippingDestination' => ['@type' => 'DefinedRegion', 'addressCountry' => $countries],
+            ];
+            $handling = self::businessDays((string) ($facts['ways']['standard']['lead_time'] ?? ''));
+            $transit = self::businessDays((string) ($facts['delivery_time'] ?? ''));
+            if ($handling && $transit) {
+                $shipping['deliveryTime'] = [
+                    '@type' => 'ShippingDeliveryTime',
+                    'handlingTime' => ['@type' => 'QuantitativeValue', 'minValue' => $handling[0], 'maxValue' => $handling[1], 'unitCode' => 'DAY'],
+                    'transitTime' => ['@type' => 'QuantitativeValue', 'minValue' => $transit[0], 'maxValue' => $transit[1], 'unitCode' => 'DAY'],
+                ];
+            }
+            $policies['shippingDetails'] = $shipping;
+        }
+
+        $days = (int) ($facts['fit_window_days'] ?? 0);
+        $policies['hasMerchantReturnPolicy'] = [
+            '@type' => 'MerchantReturnPolicy',
+            'applicableCountry' => $countries,
+            'url' => route('returns'),
+        ] + ($days > 0 ? [
+            'returnPolicyCategory' => 'https://schema.org/MerchantReturnFiniteReturnWindow',
+            'merchantReturnDays' => $days,
+            'returnMethod' => 'https://schema.org/ReturnByMail',
+        ] : ['returnPolicyCategory' => 'https://schema.org/MerchantReturnNotPermitted']);
+
+        return $this->merchantPolicies = $policies;
+    }
+
+    /** "10–15 working days" → [10, 15]; "3–4 weeks" → [15, 20]; single values give [n, n]. */
+    public static function businessDays(string $text): ?array
+    {
+        if (! preg_match('/(\d+)\s*(?:[–—-]|to)?\s*(\d+)?\s*(working days|business days|days|weeks?)/iu', $text, $m)) {
+            return null;
+        }
+        $factor = str_starts_with(strtolower($m[3]), 'week') ? 5 : 1;
+        $min = (int) $m[1] * $factor;
+        $max = (int) (($m[2] ?? '') !== '' ? $m[2] : $m[1]) * $factor;
+
+        return $min <= $max ? [$min, $max] : null;
     }
 
     /**

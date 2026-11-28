@@ -16,6 +16,9 @@ final class PluginRuntime
 {
     private ?int $revision = null;
 
+    /** The request whose revision check already ran, so reads outside transactions don't repeat it. */
+    private ?int $verifiedFor = null;
+
     private HookBus $hooks;
 
     private ProviderRegistry $providers;
@@ -26,6 +29,12 @@ final class PluginRuntime
 
     public function refresh(): void
     {
+        // PricingContext locks extension_runtime for the whole HTTP request, so its revision cannot change under us;
+        // changes made by this request call forget(). Long-running console processes keep re-checking.
+        $request = app()->bound('request') && (! app()->runningInConsole() || app()->runningUnitTests()) ? spl_object_id(app('request')) : null;
+        if ($this->revision !== null && $request !== null && $this->verifiedFor === $request) {
+            return;
+        }
         $hasState = Schema::hasTable('extension_runtime');
         DB::transaction(function () use ($hasState) {
             app(PricingService::class)->lock();
@@ -63,6 +72,7 @@ final class PluginRuntime
             $this->contexts = $contexts;
             $this->revision = $revision;
         });
+        $this->verifiedFor = $request;
     }
 
     public function hooks(): HookBus
@@ -106,5 +116,6 @@ final class PluginRuntime
     public function forget(): void
     {
         $this->revision = null;
+        $this->verifiedFor = null;
     }
 }

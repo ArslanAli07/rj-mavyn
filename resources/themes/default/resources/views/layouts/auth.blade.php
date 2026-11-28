@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <link rel="icon" href="{{ store_media_url('site_favicon', asset('assets/favicon-32x32.png')) }}">
+    <link rel="icon" href="{{ store_media_url('site_favicon', asset('assets/favicon-32x32.png?v=rj-20261128')) }}">
 
     <title>{{ $title ?? 'Welcome' }} — {{ setting('site_name', config('site.name', 'Store')) }}</title>
 

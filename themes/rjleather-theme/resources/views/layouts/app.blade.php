@@ -67,6 +67,7 @@
     <link rel="sitemap" href="{{ url('sitemap.xml') }}" type="application/xml">
     {!! seo_schema(app(\App\Services\Seo\StructuredDataService::class)->websiteGraph()) !!}
     <link rel="icon" href="{{ store_media_url('site_favicon', theme_asset('images/favicon.svg')) }}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('apple-touch-icon.png?v=rj-20261128') }}">
     @foreach($theme['assets']['styles'] as $url)
         <link rel="stylesheet" href="{{ $url }}">
     @endforeach

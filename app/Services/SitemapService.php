@@ -36,6 +36,14 @@ class SitemapService
         $robots = $this->buildRobotsTxt();
         file_put_contents($this->robotsPath(), $robots);
 
+        // These files are served directly by the web server, which may run as
+        // a different user from the deployment shell (including under umask 077).
+        foreach ([$this->sitemapPath(), $this->robotsPath()] as $path) {
+            if (! chmod($path, 0644)) {
+                throw new \RuntimeException('Could not make generated SEO file publicly readable: '.$path);
+            }
+        }
+
         return [
             'sitemap' => $this->sitemapPath(),
             'robots' => $this->robotsPath(),

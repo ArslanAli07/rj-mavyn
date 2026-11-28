@@ -111,7 +111,7 @@ class Product extends Model
 
     public function getMainImageAssetIdAttribute(): ?int
     {
-        return $this->mainImageUsages()->value('media_asset_id');
+        return $this->slotUsages('catalog.product.main')->first()?->media_asset_id;
     }
 
     public function getAvailableForSaleAttribute(): bool
@@ -142,7 +142,7 @@ class Product extends Model
 
     public function getMainImageAltAttribute(): string
     {
-        $custom = $this->mainImageUsages()->with('asset')->first()?->asset?->alt_text;
+        $custom = $this->slotUsages('catalog.product.main')->first()?->asset?->alt_text;
         if (filled($custom)) {
             return $custom;
         }
@@ -251,7 +251,7 @@ class Product extends Model
     public function getMainImageUrlAttribute(): string
     {
         // Resolve current usages even when the product itself came from a page cache.
-        $asset = $this->mainImageUsages()->with('asset.media')->first()?->asset;
+        $asset = $this->slotUsages('catalog.product.main')->first()?->asset;
         if ($asset && $asset->status === 'active' && $asset->visibility === 'public' && $asset->getFirstMedia('original')) {
             return app(MediaLibraryService::class)->present($asset, 'product-card')['url'];
         }

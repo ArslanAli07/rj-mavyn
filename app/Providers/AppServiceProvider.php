@@ -57,6 +57,7 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind('view.finder', fn ($app) => new ThemeViewFinder($app['files'], $app['config']['view.paths']));
         $this->app->bind(SettingsStore::class, EloquentSettingsStore::class);
         $this->app->scoped(PluginRuntime::class);
+        $this->app->scoped(\App\Services\Media\LibraryMediaBatch::class);
         $this->app->scoped(LegacyCommerceSettings::class);
         $this->app->bind(DeliveryZoneStore::class, EloquentDeliveryZoneStore::class);
         // Share cart state within a request/job, never across long-lived worker lifecycles.

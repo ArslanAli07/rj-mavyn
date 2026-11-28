@@ -53,3 +53,6 @@ Thumbs.db
 /public/images/products
 # AI session work log (not for the repo)
 /WORKLOG.md
+# Generated per environment (absolute URLs from APP_URL); built by `php artisan sitemap:generate` or on first request.
+/public/robots.txt
+/public/sitemap.xml

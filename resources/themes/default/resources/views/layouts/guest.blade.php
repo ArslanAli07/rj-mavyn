@@ -14,6 +14,7 @@
     <style>[data-storefront-theme] { --color-primary: {{ $theme['settings']['accent_color'] }}; }</style>
     @foreach($theme['assets']['scripts'] as $url)<script type="module" src="{{ $url }}"></script>@endforeach
     @include('components.site-verification')
+    @include('components.clarity')
 </head>
 <body data-storefront-theme="{{ $theme['id'] }}" class="h-full font-sans antialiased text-espresso-900 flex items-center justify-center p-4 bg-gradient-luxury relative overflow-hidden">
 

@@ -80,6 +80,7 @@
     {{-- The accent var is forced to the brand ink so inherited pages stay neutral. --}}
     <style>[data-storefront-theme] { --yellow: #17120f; } [x-cloak] { display:none!important; }</style>
     @include('components.site-verification')
+    @include('components.clarity')
 </head>
 <body data-storefront-theme="{{ $theme['id'] }}" class="rj-storefront" data-customer-authenticated="{{ auth('web')->check() ? 'true' : 'false' }}" data-wishlist-count="{{ wishlist_count() }}" x-data="{}">
 <a class="skip-link" href="#main-content">Skip to main content</a>

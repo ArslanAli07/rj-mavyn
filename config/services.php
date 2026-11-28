@@ -28,6 +28,11 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
+    'clarity' => [
+        // Microsoft Clarity project ID; leave empty to disable the tracking snippet.
+        'project_id' => env('CLARITY_PROJECT_ID'),
+    ],
+
     'search_console' => [
         // Only the token from the HTML-tag method, e.g. "abc123..." from <meta name="google-site-verification" content="abc123...">.
         'google' => env('GOOGLE_SITE_VERIFICATION'),

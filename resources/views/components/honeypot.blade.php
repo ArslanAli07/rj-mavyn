@@ -1,4 +1,4 @@
-@props([])
+@props(['suffix' => ''])
 
 @php
     $nameField = config('honeypot.name_field', 'website');
@@ -12,10 +12,10 @@
     aria-hidden="true"
     style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;"
 >
-    <label for="{{ $nameField }}">Website</label>
+    <label for="{{ $nameField.$suffix }}">Website</label>
     <input
         type="text"
-        id="{{ $nameField }}"
+        id="{{ $nameField.$suffix }}"
         name="{{ $nameField }}"
         value=""
         tabindex="-1"

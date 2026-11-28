@@ -1,0 +1,1886 @@
+{
+    "A2-1930-Brown": {
+        "images": 6,
+        "category": "For Men/Jackets/Bomber"
+    },
+    "BLC-1004-EN": {
+        "images": 1,
+        "category": "For Men/Vests"
+    },
+    "BLC-1005-EN": {
+        "images": 1,
+        "category": "For Men/Vests"
+    },
+    "BLC-1006-EN": {
+        "images": 1,
+        "category": "For Men/Coats/Trench"
+    },
+    "BLC-1007-EN": {
+        "images": 1,
+        "category": "For Men/Coats/Blazers"
+    },
+    "BLC-1008-EN": {
+        "images": 1,
+        "category": "For Men/Chaps"
+    },
+    "BLC-1009-EN": {
+        "images": 1,
+        "category": "For Men/Chaps"
+    },
+    "BLC-1010": {
+        "images": 2,
+        "category": "For Men/Chaps"
+    },
+    "BLC-1010-EN": {
+        "images": 1,
+        "category": "For Men/Pants"
+    },
+    "BLC-1011": {
+        "images": 3,
+        "category": "For Men/Chaps"
+    },
+    "BLC-1012": {
+        "images": 2,
+        "category": "For Men/Chaps"
+    },
+    "BLC-1013": {
+        "images": 1,
+        "category": "For Men/Chaps"
+    },
+    "BLC-1014": {
+        "images": 2,
+        "category": "For Men/Chaps"
+    },
+    "BLC-1015": {
+        "images": 2,
+        "category": "For Men/Chaps"
+    },
+    "BLC-1016": {
+        "images": 2,
+        "category": "For Men/Chaps"
+    },
+    "BLC-1017": {
+        "images": 2,
+        "category": "For Women/Chaps"
+    },
+    "BLC-1018": {
+        "images": 2,
+        "category": "For Women/Chaps"
+    },
+    "BLCP-01-EN": {
+        "images": 2,
+        "category": "For Men/Pants"
+    },
+    "CBJ": {
+        "images": 1,
+        "category": "Customize/Fashion"
+    },
+    "CLB": {
+        "images": 1,
+        "category": "Customize/Fashion"
+    },
+    "CLC": {
+        "images": 1,
+        "category": "Customize/Fashion"
+    },
+    "CLG": {
+        "images": 1,
+        "category": "Customize/Fashion"
+    },
+    "CLJ": {
+        "images": 1,
+        "category": "Customize/Fashion"
+    },
+    "CLJ-1005-EN": {
+        "images": 4,
+        "category": "For Men/Movies Leather Jacket for Men/Captain America"
+    },
+    "CLJ-1010-EN": {
+        "images": 2,
+        "category": "For Men/Movies Leather Jacket for Men/Captain America"
+    },
+    "CLJ-1017-EN": {
+        "images": 3,
+        "category": "For Women/Movies Jackets"
+    },
+    "CLJ-1025-EN": {
+        "images": 5,
+        "category": "For Men/Movies Leather Jacket for Men/Michael Jackson"
+    },
+    "CLJ-1026-EN": {
+        "images": 4,
+        "category": "For Men/Movies Leather Jacket for Men/Michael Jackson"
+    },
+    "CLJ-1027-EN": {
+        "images": 5,
+        "category": "For Men/Movies Leather Jacket for Men/Michael Jackson"
+    },
+    "CLJ-1033-EN": {
+        "images": 2,
+        "category": "For Men/Movies Leather Jacket for Men/Wolverine"
+    },
+    "CLJ-1034-EN": {
+        "images": 2,
+        "category": "For Men/Movies Leather Jacket for Men/Wolverine"
+    },
+    "CLJ-1035-EN": {
+        "images": 3,
+        "category": "For Men/Movies Leather Jacket for Men/Wolverine"
+    },
+    "CLJ-1036-EN": {
+        "images": 3,
+        "category": "For Men/Movies Leather Jacket for Men/Wolverine"
+    },
+    "CLJ-1037-EN": {
+        "images": 2,
+        "category": "For Men/Movies Leather Jacket for Men/Wolverine"
+    },
+    "CLK": {
+        "images": 1,
+        "category": "Customize/Fashion"
+    },
+    "CLP": {
+        "images": 1,
+        "category": "Customize/Fashion"
+    },
+    "CLV": {
+        "images": 1,
+        "category": "Customize/Fashion"
+    },
+    "CTC": {
+        "images": 1,
+        "category": "Customize/Fashion"
+    },
+    "FLC-1463-EN": {
+        "images": 2,
+        "category": "For Women/Coats/Long"
+    },
+    "FLC-1464-EN": {
+        "images": 3,
+        "category": "For Women/Coats/Peacoats"
+    },
+    "FLG-1002-EN": {
+        "images": 2,
+        "category": "For Men/Gloves"
+    },
+    "FLG-1003-EN": {
+        "images": 2,
+        "category": "For Men/Gloves"
+    },
+    "FLG-1004-EN": {
+        "images": 2,
+        "category": "For Men/Gloves"
+    },
+    "FLG-1007-EN": {
+        "images": 3,
+        "category": "For Men/Gloves"
+    },
+    "FLG-1009-EN": {
+        "images": 1,
+        "category": "For Women/Gloves"
+    },
+    "FLG-1010-EN": {
+        "images": 2,
+        "category": "For Men/Gloves"
+    },
+    "FLG-1011-EN": {
+        "images": 2,
+        "category": "For Men/Gloves"
+    },
+    "FLG-1014-EN": {
+        "images": 3,
+        "category": "For Women/Gloves"
+    },
+    "FLG-1018-EN": {
+        "images": 4,
+        "category": "For Men/Gloves"
+    },
+    "FLG-1020-EN": {
+        "images": 3,
+        "category": "For Men/Gloves"
+    },
+    "FLG-1022-EN": {
+        "images": 2,
+        "category": "For Men/Gloves"
+    },
+    "FLG-1023-EN": {
+        "images": 2,
+        "category": "For Men/Gloves"
+    },
+    "FLG-1024-EN": {
+        "images": 2,
+        "category": "For Men/Gloves"
+    },
+    "FLG-1028-EN": {
+        "images": 4,
+        "category": "For Men/Gloves"
+    },
+    "FLG-1030-EN": {
+        "images": 2,
+        "category": "For Men/Gloves"
+    },
+    "FLG-1034-EN": {
+        "images": 4,
+        "category": "For Men/Gloves"
+    },
+    "FLG-1035-EN": {
+        "images": 2,
+        "category": "For Women/Gloves"
+    },
+    "FLG-1036-EN": {
+        "images": 2,
+        "category": "For Women/Gloves"
+    },
+    "FLG-1037-EN": {
+        "images": 2,
+        "category": "For Women/Gloves"
+    },
+    "FLG-1040-EN": {
+        "images": 3,
+        "category": "For Women/Gloves"
+    },
+    "FLG-1043-EN": {
+        "images": 3,
+        "category": "For Women/Gloves"
+    },
+    "FLG-1044-EN": {
+        "images": 2,
+        "category": "For Women/Gloves"
+    },
+    "FLG-1048-EN": {
+        "images": 4,
+        "category": "For Women/Gloves"
+    },
+    "FLG-1049-EN": {
+        "images": 2,
+        "category": "For Women/Gloves"
+    },
+    "FLG-1050-EN": {
+        "images": 2,
+        "category": "For Women/Gloves"
+    },
+    "FLG-1051-EN": {
+        "images": 1,
+        "category": "For Women/Gloves"
+    },
+    "FLG-1053-EN": {
+        "images": 2,
+        "category": "For Women/Gloves"
+    },
+    "FLG-1055-EN": {
+        "images": 2,
+        "category": "For Women/Gloves"
+    },
+    "FLG-1058-EN": {
+        "images": 3,
+        "category": "For Women/Gloves"
+    },
+    "FLG-1059-EN": {
+        "images": 2,
+        "category": "For Women/Gloves"
+    },
+    "FLG-1061-EN": {
+        "images": 3,
+        "category": "For Women/Gloves"
+    },
+    "FLG-1062-EN": {
+        "images": 2,
+        "category": "For Women/Gloves"
+    },
+    "FLG-1068-EN": {
+        "images": 6,
+        "category": "For Women/Gloves"
+    },
+    "FLG-1071-EN": {
+        "images": 3,
+        "category": "For Women/Gloves"
+    },
+    "FLG-1072-EN": {
+        "images": 2,
+        "category": "For Women/Gloves"
+    },
+    "FLG-1074-EN": {
+        "images": 2,
+        "category": "For Women/Gloves"
+    },
+    "FLG-1076-EN": {
+        "images": 2,
+        "category": "For Women/Gloves"
+    },
+    "FLG-1079-EN": {
+        "images": 3,
+        "category": "For Women/Gloves"
+    },
+    "FLH-1118": {
+        "images": 4,
+        "category": "For Men/Jackets/Shirt Style"
+    },
+    "FLJ-01050-EN": {
+        "images": 2,
+        "category": "For Women/Jackets/Biker's"
+    },
+    "FLJ-1039-EN": {
+        "images": 2,
+        "category": "For Men/Jackets/Biker's"
+    },
+    "FLJ-1040-EN": {
+        "images": 2,
+        "category": "For Men/Jackets/Biker's"
+    },
+    "FLJ-1041-EN": {
+        "images": 2,
+        "category": "For Men/Jackets/Biker's"
+    },
+    "FLJ-1043-EN": {
+        "images": 2,
+        "category": "For Women/Jackets/Biker's"
+    },
+    "FLJ-1044-EN": {
+        "images": 3,
+        "category": "For Women/Jackets/Biker's"
+    },
+    "FLJ-1045-EN": {
+        "images": 2,
+        "category": "For Men/Jackets/Shirt Style"
+    },
+    "FLJ-1047-EN": {
+        "images": 5,
+        "category": "For Women/Jackets/Biker's"
+    },
+    "FLJ-1048-b-EN": {
+        "images": 2,
+        "category": "For Women/Jackets/Biker's"
+    },
+    "FLJ-1049-EN": {
+        "images": 2,
+        "category": "For Women/Jackets/Biker's"
+    },
+    "FLJ-1051-EN": {
+        "images": 2,
+        "category": "For Women/Jackets/Biker's"
+    },
+    "FLJ-1052-EN": {
+        "images": 2,
+        "category": "For Men/Jackets/Hooded"
+    },
+    "FLJ-1053-EN": {
+        "images": 2,
+        "category": "For Men/Jackets/Hooded"
+    },
+    "FLJ-1054-EN": {
+        "images": 2,
+        "category": "For Men/Jackets/Hooded"
+    },
+    "FLJ-1055-EN": {
+        "images": 3,
+        "category": "For Men/Jackets/Shirt Style"
+    },
+    "FLJ-1056-EN": {
+        "images": 2,
+        "category": "For Men/Coats/Blazers"
+    },
+    "FLJ-1057-EN": {
+        "images": 2,
+        "category": "For Men/Coats/Blazers"
+    },
+    "FLJ-1058-EN": {
+        "images": 2,
+        "category": "For Men/Jackets/Biker's"
+    },
+    "FLJ-1059-EN": {
+        "images": 2,
+        "category": "For Men/Jackets/Biker's"
+    },
+    "FLJ-1060-EN": {
+        "images": 2,
+        "category": "For Men/Jackets/Biker's"
+    },
+    "FLJ-1061-EN": {
+        "images": 2,
+        "category": "For Men/Coats/Trench"
+    },
+    "FLJ-1062-EN": {
+        "images": 2,
+        "category": "For Men/Coats/Trench"
+    },
+    "FLJ-1119": {
+        "images": 4,
+        "category": "For Men/Jackets/Shirt Style"
+    },
+    "FLJ-1120": {
+        "images": 3,
+        "category": "For Men/Jackets/Fur"
+    },
+    "FLJ-1121": {
+        "images": 4,
+        "category": "For Men/Jackets/Shirt Style"
+    },
+    "FLJ-1122": {
+        "images": 4,
+        "category": "For Men/Jackets/Quilted"
+    },
+    "FLJ-1453-EN": {
+        "images": 2,
+        "category": "For Men/Jackets/Biker's"
+    },
+    "FLJ-1456-EN": {
+        "images": 3,
+        "category": "For Men/Jackets/Shirt Style"
+    },
+    "FLJ-1457-EN": {
+        "images": 3,
+        "category": "For Men/Jackets/Shirt Style"
+    },
+    "FLJ-1458-EN": {
+        "images": 3,
+        "category": "For Men/Jackets/Bomber"
+    },
+    "FLJ-1459-EN": {
+        "images": 3,
+        "category": "For Men/Jackets/Bomber"
+    },
+    "FLJ-1460-EN": {
+        "images": 2,
+        "category": "For Women/Jackets/Short"
+    },
+    "FLJ-1461-EN": {
+        "images": 2,
+        "category": "For Women/Jackets/Biker's"
+    },
+    "FLJ-1465-EN": {
+        "images": 1,
+        "category": "For Women/Coats/Blazers"
+    },
+    "FLJ-1467-EN": {
+        "images": 2,
+        "category": "For Women/Jackets/Biker's"
+    },
+    "FLJ-1468-EN": {
+        "images": 3,
+        "category": "For Women/Jackets/Biker's"
+    },
+    "FLJ-1469-EN": {
+        "images": 2,
+        "category": "For Women/Jackets/Fur"
+    },
+    "FLJ-1470-EN": {
+        "images": 2,
+        "category": "For Women/Jackets/Shirt Style"
+    },
+    "FLJ-1472-EN": {
+        "images": 2,
+        "category": "For Women/Jackets/Biker's"
+    },
+    "FLJ-1475-EN": {
+        "images": 6,
+        "category": "For Women/Jackets/Shirt Style"
+    },
+    "FLJ-1477-EN": {
+        "images": 2,
+        "category": "For Men/Jackets/Hooded"
+    },
+    "FLJ-1482-EN": {
+        "images": 2,
+        "category": "For Men/Jackets/Biker's"
+    },
+    "FLJ-1483-EN": {
+        "images": 3,
+        "category": "For Men/Jackets/Shirt Style"
+    },
+    "FLJ-1484-EN": {
+        "images": 2,
+        "category": "For Men/Jackets/Biker's"
+    },
+    "FLJ-1485-EN": {
+        "images": 2,
+        "category": "For Men/Jackets/Biker's"
+    },
+    "FLJ-1486-EN": {
+        "images": 2,
+        "category": "For Men/Jackets/Biker's"
+    },
+    "FLJ-1487-EN": {
+        "images": 2,
+        "category": "For Men/Jackets/Biker's"
+    },
+    "FLJ-1488-EN": {
+        "images": 2,
+        "category": "For Men/Jackets/Biker's"
+    },
+    "FLJ-1489-EN": {
+        "images": 3,
+        "category": "For Men/Jackets/Biker's"
+    },
+    "FLJ-1490-EN": {
+        "images": 2,
+        "category": "For Men/Jackets/Biker's"
+    },
+    "FLJ-1491-EN": {
+        "images": 4,
+        "category": "For Men/Jackets/Biker's"
+    },
+    "FLJ-1492-EN": {
+        "images": 2,
+        "category": "For Men/Jackets/Biker's"
+    },
+    "FLJ-1493-EN": {
+        "images": 2,
+        "category": "For Men/Jackets/Biker's"
+    },
+    "FLJ-2001-EN": {
+        "images": 2,
+        "category": "For Women/Coats/Long"
+    },
+    "FLJ-2002-EN": {
+        "images": 2,
+        "category": "For Women/Coats/Long"
+    },
+    "FLJ-2003-EN": {
+        "images": 2,
+        "category": "For Women/Coats/Long"
+    },
+    "FLJ-2004-EN": {
+        "images": 2,
+        "category": "For Women/Coats/Long"
+    },
+    "FLJ-2005-EN": {
+        "images": 2,
+        "category": "For Women/Coats/Long"
+    },
+    "FLJ-2006-EN": {
+        "images": 2,
+        "category": "For Women/Coats/Long"
+    },
+    "FLJ-2007-EN": {
+        "images": 2,
+        "category": "For Women/Coats/Blazers"
+    },
+    "FLJ-2008-EN": {
+        "images": 2,
+        "category": "For Women/Coats/Blazers"
+    },
+    "FLJ-2009-EN": {
+        "images": 2,
+        "category": "For Women/Coats/Long"
+    },
+    "FLJ-2010-EN": {
+        "images": 2,
+        "category": "For Women/Coats/Blazers"
+    },
+    "FLJ-2011-EN": {
+        "images": 2,
+        "category": "For Women/Coats/Long"
+    },
+    "FLJ-2012-EN": {
+        "images": 2,
+        "category": "For Women/Coats/Long"
+    },
+    "FLJ-2013-EN": {
+        "images": 1,
+        "category": "For Men/Jackets/Fur"
+    },
+    "FLJ-2014-EN": {
+        "images": 1,
+        "category": "For Men/Jackets/Fur"
+    },
+    "FLJ-2015-EN": {
+        "images": 1,
+        "category": "For Women/Coats/Long"
+    },
+    "FLJ-2016-EN": {
+        "images": 4,
+        "category": "For Women/Jackets/Fur"
+    },
+    "FLJ-2017-EN": {
+        "images": 1,
+        "category": "For Women/Coats/Blazers"
+    },
+    "FLJ-2018-EN": {
+        "images": 1,
+        "category": "For Women/Coats/Long"
+    },
+    "FLJ-2019-EN": {
+        "images": 1,
+        "category": "For Women/Jackets/Biker's"
+    },
+    "FLJ-2021-EN": {
+        "images": 2,
+        "category": "For Women/Coats/Blazers"
+    },
+    "FLJ-20222-EN": {
+        "images": 2,
+        "category": "For Men/Jackets/Bomber"
+    },
+    "FLJ-2024-EN": {
+        "images": 2,
+        "category": "For Men/Jackets/Biker's"
+    },
+    "FLJ-BP1114": {
+        "images": 4,
+        "category": "For Men/Jackets/Biker's"
+    },
+    "FLJ-C1116": {
+        "images": 4,
+        "category": "For Men/Jackets/Biker's"
+    },
+    "FLJ-NB1115": {
+        "images": 3,
+        "category": "For Men/Coats/Blazers"
+    },
+    "FLJ-SS1001-EN": {
+        "images": 3,
+        "category": "For Men/Jackets/Shirt Style"
+    },
+    "FLP-1001-EN": {
+        "images": 2,
+        "category": "For Women/Pants"
+    },
+    "FLP-1002-EN": {
+        "images": 1,
+        "category": "For Women/Pants"
+    },
+    "FLP-1003-EN": {
+        "images": 1,
+        "category": "For Men/Pants"
+    },
+    "FLP-1004-EN": {
+        "images": 1,
+        "category": "For Men/Pants"
+    },
+    "FLP-1005": {
+        "images": 2,
+        "category": "For Women/Pants"
+    },
+    "FLP-1006": {
+        "images": 2,
+        "category": "For Women/Pants"
+    },
+    "FLP-1007": {
+        "images": 2,
+        "category": "For Women/Pants"
+    },
+    "FLP-1008": {
+        "images": 2,
+        "category": "For Women/Pants"
+    },
+    "FLP-1009": {
+        "images": 2,
+        "category": "For Women/Pants"
+    },
+    "FLP-1010": {
+        "images": 2,
+        "category": "For Women/Pants"
+    },
+    "FLP-1011": {
+        "images": 2,
+        "category": "For Women/Pants"
+    },
+    "FLP-1012": {
+        "images": 2,
+        "category": "For Women/Pants"
+    },
+    "FLP-1013": {
+        "images": 2,
+        "category": "For Women/Pants"
+    },
+    "FLP-1014": {
+        "images": 2,
+        "category": "For Women/Pants"
+    },
+    "FLP-1015": {
+        "images": 2,
+        "category": "For Women/Pants"
+    },
+    "FLP-1016": {
+        "images": 2,
+        "category": "For Men/Pants"
+    },
+    "FLP-1017": {
+        "images": 1,
+        "category": "For Men/Pants"
+    },
+    "FLP-1018": {
+        "images": 2,
+        "category": "For Men/Pants"
+    },
+    "FLP-1019": {
+        "images": 2,
+        "category": "For Men/Pants"
+    },
+    "FLP-1020": {
+        "images": 1,
+        "category": "For Men/Pants"
+    },
+    "FLP-1021": {
+        "images": 2,
+        "category": "For Men/Pants"
+    },
+    "FLP-1022": {
+        "images": 2,
+        "category": "For Men/Pants"
+    },
+    "FLP-1023": {
+        "images": 2,
+        "category": "For Men/Pants"
+    },
+    "FLP-1024": {
+        "images": 2,
+        "category": "For Men/Pants"
+    },
+    "FLV-1001-EN": {
+        "images": 1,
+        "category": "For Men/Vests"
+    },
+    "FLV-1002-EN": {
+        "images": 2,
+        "category": "For Women/Vests"
+    },
+    "FLV-1003-EN": {
+        "images": 1,
+        "category": "For Women/Vests"
+    },
+    "FLV-1004-EN": {
+        "images": 2,
+        "category": "For Women/Vests"
+    },
+    "FLV-1005-EN": {
+        "images": 2,
+        "category": "For Men/Vests"
+    },
+    "FLV-1006-EN": {
+        "images": 2,
+        "category": "For Women/Vests"
+    },
+    "FLV-1007-EN": {
+        "images": 2,
+        "category": "For Women/Vests"
+    },
+    "FLV-1008-EN": {
+        "images": 2,
+        "category": "For Women/Vests"
+    },
+    "FLV-1009-EN": {
+        "images": 1,
+        "category": "For Women/Vests"
+    },
+    "FLV-1015-EN": {
+        "images": 3,
+        "category": "For Women/Vests"
+    },
+    "FLV-1016-EN": {
+        "images": 1,
+        "category": "For Women/Vests"
+    },
+    "FLV-1018-EN": {
+        "images": 1,
+        "category": "For Men/Vests"
+    },
+    "FLV-1019-EN": {
+        "images": 1,
+        "category": "For Men/Vests"
+    },
+    "GLB-01-EN": {
+        "images": 3,
+        "category": "For Men/Leather Handbags"
+    },
+    "GLB-02-EN": {
+        "images": 3,
+        "category": "For Men/Leather Handbags"
+    },
+    "GLB-03-EN": {
+        "images": 4,
+        "category": "For Men/Leather Handbags"
+    },
+    "GLB-04-EN": {
+        "images": 3,
+        "category": "For Men/Leather Handbags"
+    },
+    "GLB-05-EN": {
+        "images": 4,
+        "category": "For Men/Leather Handbags"
+    },
+    "GLB-06-EN": {
+        "images": 4,
+        "category": "For Men/Leather Handbags"
+    },
+    "GLB-07-EN": {
+        "images": 3,
+        "category": "For Men/Leather Handbags"
+    },
+    "GS-00012L-EN": {
+        "images": 3,
+        "category": "For Women/Jackets/Bomber"
+    },
+    "GS-00013L": {
+        "images": 3,
+        "category": "For Women/Jackets/Quilted"
+    },
+    "GS-00013L-EN": {
+        "images": 3,
+        "category": "For Women/Jackets/Short"
+    },
+    "GS-00014L": {
+        "images": 3,
+        "category": "For Women/Jackets/Short"
+    },
+    "GS-00015L": {
+        "images": 3,
+        "category": "For Women/Jackets/Short"
+    },
+    "GS-00016L": {
+        "images": 4,
+        "category": "For Women/Jackets/Short"
+    },
+    "GS-00017L": {
+        "images": 3,
+        "category": "For Women/Jackets/Short"
+    },
+    "GS-0001L-EN": {
+        "images": 3,
+        "category": "For Women/Jackets/Biker's"
+    },
+    "GS-0001MB-EN": {
+        "images": 2,
+        "category": "For Men/Jackets/Quilted"
+    },
+    "GS-0002M-EN": {
+        "images": 2,
+        "category": "For Men/Jackets/Biker's"
+    },
+    "GS-0003L-EN": {
+        "images": 3,
+        "category": "For Women/Jackets/Short"
+    },
+    "GS-0004L-EN": {
+        "images": 2,
+        "category": "For Women/Jackets/Shirt Style"
+    },
+    "GS-0004M-EN": {
+        "images": 2,
+        "category": "For Men/Jackets/Bomber"
+    },
+    "GS-0005L-EN": {
+        "images": 3,
+        "category": "For Women/Jackets/Shirt Style"
+    },
+    "GS-0005M-EN": {
+        "images": 2,
+        "category": "For Men/Jackets/Biker's"
+    },
+    "GS-0005MB-EN": {
+        "images": 2,
+        "category": "For Men/Jackets/Biker's"
+    },
+    "GS-0006L-EN": {
+        "images": 3,
+        "category": "For Women/Jackets/Short"
+    },
+    "GS-0006M-EN": {
+        "images": 2,
+        "category": "For Men/Jackets/Biker's"
+    },
+    "GS-0007L-EN": {
+        "images": 3,
+        "category": "For Women/Jackets/Quilted"
+    },
+    "GS-0007M-EN": {
+        "images": 2,
+        "category": "For Men/Jackets/Biker's"
+    },
+    "GS-0007MB-EN": {
+        "images": 2,
+        "category": "For Men/Jackets/Biker's"
+    },
+    "GS-0008L-EN": {
+        "images": 3,
+        "category": "For Women/Jackets/Fur"
+    },
+    "GS-0008M-EN": {
+        "images": 3,
+        "category": "For Men/Jackets/Bomber"
+    },
+    "GS-0008MB-EN": {
+        "images": 3,
+        "category": "For Men/Jackets/Bomber"
+    },
+    "GS-0009L-EN": {
+        "images": 3,
+        "category": "For Women/Jackets/Hooded"
+    },
+    "GS-0009M-EN": {
+        "images": 4,
+        "category": "For Men/Jackets/Bomber"
+    },
+    "GS-0010L-EN": {
+        "images": 3,
+        "category": "For Women/Jackets/Shirt Style"
+    },
+    "GS-0010M-EN": {
+        "images": 2,
+        "category": "For Men/Jackets/Shirt Style"
+    },
+    "GS-0011L-EN": {
+        "images": 3,
+        "category": "For Women/Jackets/Short"
+    },
+    "GS-0012M-EN": {
+        "images": 3,
+        "category": "For Men/Jackets/Bomber"
+    },
+    "GS-0013M-EN": {
+        "images": 2,
+        "category": "For Men/Jackets/Bomber"
+    },
+    "GS-0014M-EN": {
+        "images": 2,
+        "category": "For Men/Jackets/Shirt Style"
+    },
+    "GS-0015M-EN": {
+        "images": 2,
+        "category": "For Men/Jackets/Biker's"
+    },
+    "GS-0016M-EN": {
+        "images": 2,
+        "category": "For Men/Jackets/Bomber"
+    },
+    "GS-0017M": {
+        "images": 2,
+        "category": "For Men/Jackets/Shirt Style"
+    },
+    "GS-0018M": {
+        "images": 3,
+        "category": "For Men/Jackets/Shirt Style"
+    },
+    "LB-0001-EN": {
+        "images": 3,
+        "category": "For Men/Leather Handbags"
+    },
+    "LB-0010": {
+        "images": 2,
+        "category": "For Men/Leather Handbags"
+    },
+    "LB-0011": {
+        "images": 3,
+        "category": "For Men/Leather Handbags"
+    },
+    "LC-0001": {
+        "images": 3,
+        "category": "For Men/Chappals"
+    },
+    "LC-0002": {
+        "images": 3,
+        "category": "For Men/Chappals"
+    },
+    "LC-0003": {
+        "images": 3,
+        "category": "For Men/Chappals"
+    },
+    "LC-0004": {
+        "images": 3,
+        "category": "For Men/Chappals"
+    },
+    "LC-0005": {
+        "images": 3,
+        "category": "For Men/Chappals"
+    },
+    "LKM-001": {
+        "images": 1,
+        "category": "For Men/Leather Kilts"
+    },
+    "LKM-002": {
+        "images": 1,
+        "category": "For Men/Leather Kilts"
+    },
+    "LKM-003": {
+        "images": 1,
+        "category": "For Men/Leather Kilts"
+    },
+    "LKM-004": {
+        "images": 1,
+        "category": "For Men/Leather Kilts"
+    },
+    "LKM-005": {
+        "images": 2,
+        "category": "For Men/Leather Kilts"
+    },
+    "LKM-006": {
+        "images": 3,
+        "category": "For Men/Leather Kilts"
+    },
+    "LKM-007": {
+        "images": 3,
+        "category": "For Men/Leather Kilts"
+    },
+    "LKM-008": {
+        "images": 2,
+        "category": "For Men/Leather Kilts"
+    },
+    "LKM-009": {
+        "images": 3,
+        "category": "For Men/Leather Kilts"
+    },
+    "LKM-010": {
+        "images": 3,
+        "category": "For Men/Leather Kilts"
+    },
+    "LKM-011": {
+        "images": 4,
+        "category": "For Men/Leather Kilts"
+    },
+    "LKM-012": {
+        "images": 2,
+        "category": "For Men/Leather Kilts"
+    },
+    "LKM-013": {
+        "images": 3,
+        "category": "For Men/Leather Kilts"
+    },
+    "LKM-014": {
+        "images": 3,
+        "category": "For Men/Leather Kilts"
+    },
+    "LKM-015": {
+        "images": 2,
+        "category": "For Men/Leather Kilts"
+    },
+    "LSW-001": {
+        "images": 3,
+        "category": "For Women/Leather Kilts & Skirts"
+    },
+    "LSW-002": {
+        "images": 2,
+        "category": "For Women/Leather Kilts & Skirts"
+    },
+    "LSW-003": {
+        "images": 2,
+        "category": "For Women/Leather Kilts & Skirts"
+    },
+    "LSW-004": {
+        "images": 2,
+        "category": "For Women/Leather Kilts & Skirts"
+    },
+    "LSW-005": {
+        "images": 4,
+        "category": "For Women/Leather Kilts & Skirts"
+    },
+    "LSW-006": {
+        "images": 3,
+        "category": "For Women/Leather Kilts & Skirts"
+    },
+    "LSW-007": {
+        "images": 2,
+        "category": "For Women/Leather Kilts & Skirts"
+    },
+    "LSW-008": {
+        "images": 3,
+        "category": "For Women/Leather Kilts & Skirts"
+    },
+    "LSW-009": {
+        "images": 3,
+        "category": "For Women/Leather Kilts & Skirts"
+    },
+    "LSW-010": {
+        "images": 3,
+        "category": "For Women/Leather Kilts & Skirts"
+    },
+    "MFJ-001": {
+        "images": 2,
+        "category": "For Men/Movies Leather Jacket for Men/Bad Boys"
+    },
+    "MFJ-002": {
+        "images": 2,
+        "category": "For Men/Jackets/Bomber"
+    },
+    "MFJ-003": {
+        "images": 2,
+        "category": "For Men/Movies Leather Jacket for Men/The Batman"
+    },
+    "MFJ-004": {
+        "images": 2,
+        "category": "For Men/Jackets/Biker's"
+    },
+    "MFJ-005": {
+        "images": 2,
+        "category": "For Men/Coats/Trench"
+    },
+    "MFJ-006": {
+        "images": 2,
+        "category": "For Men/Movies Leather Jacket for Men/Captain America"
+    },
+    "MFJ-007": {
+        "images": 2,
+        "category": "For Men/Movies Leather Jacket for Men/Captain America"
+    },
+    "MFJ-008": {
+        "images": 2,
+        "category": "For Men/Movies Leather Jacket for Men/James Bond"
+    },
+    "MFJ-009": {
+        "images": 2,
+        "category": "For Men/Movies Leather Jacket for Men/Easy Rider"
+    },
+    "MFJ-010": {
+        "images": 3,
+        "category": "For Men/Movies Leather Jacket for Men/Elvis Presley"
+    },
+    "MFJ-011": {
+        "images": 2,
+        "category": "For Men/Movies Leather Jacket for Men/Fight Club"
+    },
+    "MFJ-012": {
+        "images": 2,
+        "category": "For Men/Movies Leather Jacket for Men/Fight Club"
+    },
+    "MFJ-013": {
+        "images": 2,
+        "category": "For Men/Movies Leather Jacket for Men/Freddie Mercury"
+    },
+    "MFJ-014": {
+        "images": 2,
+        "category": "For Men/Jackets/Biker's"
+    },
+    "MFJ-015": {
+        "images": 2,
+        "category": "For Men/Movies Leather Jacket for Men/Grease"
+    },
+    "MFJ-016": {
+        "images": 2,
+        "category": "For Men/Movies Leather Jacket for Men/Indiana Jones"
+    },
+    "MFJ-017": {
+        "images": 2,
+        "category": "For Men/Movies Leather Jacket for Men/Iron Man"
+    },
+    "MFJ-018": {
+        "images": 2,
+        "category": "For Men/Movies Leather Jacket for Men/Iron Man"
+    },
+    "MFJ-019": {
+        "images": 2,
+        "category": "For Men/Movies Leather Jacket for Men/James Bond"
+    },
+    "MFJ-020": {
+        "images": 2,
+        "category": "For Men/Movies Leather Jacket for Men/James Bond"
+    },
+    "MFJ-021": {
+        "images": 2,
+        "category": "For Men/Movies Leather Jacket for Men/John Wick"
+    },
+    "MFJ-022": {
+        "images": 2,
+        "category": "For Men/Movies Leather Jacket for Men/John Wick"
+    },
+    "MFJ-023": {
+        "images": 2,
+        "category": "For Men/Movies Leather Jacket for Men/Joker"
+    },
+    "MFJ-024": {
+        "images": 2,
+        "category": "For Men/Movies Leather Jacket for Men/Mad Max"
+    },
+    "MFJ-025": {
+        "images": 2,
+        "category": "For Men/Movies Leather Jacket for Men/Mad Max"
+    },
+    "MFJ-026": {
+        "images": 2,
+        "category": "For Men/Movies Leather Jacket for Men/Mayans MC"
+    },
+    "MFJ-030": {
+        "images": 2,
+        "category": "For Men/Movies Leather Jacket for Men/Mission Impossible"
+    },
+    "MFJ-031": {
+        "images": 2,
+        "category": "For Men/Jackets/Shirt Style"
+    },
+    "MFJ-032": {
+        "images": 2,
+        "category": "For Men/Coats/Trench"
+    },
+    "MFJ-033": {
+        "images": 2,
+        "category": "For Men/Movies Leather Jacket for Men/Rambo"
+    },
+    "MFJ-034": {
+        "images": 2,
+        "category": "For Men/Coats/Trench"
+    },
+    "MFJ-035": {
+        "images": 2,
+        "category": "For Men/Jackets/Bomber"
+    },
+    "MFJ-036": {
+        "images": 2,
+        "category": "For Men/Coats/Trench"
+    },
+    "MFJ-037": {
+        "images": 2,
+        "category": "For Men/Movies Leather Jacket for Men/Sons of Anarchy"
+    },
+    "MFJ-038": {
+        "images": 2,
+        "category": "For Men/Movies Leather Jacket for Men/Star Wars"
+    },
+    "MFJ-039": {
+        "images": 2,
+        "category": "For Men/Movies Leather Jacket for Men/Star Wars"
+    },
+    "MFJ-040": {
+        "images": 2,
+        "category": "For Men/Movies Leather Jacket for Men/Guardians of the Galaxy"
+    },
+    "MFJ-041": {
+        "images": 2,
+        "category": "For Men/Jackets/Biker's"
+    },
+    "MFJ-042": {
+        "images": 2,
+        "category": "For Men/Movies Leather Jacket for Men/Terminator"
+    },
+    "MFJ-043": {
+        "images": 2,
+        "category": "For Men/Movies Leather Jacket for Men/The Batman"
+    },
+    "MFJ-044": {
+        "images": 2,
+        "category": "For Men/Coats/Trench"
+    },
+    "MFJ-045": {
+        "images": 2,
+        "category": "For Men/Coats/Trench"
+    },
+    "MFJ-046": {
+        "images": 2,
+        "category": "For Men/Jackets/Biker's"
+    },
+    "MFJ-047": {
+        "images": 2,
+        "category": "For Men/Movies Leather Jacket for Men/Thor"
+    },
+    "MFJ-048": {
+        "images": 2,
+        "category": "For Men/Jackets/Bomber"
+    },
+    "MFJ-049": {
+        "images": 2,
+        "category": "For Men/Jackets/Bomber"
+    },
+    "MFJ-050": {
+        "images": 2,
+        "category": "For Men/Movies Leather Jacket for Men/Top Gun"
+    },
+    "MFJ-051": {
+        "images": 2,
+        "category": "For Men/Movies Leather Jacket for Men/War of the Worlds"
+    },
+    "MFJ-052": {
+        "images": 2,
+        "category": "For Men/Movies Leather Jacket for Men/Wolverine"
+    },
+    "MFJ-053": {
+        "images": 2,
+        "category": "For Men/Movies Leather Jacket for Men/Wolverine"
+    },
+    "MFJ-054": {
+        "images": 2,
+        "category": "For Men/Movies Leather Jacket for Men/Wolverine"
+    },
+    "MLC-1003-EN": {
+        "images": 1,
+        "category": "For Men/Chaps"
+    },
+    "MLC-1004-EN": {
+        "images": 1,
+        "category": "For Men/Chaps"
+    },
+    "MLC-1005-EN": {
+        "images": 1,
+        "category": "For Men/Chaps"
+    },
+    "MLC-1006-EN": {
+        "images": 1,
+        "category": "For Women/Chaps"
+    },
+    "MLC-1007-EN": {
+        "images": 1,
+        "category": "For Men/Chaps"
+    },
+    "MLC-10070-EN": {
+        "images": 1,
+        "category": "For Men/Chaps"
+    },
+    "MLC-1008-EN": {
+        "images": 1,
+        "category": "For Women/Chaps"
+    },
+    "MLC-10080-EN": {
+        "images": 1,
+        "category": "For Women/Chaps"
+    },
+    "MLJ-1466-EN": {
+        "images": 3,
+        "category": "For Women/Jackets/Biker's"
+    },
+    "MLJ-1476-EN": {
+        "images": 2,
+        "category": "For Men/Coats/Blazers"
+    },
+    "MLJ-1478-EN": {
+        "images": 2,
+        "category": "For Men/Jackets/Bomber"
+    },
+    "MLJ-1479-EN": {
+        "images": 1,
+        "category": "For Men/Jackets/Bomber"
+    },
+    "MLJ-1480-EN": {
+        "images": 1,
+        "category": "For Men/Jackets/Shirt Style"
+    },
+    "MLJ-1481-EN": {
+        "images": 1,
+        "category": "For Men/Jackets/Bomber"
+    },
+    "MLJ-CA1001-EN": {
+        "images": 3,
+        "category": "For Men/Jackets/Biker's"
+    },
+    "MLJ-XMAN-EN": {
+        "images": 3,
+        "category": "For Men/Movies Leather Jacket for Men/Wolverine"
+    },
+    "MLP-1016-EN": {
+        "images": 1,
+        "category": "For Men/Chaps"
+    },
+    "MLP-1017-EN": {
+        "images": 1,
+        "category": "For Men/Chaps"
+    },
+    "MLP-1420-EN": {
+        "images": 1,
+        "category": "For Men/Pants"
+    },
+    "MLP-1422-EN": {
+        "images": 2,
+        "category": "For Women/Pants"
+    },
+    "MLP-1423-EN": {
+        "images": 1,
+        "category": "For Women/Pants"
+    },
+    "MLP-1424-EN": {
+        "images": 1,
+        "category": "For Women/Pants"
+    },
+    "MLP-1425-EN": {
+        "images": 1,
+        "category": "For Men/Pants"
+    },
+    "MLV-0410-EN": {
+        "images": 1,
+        "category": "For Men/Vests"
+    },
+    "MLV-0414-EN": {
+        "images": 1,
+        "category": "For Men/Vests"
+    },
+    "MLV-1010-EN": {
+        "images": 4,
+        "category": "For Women/Vests"
+    },
+    "MLV-1403-EN": {
+        "images": 1,
+        "category": "For Men/Vests"
+    },
+    "MLV-1404-EN": {
+        "images": 1,
+        "category": "For Men/Vests"
+    },
+    "MLV-1408-EN": {
+        "images": 1,
+        "category": "For Men/Vests"
+    },
+    "MLV-1409-EN": {
+        "images": 1,
+        "category": "For Men/Vests"
+    },
+    "MLV-1411-EN": {
+        "images": 1,
+        "category": "For Men/Vests"
+    },
+    "MLV-1412-EN": {
+        "images": 1,
+        "category": "For Men/Vests"
+    },
+    "MLV-1413-EN": {
+        "images": 1,
+        "category": "For Men/Vests"
+    },
+    "MLV-1455-EN": {
+        "images": 2,
+        "category": "For Men/Vests"
+    },
+    "MS-UJM001": {
+        "images": 8,
+        "category": "For Men/Jackets/Biker's"
+    },
+    "MS-UJM002": {
+        "images": 7,
+        "category": "For Men/Jackets/Biker's"
+    },
+    "MS-UJM003": {
+        "images": 7,
+        "category": "For Men/Jackets/Bomber"
+    },
+    "MS-UJM004": {
+        "images": 8,
+        "category": "For Men/Jackets/Bomber"
+    },
+    "MS-UJM005": {
+        "images": 9,
+        "category": "For Men/Jackets/Shirt Style"
+    },
+    "MS-UJM006": {
+        "images": 9,
+        "category": "For Men/Jackets/Shirt Style"
+    },
+    "MS-UJM007": {
+        "images": 6,
+        "category": "For Men/Jackets/Biker's"
+    },
+    "MS-UJM008": {
+        "images": 6,
+        "category": "For Men/Jackets/Biker's"
+    },
+    "MS-UJM009": {
+        "images": 9,
+        "category": "For Men/Jackets/Biker's"
+    },
+    "MS-UJM010": {
+        "images": 9,
+        "category": "For Men/Coats/Blazers"
+    },
+    "MS-UJM011": {
+        "images": 5,
+        "category": "For Men/Jackets/Biker's"
+    },
+    "MS-UJM012": {
+        "images": 7,
+        "category": "For Men/Coats/Blazers"
+    },
+    "MS-UJM013": {
+        "images": 5,
+        "category": "For Men/Jackets/Biker's"
+    },
+    "MS-UJM014": {
+        "images": 4,
+        "category": "For Men/Jackets/Biker's"
+    },
+    "MS-UJM015": {
+        "images": 8,
+        "category": "For Men/Jackets/Biker's"
+    },
+    "MS-UJW001": {
+        "images": 6,
+        "category": "For Women/Jackets/Biker's"
+    },
+    "MS-UJW002": {
+        "images": 9,
+        "category": "For Women/Jackets/Biker's"
+    },
+    "MS-UJW003": {
+        "images": 7,
+        "category": "For Women/Jackets/Biker's"
+    },
+    "MS-UJW004": {
+        "images": 8,
+        "category": "For Women/Jackets/Biker's"
+    },
+    "MS-UJW005": {
+        "images": 8,
+        "category": "For Women/Jackets/Biker's"
+    },
+    "MS-UJW006": {
+        "images": 4,
+        "category": "For Women/Jackets/Biker's"
+    },
+    "PL-1117": {
+        "images": 5,
+        "category": "For Men/Jackets/Shirt Style"
+    },
+    "PL-1123": {
+        "images": 5,
+        "category": "For Men/Jackets/Bomber"
+    },
+    "PL-1124": {
+        "images": 4,
+        "category": "For Men/Jackets/Biker's"
+    },
+    "PL-1125": {
+        "images": 4,
+        "category": "For Men/Jackets/Biker's"
+    },
+    "PL-1128": {
+        "images": 2,
+        "category": "For Men/Jackets/Biker's"
+    },
+    "PL-1133": {
+        "images": 6,
+        "category": "For Men/Jackets/Biker's"
+    },
+    "PL-1135": {
+        "images": 4,
+        "category": "For Men/Jackets/Biker's"
+    },
+    "PL-1136": {
+        "images": 2,
+        "category": "For Men/Vests"
+    },
+    "PL-1137": {
+        "images": 4,
+        "category": "For Men/Jackets/Quilted"
+    },
+    "PL-1139": {
+        "images": 6,
+        "category": "For Women/Jackets/Biker's"
+    },
+    "PL-1140": {
+        "images": 4,
+        "category": "For Women/Jackets/Biker's"
+    },
+    "PL-1141": {
+        "images": 4,
+        "category": "For Women/Jackets/Biker's"
+    },
+    "PL-1142": {
+        "images": 4,
+        "category": "For Women/Jackets/Biker's"
+    },
+    "PL-1143": {
+        "images": 3,
+        "category": "For Women/Vests"
+    },
+    "PL-1148": {
+        "images": 1,
+        "category": "For Women/Jackets/Biker's"
+    },
+    "PL-1151": {
+        "images": 6,
+        "category": "For Women/Jackets/Biker's"
+    },
+    "PL-1153": {
+        "images": 4,
+        "category": "For Women/Coats/Long"
+    },
+    "PL-1154": {
+        "images": 6,
+        "category": "For Women/Jackets/Biker's"
+    },
+    "PL-1158": {
+        "images": 6,
+        "category": "For Women/Jackets/Biker's"
+    },
+    "PL-1159": {
+        "images": 7,
+        "category": "For Women/Jackets/Biker's"
+    },
+    "PL-1162": {
+        "images": 15,
+        "category": "For Women/Jackets/Biker's"
+    },
+    "PL-1163": {
+        "images": 6,
+        "category": "For Women/Coats/Long"
+    },
+    "PL-1164": {
+        "images": 3,
+        "category": "For Women/Coats/Peacoats"
+    },
+    "PL-1165": {
+        "images": 3,
+        "category": "For Women/Jackets/Biker's"
+    },
+    "PL-1166": {
+        "images": 2,
+        "category": "For Women/Coats/Peacoats"
+    },
+    "PL-1167": {
+        "images": 5,
+        "category": "For Women/Coats/Long"
+    },
+    "PL-1168": {
+        "images": 2,
+        "category": "For Women/Coats/Peacoats"
+    },
+    "PL-1169": {
+        "images": 2,
+        "category": "For Women/Jackets/Bomber"
+    },
+    "PL-1170": {
+        "images": 2,
+        "category": "For Women/Jackets/Bomber"
+    },
+    "PL-1171": {
+        "images": 3,
+        "category": "For Women/Jackets/Bomber"
+    },
+    "PL-1172": {
+        "images": 3,
+        "category": "For Women/Jackets/Bomber"
+    },
+    "PLC-1003-EN": {
+        "images": 1,
+        "category": "For Women/Vests"
+    },
+    "PLC-1004-EN": {
+        "images": 1,
+        "category": "For Women/Chaps"
+    },
+    "PLC-1005-EN": {
+        "images": 1,
+        "category": "For Women/Chaps"
+    },
+    "Pl-1146": {
+        "images": 7,
+        "category": "For Women/Jackets/Biker's"
+    },
+    "WFJ-001": {
+        "images": 2,
+        "category": "For Women/Film Leather Jacket for Women/Kill Bill"
+    },
+    "WFJ-002": {
+        "images": 2,
+        "category": "For Women/Film Leather Jacket for Women/Kill Bill"
+    },
+    "WFJ-003": {
+        "images": 2,
+        "category": "For Women/Film Leather Jacket for Women/Grease"
+    },
+    "WFJ-004": {
+        "images": 2,
+        "category": "For Women/Coats/Long"
+    },
+    "WFJ-005": {
+        "images": 2,
+        "category": "For Women/Film Leather Jacket for Women/The Matrix"
+    },
+    "WFJ-006": {
+        "images": 2,
+        "category": "For Women/Coats/Long"
+    },
+    "WFJ-007": {
+        "images": 2,
+        "category": "For Women/Film Leather Jacket for Women/Underworld"
+    },
+    "WFJ-008": {
+        "images": 2,
+        "category": "For Women/Film Leather Jacket for Women/Tomb Raider"
+    },
+    "WFJ-009": {
+        "images": 2,
+        "category": "For Women/Film Leather Jacket for Women/Tomb Raider"
+    },
+    "WFJ-010": {
+        "images": 2,
+        "category": "For Women/Film Leather Jacket for Women/Resident Evil"
+    },
+    "WFJ-011": {
+        "images": 2,
+        "category": "For Women/Film Leather Jacket for Women/Resident Evil"
+    },
+    "WFJ-012": {
+        "images": 2,
+        "category": "For Women/Film Leather Jacket for Women/Black Widow"
+    },
+    "WFJ-013": {
+        "images": 2,
+        "category": "For Women/Film Leather Jacket for Women/Black Widow"
+    },
+    "WFJ-014": {
+        "images": 2,
+        "category": "For Women/Film Leather Jacket for Women/Captain Marvel"
+    },
+    "WFJ-015": {
+        "images": 2,
+        "category": "For Women/Film Leather Jacket for Women/Wonder Woman"
+    },
+    "WFJ-016": {
+        "images": 2,
+        "category": "For Women/Film Leather Jacket for Women/Wonder Woman"
+    },
+    "WFJ-017": {
+        "images": 2,
+        "category": "For Women/Film Leather Jacket for Women/Birds of Prey"
+    },
+    "WFJ-018": {
+        "images": 2,
+        "category": "For Women/Film Leather Jacket for Women/Birds of Prey"
+    },
+    "WFJ-019": {
+        "images": 2,
+        "category": "For Women/Film Leather Jacket for Women/Catwoman"
+    },
+    "WFJ-020": {
+        "images": 2,
+        "category": "For Women/Coats/Long"
+    },
+    "WFJ-021": {
+        "images": 2,
+        "category": "For Women/Film Leather Jacket for Women/Cruella"
+    },
+    "WFJ-022": {
+        "images": 2,
+        "category": "For Women/Film Leather Jacket for Women/Cruella"
+    },
+    "WFJ-023": {
+        "images": 2,
+        "category": "For Women/Film Leather Jacket for Women/La La Land"
+    },
+    "WFJ-024": {
+        "images": 2,
+        "category": "For Women/Film Leather Jacket for Women/Charlie's Angle"
+    },
+    "WFJ-025": {
+        "images": 2,
+        "category": "For Women/Film Leather Jacket for Women/Charlie's Angle"
+    },
+    "WFJ-026": {
+        "images": 2,
+        "category": "For Women/Film Leather Jacket for Women/Hunger Games"
+    },
+    "WFJ-027": {
+        "images": 2,
+        "category": "For Women/Film Leather Jacket for Women/Hunger Games"
+    },
+    "WFJ-028": {
+        "images": 2,
+        "category": "For Women/Film Leather Jacket for Women/Atomic Blonde"
+    },
+    "WFJ-029": {
+        "images": 2,
+        "category": "For Women/Coats/Long"
+    },
+    "WFJ-030": {
+        "images": 2,
+        "category": "For Women/Film Leather Jacket for Women/Wonder Woman"
+    },
+    "WFJ-031": {
+        "images": 2,
+        "category": "For Women/Film Leather Jacket for Women/Captain Marvel"
+    },
+    "WFJ-032": {
+        "images": 2,
+        "category": "For Women/Film Leather Jacket for Women/The Mummy"
+    },
+    "WFJ-033": {
+        "images": 2,
+        "category": "For Women/Coats/Long"
+    },
+    "WFJ-034": {
+        "images": 2,
+        "category": "For Women/Film Leather Jacket for Women/X-Men"
+    },
+    "WFJ-035": {
+        "images": 2,
+        "category": "For Women/Film Leather Jacket for Women/X-Men"
+    },
+    "WFJ-036": {
+        "images": 2,
+        "category": "For Women/Film Leather Jacket for Women/X-Men"
+    },
+    "WFJ-037": {
+        "images": 2,
+        "category": "For Women/Film Leather Jacket for Women/Scarlet Witch"
+    },
+    "WFJ-038": {
+        "images": 2,
+        "category": "For Women/Coats/Long"
+    },
+    "WFJ-039": {
+        "images": 2,
+        "category": "For Women/Film Leather Jacket for Women/Elektra"
+    },
+    "WFJ-040": {
+        "images": 2,
+        "category": "For Women/Film Leather Jacket for Women/Buffy The Vampire Slayer"
+    },
+    "WFJ-041": {
+        "images": 2,
+        "category": "For Women/Film Leather Jacket for Women/Wednesday"
+    },
+    "WFJ-042": {
+        "images": 2,
+        "category": "For Women/Film Leather Jacket for Women/Devil Wears Prada"
+    },
+    "WFJ-043": {
+        "images": 2,
+        "category": "For Women/Coats/Long"
+    },
+    "WFJ-044": {
+        "images": 2,
+        "category": "For Women/Film Leather Jacket for Women/Pretty Woman"
+    },
+    "WFJ-045": {
+        "images": 2,
+        "category": "For Women/Film Leather Jacket for Women/Mr. & Mrs. Smith"
+    },
+    "WFJ-046": {
+        "images": 2,
+        "category": "For Women/Film Leather Jacket for Women/Salt"
+    },
+    "WFJ-047": {
+        "images": 2,
+        "category": "For Women/Film Leather Jacket for Women/Wanted"
+    },
+    "WFJ-048": {
+        "images": 2,
+        "category": "For Women/Coats/Long"
+    },
+    "WFJ-049": {
+        "images": 2,
+        "category": "For Women/Film Leather Jacket for Women/Aeon Flux"
+    },
+    "WFJ-050": {
+        "images": 2,
+        "category": "For Women/Film Leather Jacket for Women/Sucker Punch"
+    },
+    "WFJ-051": {
+        "images": 2,
+        "category": "For Women/Film Leather Jacket for Women/Birds of Prey"
+    },
+    "WFJ-052": {
+        "images": 2,
+        "category": "For Women/Film Leather Jacket for Women/Jessica Jones"
+    },
+    "WFJ-053": {
+        "images": 2,
+        "category": "For Women/Film Leather Jacket for Women/Batgirl"
+    },
+    "WFJ-054": {
+        "images": 2,
+        "category": "For Women/Film Leather Jacket for Women/Supergirl"
+    },
+    "WFJ-055": {
+        "images": 2,
+        "category": "For Women/Film Leather Jacket for Women/Star Wars"
+    },
+    "WFJ-056": {
+        "images": 2,
+        "category": "For Women/Film Leather Jacket for Women/Star Wars"
+    },
+    "WFJ-057": {
+        "images": 2,
+        "category": "For Women/Coats/Long"
+    },
+    "WFJ-058": {
+        "images": 2,
+        "category": "For Women/Film Leather Jacket for Women/Mad Max"
+    },
+    "WFJ-059": {
+        "images": 2,
+        "category": "For Women/Film Leather Jacket for Women/Mad Max"
+    }
+}

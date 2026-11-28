@@ -15,19 +15,19 @@
         },
         {
             "path": "dist/theme.css",
-            "sha256": "06ecc62dd37143886539adf4c849cfc829d63394ed08fc56d46993f27208eeee"
+            "sha256": "bcd8f2784ec44172e82fe52862a27079ba098d4107f30da3129ac28a455f1381"
         }
     ],
     "scripts": [
         {
-            "path": "dist/build/assets/main-Dej6FGRC.js",
-            "sha256": "6edcf39ca0ee0450e4bfda4def7157d3671b6311666b90f7875f46343ba8170a"
+            "path": "dist/build/assets/main-BI_KPwK3.js",
+            "sha256": "880288d017b9346393ba9e4b6674a5ef3737853e25b38f2c900eb092ec4ad69e"
         }
     ],
     "files": {
-        "dist/build/assets/main-Dej6FGRC.js": {
-            "path": "dist/build/assets/main-Dej6FGRC.js",
-            "sha256": "6edcf39ca0ee0450e4bfda4def7157d3671b6311666b90f7875f46343ba8170a"
+        "dist/build/assets/main-BI_KPwK3.js": {
+            "path": "dist/build/assets/main-BI_KPwK3.js",
+            "sha256": "880288d017b9346393ba9e4b6674a5ef3737853e25b38f2c900eb092ec4ad69e"
         },
         "dist/design/css/input.css": {
             "path": "dist/design/css/input.css",
@@ -81,21 +81,53 @@
             "path": "dist/fonts/ProximaNova-Semibold.woff2",
             "sha256": "66fe1ef87275a2b8f5dd7b4127ffd48eb1de121a1ed879c2d014a24508487769"
         },
+        "dist/images/category/customize.jpeg": {
+            "path": "dist/images/category/customize.jpeg",
+            "sha256": "eeb734001c78a417a6cfb318d1228d77265cd1ab5a520eb56452df1fbd551179"
+        },
+        "images/category/customize.jpeg": {
+            "path": "dist/images/category/customize.jpeg",
+            "sha256": "eeb734001c78a417a6cfb318d1228d77265cd1ab5a520eb56452df1fbd551179"
+        },
+        "dist/images/category/customize.webp": {
+            "path": "dist/images/category/customize.webp",
+            "sha256": "38dc63705e9bc45ff4c8b1da624b055a1f8bac753abe2c0b79b84ac9f73b405c"
+        },
+        "images/category/customize.webp": {
+            "path": "dist/images/category/customize.webp",
+            "sha256": "38dc63705e9bc45ff4c8b1da624b055a1f8bac753abe2c0b79b84ac9f73b405c"
+        },
         "dist/images/category/for-men.jpeg": {
             "path": "dist/images/category/for-men.jpeg",
-            "sha256": "e07f05afc6895068f7648382d5c77dc0c8bb36b114ffdb0730ccc2e5f5cf4f39"
+            "sha256": "e5ab8757e5b95f78ee54e3527d624296f829b23653364b9a3a973fd69687efca"
         },
         "images/category/for-men.jpeg": {
             "path": "dist/images/category/for-men.jpeg",
-            "sha256": "e07f05afc6895068f7648382d5c77dc0c8bb36b114ffdb0730ccc2e5f5cf4f39"
+            "sha256": "e5ab8757e5b95f78ee54e3527d624296f829b23653364b9a3a973fd69687efca"
+        },
+        "dist/images/category/for-men.webp": {
+            "path": "dist/images/category/for-men.webp",
+            "sha256": "b7e5d2e45abc95db49d594431dd24bbad651d5af0835629d4aabfc85e82cb863"
+        },
+        "images/category/for-men.webp": {
+            "path": "dist/images/category/for-men.webp",
+            "sha256": "b7e5d2e45abc95db49d594431dd24bbad651d5af0835629d4aabfc85e82cb863"
         },
         "dist/images/category/for-women.jpeg": {
             "path": "dist/images/category/for-women.jpeg",
-            "sha256": "f13b58cd908df5df4b0bd56466915a32dca743ed33fe27b3bfc1e46254e030c2"
+            "sha256": "b738ea8ecb17a66ec6a06b9cca7e44d3dd71bbb706387d26029ff8d2641843c6"
         },
         "images/category/for-women.jpeg": {
             "path": "dist/images/category/for-women.jpeg",
-            "sha256": "f13b58cd908df5df4b0bd56466915a32dca743ed33fe27b3bfc1e46254e030c2"
+            "sha256": "b738ea8ecb17a66ec6a06b9cca7e44d3dd71bbb706387d26029ff8d2641843c6"
+        },
+        "dist/images/category/for-women.webp": {
+            "path": "dist/images/category/for-women.webp",
+            "sha256": "787a844a5b4ab6694706a2082d2f8c9da92c4473744376fb8343d479f7ecd980"
+        },
+        "images/category/for-women.webp": {
+            "path": "dist/images/category/for-women.webp",
+            "sha256": "787a844a5b4ab6694706a2082d2f8c9da92c4473744376fb8343d479f7ecd980"
         },
         "dist/images/category/leather-collection.jpeg": {
             "path": "dist/images/category/leather-collection.jpeg",
@@ -105,37 +137,69 @@
             "path": "dist/images/category/leather-collection.jpeg",
             "sha256": "c3ecdaad6070bcade8bf148dbcbf86f7831738892eda532d98f13fa991dc3d08"
         },
+        "dist/images/category/leather-collection.webp": {
+            "path": "dist/images/category/leather-collection.webp",
+            "sha256": "eea005f1ed582df3fd3f42ac1c0df957d5179f9b7cdb18f9f4755a0d1be75a71"
+        },
+        "images/category/leather-collection.webp": {
+            "path": "dist/images/category/leather-collection.webp",
+            "sha256": "eea005f1ed582df3fd3f42ac1c0df957d5179f9b7cdb18f9f4755a0d1be75a71"
+        },
         "dist/images/category/motogp.jpeg": {
             "path": "dist/images/category/motogp.jpeg",
-            "sha256": "e0d6e525bf0e9c479cb7eb361aa2d7154cbff780cd0d1dd138ad4eedf467787f"
+            "sha256": "76a57a943b60c100497fe7e1c2a57e682916c9c746845d6fa0cada3666482607"
         },
         "images/category/motogp.jpeg": {
             "path": "dist/images/category/motogp.jpeg",
-            "sha256": "e0d6e525bf0e9c479cb7eb361aa2d7154cbff780cd0d1dd138ad4eedf467787f"
+            "sha256": "76a57a943b60c100497fe7e1c2a57e682916c9c746845d6fa0cada3666482607"
+        },
+        "dist/images/category/motogp.webp": {
+            "path": "dist/images/category/motogp.webp",
+            "sha256": "a8fadb7bc71323bc45cd7e0b696c2f8a25b1e770636fc08a305eeecf4975ffb5"
+        },
+        "images/category/motogp.webp": {
+            "path": "dist/images/category/motogp.webp",
+            "sha256": "a8fadb7bc71323bc45cd7e0b696c2f8a25b1e770636fc08a305eeecf4975ffb5"
         },
         "dist/images/category/motorcycle.jpeg": {
             "path": "dist/images/category/motorcycle.jpeg",
-            "sha256": "af1c073c0c1297d6665b441bd758612789d2d0bce2091b907e5dce4ec834493d"
+            "sha256": "a783e07b8a28a8a8ae7369582ded06fb0e242ac3fa8cc2a7bfe834765f4d0653"
         },
         "images/category/motorcycle.jpeg": {
             "path": "dist/images/category/motorcycle.jpeg",
-            "sha256": "af1c073c0c1297d6665b441bd758612789d2d0bce2091b907e5dce4ec834493d"
+            "sha256": "a783e07b8a28a8a8ae7369582ded06fb0e242ac3fa8cc2a7bfe834765f4d0653"
+        },
+        "dist/images/category/motorcycle.webp": {
+            "path": "dist/images/category/motorcycle.webp",
+            "sha256": "21024559776c370307625541a425a6d78a674580ff7406d0ffdb732dd04f56dd"
+        },
+        "images/category/motorcycle.webp": {
+            "path": "dist/images/category/motorcycle.webp",
+            "sha256": "21024559776c370307625541a425a6d78a674580ff7406d0ffdb732dd04f56dd"
         },
         "dist/images/category/shop-by-brands.jpeg": {
             "path": "dist/images/category/shop-by-brands.jpeg",
-            "sha256": "7ed14af12e8f12642f36c3af174929080cab7b8b5dfd05da47aef7a8d18d1782"
+            "sha256": "b494823df5af5e2051315d26c94802f9b35c5a2aeb512b2df0eef7edf13b5161"
         },
         "images/category/shop-by-brands.jpeg": {
             "path": "dist/images/category/shop-by-brands.jpeg",
-            "sha256": "7ed14af12e8f12642f36c3af174929080cab7b8b5dfd05da47aef7a8d18d1782"
+            "sha256": "b494823df5af5e2051315d26c94802f9b35c5a2aeb512b2df0eef7edf13b5161"
+        },
+        "dist/images/category/shop-by-brands.webp": {
+            "path": "dist/images/category/shop-by-brands.webp",
+            "sha256": "01a6cf813adbc6cd60cf90156a4e0aac3f566e4d788a5e349787e2b8d3ff69dc"
+        },
+        "images/category/shop-by-brands.webp": {
+            "path": "dist/images/category/shop-by-brands.webp",
+            "sha256": "01a6cf813adbc6cd60cf90156a4e0aac3f566e4d788a5e349787e2b8d3ff69dc"
         },
         "dist/images/favicon.svg": {
             "path": "dist/images/favicon.svg",
-            "sha256": "0b3a5202570590fcd2ef3da99aa41365797cad001d082e1dc587255384ff0afe"
+            "sha256": "63a2c4575cf24d5cd68a940f0b220af23eced855183a4dcbc884d59ea1a72eac"
         },
         "images/favicon.svg": {
             "path": "dist/images/favicon.svg",
-            "sha256": "0b3a5202570590fcd2ef3da99aa41365797cad001d082e1dc587255384ff0afe"
+            "sha256": "63a2c4575cf24d5cd68a940f0b220af23eced855183a4dcbc884d59ea1a72eac"
         },
         "dist/images/gallery/bespoke-getting.jpeg": {
             "path": "dist/images/gallery/bespoke-getting.jpeg",
@@ -145,6 +209,14 @@
             "path": "dist/images/gallery/bespoke-getting.jpeg",
             "sha256": "877e6404b2ecdc289033e5e5596b0a54eeb12dd3a73a4c4a52411fdb1d89a81c"
         },
+        "dist/images/gallery/bespoke-getting.webp": {
+            "path": "dist/images/gallery/bespoke-getting.webp",
+            "sha256": "aa40bcb2129bcad87cd627595c9158c4a976fc5b5a54d4ad86bd7341349fdac0"
+        },
+        "images/gallery/bespoke-getting.webp": {
+            "path": "dist/images/gallery/bespoke-getting.webp",
+            "sha256": "aa40bcb2129bcad87cd627595c9158c4a976fc5b5a54d4ad86bd7341349fdac0"
+        },
         "dist/images/gallery/caring-for-leather.jpeg": {
             "path": "dist/images/gallery/caring-for-leather.jpeg",
             "sha256": "a6f950187cfa76ae629ad8802807ab1b0d455c449e84e68cd7dc797a91640762"
@@ -152,6 +224,14 @@
         "images/gallery/caring-for-leather.jpeg": {
             "path": "dist/images/gallery/caring-for-leather.jpeg",
             "sha256": "a6f950187cfa76ae629ad8802807ab1b0d455c449e84e68cd7dc797a91640762"
+        },
+        "dist/images/gallery/caring-for-leather.webp": {
+            "path": "dist/images/gallery/caring-for-leather.webp",
+            "sha256": "1dfef96772ed282df58634a9a049d3fea668a43fec778a66c1d6982ab8c452d6"
+        },
+        "images/gallery/caring-for-leather.webp": {
+            "path": "dist/images/gallery/caring-for-leather.webp",
+            "sha256": "1dfef96772ed282df58634a9a049d3fea668a43fec778a66c1d6982ab8c452d6"
         },
         "dist/images/gallery/hidetohide.jpeg": {
             "path": "dist/images/gallery/hidetohide.jpeg",
@@ -161,6 +241,14 @@
             "path": "dist/images/gallery/hidetohide.jpeg",
             "sha256": "bde0f3ecf5ab338c33740e85602740fc78d6ba4aed2f2aa64430a3964e0dfff9"
         },
+        "dist/images/gallery/hidetohide.webp": {
+            "path": "dist/images/gallery/hidetohide.webp",
+            "sha256": "a47450872cf851ca3d66b7eaf998e22db99c9c8770c66657a1fb0e3c4949118e"
+        },
+        "images/gallery/hidetohide.webp": {
+            "path": "dist/images/gallery/hidetohide.webp",
+            "sha256": "a47450872cf851ca3d66b7eaf998e22db99c9c8770c66657a1fb0e3c4949118e"
+        },
         "dist/images/gallery/newsletter.jpeg": {
             "path": "dist/images/gallery/newsletter.jpeg",
             "sha256": "0d79fec6402639e71baeae521152b6d0c77ddaaa17988c7a58c9f68e180bb1be"
@@ -168,6 +256,14 @@
         "images/gallery/newsletter.jpeg": {
             "path": "dist/images/gallery/newsletter.jpeg",
             "sha256": "0d79fec6402639e71baeae521152b6d0c77ddaaa17988c7a58c9f68e180bb1be"
+        },
+        "dist/images/gallery/newsletter.webp": {
+            "path": "dist/images/gallery/newsletter.webp",
+            "sha256": "265bca5f0415bcfc646d32eb6006b25741fe907befc5a393e7f80b805d29ea73"
+        },
+        "images/gallery/newsletter.webp": {
+            "path": "dist/images/gallery/newsletter.webp",
+            "sha256": "265bca5f0415bcfc646d32eb6006b25741fe907befc5a393e7f80b805d29ea73"
         },
         "dist/images/hero/banner-1-mobile.jpeg": {
             "path": "dist/images/hero/banner-1-mobile.jpeg",
@@ -177,6 +273,14 @@
             "path": "dist/images/hero/banner-1-mobile.jpeg",
             "sha256": "8930738282c71ad614af0b2e55a1824cfde30c27eebe5c1fd7f3f2e1976fffa1"
         },
+        "dist/images/hero/banner-1-mobile.webp": {
+            "path": "dist/images/hero/banner-1-mobile.webp",
+            "sha256": "df1eea08cc34a75820004421adcceee0d86bd6b3717a3e9e5d4cb499ecd42873"
+        },
+        "images/hero/banner-1-mobile.webp": {
+            "path": "dist/images/hero/banner-1-mobile.webp",
+            "sha256": "df1eea08cc34a75820004421adcceee0d86bd6b3717a3e9e5d4cb499ecd42873"
+        },
         "dist/images/hero/banner-1-wide.jpeg": {
             "path": "dist/images/hero/banner-1-wide.jpeg",
             "sha256": "4dc7ab1f03ebce6b847dd5707f41931e986bb345f71bb6129c2e1760c814eda7"
@@ -184,6 +288,14 @@
         "images/hero/banner-1-wide.jpeg": {
             "path": "dist/images/hero/banner-1-wide.jpeg",
             "sha256": "4dc7ab1f03ebce6b847dd5707f41931e986bb345f71bb6129c2e1760c814eda7"
+        },
+        "dist/images/hero/banner-1-wide.webp": {
+            "path": "dist/images/hero/banner-1-wide.webp",
+            "sha256": "0ea8672beeaa5747d7760b7d83848988a46bab89e9c7ae92fea25b7a81d6812f"
+        },
+        "images/hero/banner-1-wide.webp": {
+            "path": "dist/images/hero/banner-1-wide.webp",
+            "sha256": "0ea8672beeaa5747d7760b7d83848988a46bab89e9c7ae92fea25b7a81d6812f"
         },
         "dist/images/hero/banner-1.jpeg": {
             "path": "dist/images/hero/banner-1.jpeg",
@@ -193,6 +305,14 @@
             "path": "dist/images/hero/banner-1.jpeg",
             "sha256": "898b91a9c7a3fdef034a5fb2a3ff8fdc7c530acd36da5988fbc5b88943ac0793"
         },
+        "dist/images/hero/banner-1.webp": {
+            "path": "dist/images/hero/banner-1.webp",
+            "sha256": "c25979d1384085d32d315407e5f06bfb166bdcfb351b06ed37bd1a6da100c92c"
+        },
+        "images/hero/banner-1.webp": {
+            "path": "dist/images/hero/banner-1.webp",
+            "sha256": "c25979d1384085d32d315407e5f06bfb166bdcfb351b06ed37bd1a6da100c92c"
+        },
         "dist/images/hero/banner-2-mobile.jpeg": {
             "path": "dist/images/hero/banner-2-mobile.jpeg",
             "sha256": "a2f13078f6c6f2c12c00cc6c5cff198c4b62694f855ab824728e07199babaf44"
@@ -200,6 +320,14 @@
         "images/hero/banner-2-mobile.jpeg": {
             "path": "dist/images/hero/banner-2-mobile.jpeg",
             "sha256": "a2f13078f6c6f2c12c00cc6c5cff198c4b62694f855ab824728e07199babaf44"
+        },
+        "dist/images/hero/banner-2-mobile.webp": {
+            "path": "dist/images/hero/banner-2-mobile.webp",
+            "sha256": "2f710803f0a1e4a4f4c925ea887a7371ee16973371ed460b3ebee9d69c4bd9c9"
+        },
+        "images/hero/banner-2-mobile.webp": {
+            "path": "dist/images/hero/banner-2-mobile.webp",
+            "sha256": "2f710803f0a1e4a4f4c925ea887a7371ee16973371ed460b3ebee9d69c4bd9c9"
         },
         "dist/images/hero/banner-2-wide.jpeg": {
             "path": "dist/images/hero/banner-2-wide.jpeg",
@@ -209,6 +337,14 @@
             "path": "dist/images/hero/banner-2-wide.jpeg",
             "sha256": "b3f644b8a12e19c908ef4963bf56e305e8f2dd20d726372237699a9b36d7d48c"
         },
+        "dist/images/hero/banner-2-wide.webp": {
+            "path": "dist/images/hero/banner-2-wide.webp",
+            "sha256": "c3de0a0e13b6d380accac96e93e468e320e81a064d639d70c00f25d4da5b1a9e"
+        },
+        "images/hero/banner-2-wide.webp": {
+            "path": "dist/images/hero/banner-2-wide.webp",
+            "sha256": "c3de0a0e13b6d380accac96e93e468e320e81a064d639d70c00f25d4da5b1a9e"
+        },
         "dist/images/hero/banner-2.jpeg": {
             "path": "dist/images/hero/banner-2.jpeg",
             "sha256": "852e4709bc516a4c833941ffe4721b853ebbcd8f469409ee86dbf8909485e442"
@@ -216,6 +352,14 @@
         "images/hero/banner-2.jpeg": {
             "path": "dist/images/hero/banner-2.jpeg",
             "sha256": "852e4709bc516a4c833941ffe4721b853ebbcd8f469409ee86dbf8909485e442"
+        },
+        "dist/images/hero/banner-2.webp": {
+            "path": "dist/images/hero/banner-2.webp",
+            "sha256": "e18cdde1ac7e1c6c0423658ab4cc16009112b221c6625ed35e54c041f6a00a2b"
+        },
+        "images/hero/banner-2.webp": {
+            "path": "dist/images/hero/banner-2.webp",
+            "sha256": "e18cdde1ac7e1c6c0423658ab4cc16009112b221c6625ed35e54c041f6a00a2b"
         },
         "dist/images/hero/banner-3-mobile.jpeg": {
             "path": "dist/images/hero/banner-3-mobile.jpeg",
@@ -225,6 +369,14 @@
             "path": "dist/images/hero/banner-3-mobile.jpeg",
             "sha256": "500de4b780dd3d4f01d1a2b9b4d083cf01dc608a4eeb4b3083f8d87bcfbabc09"
         },
+        "dist/images/hero/banner-3-mobile.webp": {
+            "path": "dist/images/hero/banner-3-mobile.webp",
+            "sha256": "e23dae078f0e87bd7852b292e29dbd3e76be860b9984ad3fa0ac182badc328bd"
+        },
+        "images/hero/banner-3-mobile.webp": {
+            "path": "dist/images/hero/banner-3-mobile.webp",
+            "sha256": "e23dae078f0e87bd7852b292e29dbd3e76be860b9984ad3fa0ac182badc328bd"
+        },
         "dist/images/hero/banner-3-wide.jpeg": {
             "path": "dist/images/hero/banner-3-wide.jpeg",
             "sha256": "e9961ae52be5f198065cdf96177ffc82331d90f7a46c8865916d8dab47475bb6"
@@ -233,6 +385,14 @@
             "path": "dist/images/hero/banner-3-wide.jpeg",
             "sha256": "e9961ae52be5f198065cdf96177ffc82331d90f7a46c8865916d8dab47475bb6"
         },
+        "dist/images/hero/banner-3-wide.webp": {
+            "path": "dist/images/hero/banner-3-wide.webp",
+            "sha256": "890ebb997f6c6b6351eb1540ff18eb7ea1f4c458d6792d431549745b8eb7722e"
+        },
+        "images/hero/banner-3-wide.webp": {
+            "path": "dist/images/hero/banner-3-wide.webp",
+            "sha256": "890ebb997f6c6b6351eb1540ff18eb7ea1f4c458d6792d431549745b8eb7722e"
+        },
         "dist/images/hero/banner-3.jpeg": {
             "path": "dist/images/hero/banner-3.jpeg",
             "sha256": "c67d8c92a2a54bd751baac795ae4de4a26034a5a4c24316d22cb0efdd1dd80be"
@@ -240,6 +400,14 @@
         "images/hero/banner-3.jpeg": {
             "path": "dist/images/hero/banner-3.jpeg",
             "sha256": "c67d8c92a2a54bd751baac795ae4de4a26034a5a4c24316d22cb0efdd1dd80be"
+        },
+        "dist/images/hero/banner-3.webp": {
+            "path": "dist/images/hero/banner-3.webp",
+            "sha256": "051482bdcd5a0940ad7299665f2fe0e3751dc3e4d9f0d14c434ecf50d0b49c81"
+        },
+        "images/hero/banner-3.webp": {
+            "path": "dist/images/hero/banner-3.webp",
+            "sha256": "051482bdcd5a0940ad7299665f2fe0e3751dc3e4d9f0d14c434ecf50d0b49c81"
         },
         "dist/images/hero.jpg": {
             "path": "dist/images/hero.jpg",
@@ -265,6 +433,14 @@
             "path": "dist/images/showcase/customize.jpeg",
             "sha256": "19e9ce51f03991edf91819519fc4907412b60c92445018a67779943700c1b858"
         },
+        "dist/images/showcase/customize.webp": {
+            "path": "dist/images/showcase/customize.webp",
+            "sha256": "66c0b162a445504ae6dff0dcd47b60faa54098c3b5ca0eb2d78dfd842c22da16"
+        },
+        "images/showcase/customize.webp": {
+            "path": "dist/images/showcase/customize.webp",
+            "sha256": "66c0b162a445504ae6dff0dcd47b60faa54098c3b5ca0eb2d78dfd842c22da16"
+        },
         "dist/images/showcase/leather-collection.jpeg": {
             "path": "dist/images/showcase/leather-collection.jpeg",
             "sha256": "7ed14af12e8f12642f36c3af174929080cab7b8b5dfd05da47aef7a8d18d1782"
@@ -272,6 +448,14 @@
         "images/showcase/leather-collection.jpeg": {
             "path": "dist/images/showcase/leather-collection.jpeg",
             "sha256": "7ed14af12e8f12642f36c3af174929080cab7b8b5dfd05da47aef7a8d18d1782"
+        },
+        "dist/images/showcase/leather-collection.webp": {
+            "path": "dist/images/showcase/leather-collection.webp",
+            "sha256": "7f75ba1a8d071b5f1d306b8516a9521dc61dadf8a08fc8e967ca4380282af454"
+        },
+        "images/showcase/leather-collection.webp": {
+            "path": "dist/images/showcase/leather-collection.webp",
+            "sha256": "7f75ba1a8d071b5f1d306b8516a9521dc61dadf8a08fc8e967ca4380282af454"
         },
         "dist/images/showcase/moto-speeds.jpeg": {
             "path": "dist/images/showcase/moto-speeds.jpeg",
@@ -281,13 +465,21 @@
             "path": "dist/images/showcase/moto-speeds.jpeg",
             "sha256": "601a99a7b9eb9cb7ac44047b4a5eafe6f7a9707df0d641eeb1c03cb314f50c78"
         },
+        "dist/images/showcase/moto-speeds.webp": {
+            "path": "dist/images/showcase/moto-speeds.webp",
+            "sha256": "8720bcba8b90ea41f7aaba8f8196ad91b544ea696e966f2937819a8f4ebdc5fa"
+        },
+        "images/showcase/moto-speeds.webp": {
+            "path": "dist/images/showcase/moto-speeds.webp",
+            "sha256": "8720bcba8b90ea41f7aaba8f8196ad91b544ea696e966f2937819a8f4ebdc5fa"
+        },
         "dist/storefront.css": {
             "path": "dist/storefront.css",
             "sha256": "359c107ba64500dd36d940b1ceaa1cfd4eb55de7680de1cea04e129ed99252d0"
         },
         "dist/theme.css": {
             "path": "dist/theme.css",
-            "sha256": "06ecc62dd37143886539adf4c849cfc829d63394ed08fc56d46993f27208eeee"
+            "sha256": "bcd8f2784ec44172e82fe52862a27079ba098d4107f30da3129ac28a455f1381"
         }
     }
 }

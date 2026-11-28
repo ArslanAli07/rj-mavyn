@@ -672,6 +672,30 @@
     </div>
 </dialog>
 <div class="toast" role="status" aria-live="polite" hidden></div>
+@unless($theme['preview'] || request()->routeIs('checkout*', 'admin.*', 'login', 'register', 'password.*'))
+    @php $popupImage = theme_asset('images/gallery/newsletter.jpeg'); @endphp
+    <div class="rj-popup" id="newsletter-popup" role="dialog" aria-modal="true" aria-labelledby="newsletter-popup-title" hidden>
+        <div class="rj-popup__backdrop" data-popup-close></div>
+        <div class="rj-popup__panel" tabindex="-1">
+            <button type="button" class="rj-popup__x" data-popup-close aria-label="Close"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+            <div class="rj-popup__body">
+                <h2 class="rj-popup__title" id="newsletter-popup-title"><span>Enjoy</span><strong>10% Off</strong><span class="rj-popup__sub">When you sign up to our newsletter*</span></h2>
+                <p class="rj-popup__pitch">Join the {{ $storeName }} community. Subscribe to our newsletter for access to exclusive offers, and inspiration for wherever you may be headed.</p>
+                <form class="rj-newsletter-form rj-popup__form" action="{{ route('newsletter.subscribe') }}" method="POST">@csrf<x-honeypot suffix="-popup" />
+                    <label class="sr-only" for="popup-email">Email address</label>
+                    <input id="popup-email" type="email" name="email" autocomplete="email" placeholder="Email Address" required maxlength="255">
+                    <label class="sr-only" for="popup-name">First name (optional)</label>
+                    <input id="popup-name" type="text" name="name" autocomplete="given-name" placeholder="First Name (Optional)" maxlength="255">
+                    <button type="submit" class="rj-popup__btn rj-popup__btn--solid">Continue</button>
+                    <button type="button" class="rj-popup__btn" data-popup-close>No thanks</button>
+                    <p class="rj-popup__status" data-form-status role="status" aria-live="polite"></p>
+                </form>
+                <p class="rj-popup__legal">*Valid for your first order only and excludes Sale items. By submitting your details, you confirm you are age 16+. View our <a href="{{ route('privacy') }}">Privacy Policy</a></p>
+            </div>
+            @if($popupImage)<div class="rj-popup__media"><img src="{{ $popupImage }}" alt="" loading="lazy" decoding="async"></div>@endif
+        </div>
+    </div>
+@endunless
 @stack('scripts')
 @if($theme['preview'])
     <aside role="status" class="fixed bottom-0 inset-x-0 z-[100] bg-white border-t p-3 text-center">Theme preview · Changes are not saved. Forms are disabled. <a href="{{ route('admin.themes.index') }}">Return to themes</a></aside>

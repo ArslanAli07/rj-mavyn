@@ -491,11 +491,48 @@ function ready() {
             const response = await fetch(form.action,{method:'POST',body,headers:{'Accept':'application/json','X-CSRF-TOKEN':body.get('_token')}});
             const data = await response.json();
             if (!response.ok || !data.success) throw new Error(data.message || Object.values(data.errors || {}).flat()[0] || 'Please check your selections.');
-            if (isNewsletter) { $('[data-form-status]',form).textContent = 'Thank you for subscribing.'; form.reset(); }
+            if (isNewsletter) { $('[data-form-status]',form).textContent = 'Thank you for subscribing.'; form.reset(); form.dispatchEvent(new CustomEvent('newsletter:subscribed',{bubbles:true})); }
             else { await window.updateCartDrawer(); if (isCart) motion.openDialog($('#bag-dialog')); toast(isRemove ? 'Removed from bag.' : data.message); }
         } catch (error) { if (isNewsletter) $('[data-form-status]',form).textContent = error.message; else toast(error.message); }
         finally { delete form.dataset.submitting; if (button) button.disabled = false; }
     });
+    // Newsletter popup: appears once the visitor has scrolled a little; a dismissal
+    // is remembered for 14 days and a subscription for a year.
+    const popup = $('#newsletter-popup');
+    if (popup) {
+        const KEY = 'rj_newsletter_popup', store = {
+            get: () => { try { return JSON.parse(localStorage.getItem(KEY)) || null; } catch { return null; } },
+            set: (state, days) => { try { localStorage.setItem(KEY, JSON.stringify({state, until: Date.now() + days * 864e5})); } catch {} },
+        };
+        const saved = store.get();
+        if (!saved || saved.until < Date.now()) {
+            let shown = false, lastFocus = null;
+            const panel = $('.rj-popup__panel',popup);
+            const hide = () => { popup.hidden = true; document.body.classList.remove('rj-popup-open'); document.removeEventListener('keydown', onKey); lastFocus?.focus?.(); };
+            const close = days => { store.set('dismissed', days); hide(); };
+            function onKey(event) {
+                if (event.key === 'Escape') return close(14);
+                if (event.key !== 'Tab') return;
+                const items = $$('a[href],button:not([disabled]),input:not([tabindex="-1"])',panel).filter(el => el.offsetParent);
+                if (!items.length) return;
+                const first = items[0], last = items[items.length - 1];
+                if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+                else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+            }
+            const open = () => {
+                if (shown) return;
+                // Never interrupt an open drawer/dialog or someone typing elsewhere; retry on the next scroll.
+                if (document.querySelector('dialog[open]') || /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName)) return;
+                shown = true; window.removeEventListener('scroll', onScroll);
+                lastFocus = document.activeElement; popup.hidden = false; document.body.classList.add('rj-popup-open');
+                document.addEventListener('keydown', onKey); $('input[type=email]',popup)?.focus({preventScroll:true});
+            };
+            function onScroll() { if (window.scrollY > Math.min(500, window.innerHeight * 0.6)) open(); }
+            window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+            popup.addEventListener('click', event => { if (event.target.closest('[data-popup-close]')) close(14); });
+            popup.addEventListener('newsletter:subscribed', () => { store.set('subscribed', 365); setTimeout(hide, 2500); });
+        }
+    }
     // Product page narrative: the anchor row (and a visited hash) opens the
     // matching leaf before the browser smooth-scrolls down to it.
     const openProductSection = targetId => {

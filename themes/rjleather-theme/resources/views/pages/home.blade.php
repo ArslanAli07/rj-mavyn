@@ -16,17 +16,29 @@
             'category' => $category,
         ])->values();
 
-        $allProducts = $homeCategories->flatMap(fn ($category) => $category->products)->unique('id')->values();
-        $bestsellers = $allProducts->filter(fn ($product) => $product->is_bestseller)->values();
-        if ($bestsellers->count() < 4) {
-            $bestsellers = $allProducts->filter(fn ($product) => $product->is_featured)->values();
+        // Sliders follow the merchandising rank (catalog:rank-products): retouched, fuller-gallery pieces first,
+        // interleaved across categories. Lower display_order shows first.
+        // Each group arrives ranked; alternate between groups (Men, Women, MotoGP…) so rows mix the catalogue.
+        $groupLists = $homeCategories->map(fn ($category) => $category->products->sortBy(fn ($product) => [$product->display_order, $product->id])->values());
+        $allProducts = collect();
+        for ($i = 0, $longest = $groupLists->max(fn ($list) => $list->count()) ?? 0; $i < $longest; $i++) {
+            foreach ($groupLists as $list) {
+                if (isset($list[$i])) {
+                    $allProducts->push($list[$i]);
+                }
+            }
         }
-        if ($bestsellers->count() < 4) {
-            $bestsellers = $allProducts;
-        }
+        $allProducts = $allProducts->unique('id')->values();
+        $customizeIds = $homeCategories->firstWhere('slug', 'customize')?->products->pluck('id')->all() ?? [];
+        $retouchedBelow = \App\Console\Commands\RankProductsCommand::UNRANKED_OFFSET;
+        // The pools above are chosen on plain columns; only the cards actually shown need sizes and options.
+        $cardReady = fn ($products) => \Illuminate\Database\Eloquent\Collection::make($products->values()->all())->loadMissing(['variants', 'optionGroups.values']);
+        // Flagged bestsellers/featured pieces lead only when their photography is up to the row; the rest of the
+        // row is the top of the ranking.
+        $bestsellers = $allProducts->filter(fn ($product) => ($product->is_bestseller || $product->is_featured) && $product->display_order < $retouchedBelow)->values();
         $newArrivals = $allProducts->filter(fn ($product) => $product->is_new_arrival)->values();
         if ($newArrivals->count() < 4) {
-            $newArrivals = $allProducts->sortByDesc(fn ($product) => $product->created_at?->timestamp ?? 0)->values();
+            $newArrivals = $allProducts;
         }
 
         /*
@@ -59,12 +71,16 @@
          * swap-out list still applies there — otherwise a rejected product
          * simply returns through the back door.
          */
-        $padSellers = function ($products, int $count = 10) use ($allProducts, $topSellersExcluded) {
+        $padSellers = function ($products, int $count = 10) use ($allProducts, $topSellersExcluded, $retouchedBelow, $customizeIds) {
             $products = $products->unique('id')->values();
             if ($products->count() >= $count) {
                 return $products->take($count);
             }
-            $extra = $allProducts->reject(fn ($product) => $products->contains('id', $product->id)
+            // The lead row tops up with retouched pieces first (stable sort keeps the group alternation).
+            // Customize pieces are design sketches, not product photos; they keep their own tile instead.
+            $extra = $allProducts->sortBy(fn ($product) => $product->display_order < $retouchedBelow ? 0 : 1)
+                ->reject(fn ($product) => $products->contains('id', $product->id)
+                || in_array($product->id, $customizeIds, true)
                 || in_array($product->slug, $topSellersExcluded, true));
             return $products->merge($extra)->take($count)->values();
         };
@@ -81,6 +97,8 @@
             }
         };
         $photoFor = fn (string $folder, string $name) => $bundledPhoto($folder.'/'.str($name)->slug().'.jpeg');
+        // Every bundled JPEG ships with a smaller WebP twin (same path, .webp); library uploads keep their own formats.
+        $webpFor = fn (?string $url) => $url && str_contains($url, '/theme-assets/') && preg_match('/\.jpe?g$/i', $url) ? preg_replace('/\.jpe?g$/i', '.webp', $url) : null;
 
         /*
          * Community strip: the theme's bundled workshop photography is the
@@ -149,8 +167,12 @@
     <section class="rj-hero">
         <div class="rj-hero__media">
             <picture>
-                @if($heroMobile ?? null)<source media="(max-width: 767px)" srcset="{{ $heroMobile }}">@endif
-                <img src="{{ $heroImage }}" alt="{{ $hero?->image_alt ?? $heroTitle }}" fetchpriority="high">
+                @if($heroMobile ?? null)
+                    @if($webpFor($heroMobile))<source media="(max-width: 767px)" type="image/webp" srcset="{{ $webpFor($heroMobile) }}">@endif
+                    <source media="(max-width: 767px)" srcset="{{ $heroMobile }}">
+                @endif
+                @if($webpFor($heroImage))<source type="image/webp" srcset="{{ $webpFor($heroImage) }}">@endif
+                <img src="{{ $heroImage }}" alt="{{ $hero?->image_alt ?? $heroTitle }}" fetchpriority="high" width="2200" height="1228">
             </picture>
             <span class="rj-hero__scrim"></span>
         </div>
@@ -181,7 +203,7 @@
         </div>
         <div class="rj-carousel-wrap">
             <div class="rj-carousel" id="carousel-bestsellers" data-scroller>
-                @foreach($bestsellers->take(10) as $product)
+                @foreach($cardReady($bestsellers->take(10)) as $product)
                     <div class="rj-carousel__slide"><x-product-card :product="$product" /></div>
                 @endforeach
             </div>
@@ -190,47 +212,39 @@
         </div>
     </section>
 
-    {{-- Category CTA cards: three portrait tiles, then two wide ones — the
-         reference pairs two card designs in one section. --}}
-    @if($ctaCards->isNotEmpty())
-        <section class="rj-section rj-cta-band" aria-label="Shop by category">
-            <div class="rj-cta-row rj-cta-row--thirds">
-                @foreach($ctaCards as $card)
-                    @php
-                        $category = $card['category'] ?? null;
-                        $cardName = preg_replace('/^for\s+/i', '', $card['name']);
-                        $cardPhoto = $photoFor('category', $card['name']) ?: ($card['slug'] ? $photoFor('category', $card['slug']) : null);
-                    @endphp
-                    <a class="rj-cta rj-cta--third" href="{{ $category ? route('category.show', $category->slug) : route('shop') }}">
-                        <span class="rj-cta__media">
-                            @if($cardPhoto)
-                                <img src="{{ $cardPhoto }}" alt="{{ $cardName }}" loading="lazy">
-                            @elseif($category && ($category->image_asset_id || $category->image))
-                                <img src="{{ $category->image_url }}" srcset="{{ $category->image_srcset }}" alt="{{ $category->image_alt }}" loading="lazy">
-                            @else
-                                <span class="rj-media-frame" data-ratio="4/5"><span>{{ $cardName }}</span></span>
-                            @endif
-                            <span class="rj-cta__overlay"></span>
-                            <span class="rj-cta__content">
-                                <h2 class="rj-cta__title" @if($loop->first) id="cta-title" @endif>{{ $cardName }}</h2>
-                                <span class="rj-cta__button">Shop now <svg class="icon" viewBox="0 0 18 12" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m11.838.75 4.912 5m0 0-4.912 5m4.912-5h-16"/></svg></span>
-                            </span>
-                        </span>
-                    </a>
-                @endforeach
-            </div>
-            @if($ctaSecondary->isNotEmpty())
+    {{-- Category storytelling: two tiles, then a slider of their products, repeated
+         for each pair. Brands and Customize close the run without a slider. --}}
+    @php
+        $bySlug = $groups->keyBy('slug');
+        // Curated hero pieces per pair (see HomeController::showcaseProducts); anything
+        // already in the bestselling row is skipped so no photo repeats on the page.
+        $bestsellerIds = $bestsellers->take(10)->pluck('id');
+        $mixProducts = function (string $key, int $count = 10) use ($showcase, $padRow, $bestsellerIds) {
+            $picked = collect($showcase[$key] ?? [])
+                ->reject(fn ($product) => $bestsellerIds->contains($product->id))->take($count)->values();
+            return $picked->count() >= 4 ? $picked : $padRow($picked, $count);
+        };
+        $ctaPairs = [
+            ['slugs' => ['for-men', 'for-women'], 'slider' => ['key' => 'men-women', 'id' => 'carousel-men-women', 'title' => 'Men & Women', 'href' => route('shop')]],
+            ['slugs' => ['motogp', 'motorcycle'], 'slider' => ['key' => 'motogp-motorcycle', 'id' => 'carousel-motogp-motorcycle', 'title' => 'MotoGP & Motorcycle', 'href' => route('shop')]],
+            ['slugs' => ['shop-by-brands', 'customize'], 'slider' => null],
+        ];
+    @endphp
+    @foreach($ctaPairs as $pair)
+        @php $pairCards = collect($pair['slugs'])->map(fn ($slug) => $bySlug[$slug] ?? null)->filter()->values(); @endphp
+        @if($pairCards->isNotEmpty())
+            <section class="rj-section rj-cta-band" aria-label="{{ $pairCards->pluck('name')->implode(' and ') }}">
                 <div class="rj-cta-row rj-cta-row--halves">
-                    @foreach($ctaSecondary as $card)
+                    @foreach($pairCards as $card)
                         @php
                             $category = $card['category'] ?? null;
                             $cardName = preg_replace('/^for\s+/i', '', $card['name']);
-                            $cardPhoto = $photoFor('category', $card['name']) ?: ($card['slug'] ? $photoFor('category', $card['slug']) : null);
+                            $cardPhoto = $photoFor('category', $card['name']) ?: ($card['slug'] ? $photoFor('category', $card['slug']) : null) ?: $photoFor('showcase', $card['slug']);
                         @endphp
                         <a class="rj-cta rj-cta--half" href="{{ $category ? route('category.show', $category->slug) : route('shop') }}">
                             <span class="rj-cta__media">
                                 @if($cardPhoto)
-                                    <img src="{{ $cardPhoto }}" alt="{{ $cardName }}" loading="lazy">
+                                    <picture>@if($webpFor($cardPhoto))<source type="image/webp" srcset="{{ $webpFor($cardPhoto) }}">@endif<img src="{{ $cardPhoto }}" alt="{{ $cardName }}" loading="lazy" decoding="async"></picture>
                                 @elseif($category && ($category->image_asset_id || $category->image))
                                     <img src="{{ $category->image_url }}" srcset="{{ $category->image_srcset }}" alt="{{ $category->image_alt }}" loading="lazy">
                                 @else
@@ -238,43 +252,37 @@
                                 @endif
                                 <span class="rj-cta__overlay"></span>
                                 <span class="rj-cta__content">
-                                    <h3 class="rj-cta__title">{{ $cardName }}</h3>
+                                    <h2 class="rj-cta__title">{{ $cardName }}</h2>
                                     <span class="rj-cta__button">Shop now <svg class="icon" viewBox="0 0 18 12" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m11.838.75 4.912 5m0 0-4.912 5m4.912-5h-16"/></svg></span>
                                 </span>
                             </span>
                         </a>
                     @endforeach
                 </div>
-            @endif
-        </section>
-    @endif
-
-    {{-- Further catalogue carousels, one per group --}}
-    @foreach($productRows as $row)
-        @php
-            $rowName = preg_replace('/^for\s+/i', '', $row['row']['name']);
-            $rowCategory = $row['row']['category'] ?? null;
-            $carouselId = 'carousel-'.str($rowName)->slug();
-        @endphp
-        <section class="rj-section" aria-labelledby="{{ $carouselId }}-title">
-            <div class="rj-container">
-                <div class="rj-section-head">
-                    <div class="rj-section-head__copy">
-                        <h2 class="rj-title" id="{{ $carouselId }}-title">{{ $rowName }}</h2>
+            </section>
+        @endif
+        @if($pair['slider'])
+            @php $slider = $pair['slider']; @endphp
+            <section class="rj-section" aria-labelledby="{{ $slider['id'] }}-title">
+                <div class="rj-container">
+                    <div class="rj-section-head">
+                        <div class="rj-section-head__copy">
+                            <h2 class="rj-title" id="{{ $slider['id'] }}-title">{{ $slider['title'] }}</h2>
+                        </div>
+                        <a class="rj-linkbtn" href="{{ $slider['href'] }}">View all <svg class="icon" viewBox="0 0 18 12" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m11.838.75 4.912 5m0 0-4.912 5m4.912-5h-16"/></svg></a>
                     </div>
-                    <a class="rj-linkbtn" href="{{ $rowCategory ? route('category.show', $rowCategory->slug) : route('shop') }}">View all <svg class="icon" viewBox="0 0 18 12" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m11.838.75 4.912 5m0 0-4.912 5m4.912-5h-16"/></svg></a>
                 </div>
-            </div>
-            <div class="rj-carousel-wrap">
-                <div class="rj-carousel" id="{{ $carouselId }}" data-scroller>
-                    @foreach($row['products']->take(10) as $product)
-                        <div class="rj-carousel__slide"><x-product-card :product="$product" /></div>
-                    @endforeach
+                <div class="rj-carousel-wrap">
+                    <div class="rj-carousel" id="{{ $slider['id'] }}" data-scroller>
+                        @foreach($cardReady($mixProducts($slider['key'])) as $product)
+                            <div class="rj-carousel__slide"><x-product-card :product="$product" /></div>
+                        @endforeach
+                    </div>
+                    <button class="rj-carousel__arrow rj-carousel__arrow--prev" data-scroll-target="#{{ $slider['id'] }}" data-scroll-step="-1" aria-label="Previous products"><svg class="icon" aria-hidden="true"><use href="#icon-chevron"/></svg></button>
+                    <button class="rj-carousel__arrow rj-carousel__arrow--next" data-scroll-target="#{{ $slider['id'] }}" data-scroll-step="1" aria-label="Next products"><svg class="icon" aria-hidden="true"><use href="#icon-chevron"/></svg></button>
                 </div>
-                <button class="rj-carousel__arrow rj-carousel__arrow--prev" data-scroll-target="#{{ $carouselId }}" data-scroll-step="-1" aria-label="Previous products"><svg class="icon" aria-hidden="true"><use href="#icon-chevron"/></svg></button>
-                <button class="rj-carousel__arrow rj-carousel__arrow--next" data-scroll-target="#{{ $carouselId }}" data-scroll-step="1" aria-label="Next products"><svg class="icon" aria-hidden="true"><use href="#icon-chevron"/></svg></button>
-            </div>
-        </section>
+            </section>
+        @endif
     @endforeach
 
     {{-- Ticker --}}
@@ -304,7 +312,7 @@
         <div class="rj-social">
                 @foreach($galleryMedia as $image)
                     <span class="rj-social__item">
-                        <img src="{{ $image['src'] ?? '' }}" alt="{{ $image['alt'] ?? $brandName }}" loading="lazy">
+                        <picture>@if($webpFor($image['src'] ?? null))<source type="image/webp" srcset="{{ $webpFor($image['src']) }}">@endif<img src="{{ $image['src'] ?? '' }}" alt="{{ $image['alt'] ?? $brandName }}" loading="lazy" decoding="async"></picture>
                     </span>
                 @endforeach
                 @if($galleryMedia->count() < 4)

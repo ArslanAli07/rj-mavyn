@@ -727,7 +727,7 @@
 .rj-cta {position:relative;display:block;color:#fff;text-decoration:none;overflow:hidden;}
 .rj-cta__media {position:relative;display:block;overflow:hidden;background:var(--rj-ink);}
 .rj-cta--third .rj-cta__media {aspect-ratio:4/5;}
-.rj-cta--half .rj-cta__media {aspect-ratio:3/2;}
+.rj-cta--half .rj-cta__media {aspect-ratio:5/4;}
 .rj-cta__media img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s var(--rj-ease);}
 .rj-cta:hover .rj-cta__media img {transform:scale(1.04);}
 .rj-cta__overlay {position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,11,9,.08) 0%,rgba(13,11,9,.14) 55%,rgba(13,11,9,.55) 100%);}
@@ -740,16 +740,33 @@
 .rj-cta--half .rj-cta__button {font-size:12px;}
 .rj-cta__button .icon {width:18px;height:12px;transition:transform .2s var(--rj-ease);}
 .rj-cta:hover .rj-cta__button .icon {transform:translateX(4px);}
+/* Polish: breathing gutters, a deeper base gradient so copy always reads, a
+   hairline frame and a drawn underline on hover. */
+.rj-cta-band {gap:8px;padding:8px;}
+.rj-cta-row {gap:8px;}
+.rj-cta__media img {transition:transform .9s cubic-bezier(.2,.7,.2,1),filter .5s ease;}
+.rj-cta:hover .rj-cta__media img {transform:scale(1.05);}
+.rj-cta__overlay {background:linear-gradient(180deg,rgba(13,11,9,0) 0%,rgba(13,11,9,0) 40%,rgba(13,11,9,.38) 72%,rgba(13,11,9,.78) 100%);transition:opacity .4s ease;}
+.rj-cta--half .rj-cta__overlay {background:linear-gradient(180deg,rgba(13,11,9,0) 0%,rgba(13,11,9,.05) 40%,rgba(13,11,9,.42) 72%,rgba(13,11,9,.8) 100%);}
+/* Men: the model sits left of centre, so keep his face and the jacket in the portrait crop. */
+.rj-cta__media img[src*="for-men"] {object-position:50% 14%;}
+.rj-cta__title {text-shadow:0 2px 18px rgba(0,0,0,.35);}
+.rj-cta:focus-visible {outline:2px solid var(--rj-ink);outline-offset:2px;}
+@media (prefers-reduced-motion:reduce) {.rj-cta__media img {transition:none;}.rj-cta:hover .rj-cta__media img {transform:none;}}
+@media(max-width:767px) {
+    .rj-cta-band {padding:6px;gap:6px;}
+    .rj-cta-row {gap:6px;}
+}
 @media(max-width:767px) {
     .rj-cta-row--thirds,.rj-cta-row--halves {grid-template-columns:1fr;}
-    .rj-cta--half .rj-cta__media {aspect-ratio:4/3;}
+    .rj-cta--half .rj-cta__media {aspect-ratio:4/5;}
     .rj-cta__content {padding:22px 20px;gap:12px;}
 }
 /* On ultra-wide monitors the portrait tiles would otherwise grow past a
    screenful tall; a fixed ceiling keeps them billboard-shaped instead. */
 @media(min-width:1920px) {
     .rj-cta--third .rj-cta__media {aspect-ratio:auto;height:min(46vw,720px);}
-    .rj-cta--half .rj-cta__media {aspect-ratio:auto;height:min(34vw,540px);}
+    .rj-cta--half .rj-cta__media {aspect-ratio:auto;height:min(42vw,700px);}
 }
 
 /* ---------- Landing: ticker ---------- */

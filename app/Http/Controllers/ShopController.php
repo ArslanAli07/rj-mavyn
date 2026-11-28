@@ -32,7 +32,7 @@ class ShopController extends Controller
             'gender' => 'nullable|string|max:40',
         ]);
         $priced = app(PricingService::class)->catalogQuery(Product::active());
-        $query = Product::query()->fromSub($priced, 'products')->with(['category', 'variants', 'optionGroups.values']);
+        $query = Product::query()->fromSub($priced, 'products')->with(['category', 'images', 'variants', 'optionGroups.values']);
 
         $categories = $this->tree->flat();
 

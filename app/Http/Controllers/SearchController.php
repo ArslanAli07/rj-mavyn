@@ -17,7 +17,7 @@ class SearchController extends Controller
 
         $products = collect();
         if (strlen($q) >= 2) {
-            $query = Product::active()->with(['category', 'variants', 'optionGroups.values']);
+            $query = Product::active()->with(['category', 'images', 'variants', 'optionGroups.values']);
 
             // Use FULLTEXT MATCH...AGAINST when available (MySQL/MariaDB).
             // Falls back to indexed LIKE on title + short_description only.

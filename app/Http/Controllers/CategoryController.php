@@ -36,7 +36,7 @@ class CategoryController extends Controller
         // A group shows everything filed underneath it, not only its own products.
         $query = Product::active()
             ->whereIn('category_id', $category->descendantIds())
-            ->with(['category', 'variants', 'optionGroups.values'])
+            ->with(['category', 'images', 'variants', 'optionGroups.values'])
             ->orderBy('display_order')
             ->latest();
 

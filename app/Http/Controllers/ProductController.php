@@ -28,7 +28,7 @@ class ProductController extends Controller
             ->where('category_id', $product->category_id)
             ->where('id', '!=', $product->id)
             ->select('id', 'title', 'slug', 'price', 'discount_price', 'main_image', 'category_id', 'is_active')
-            ->with(['category', 'variants', 'optionGroups.values'])
+            ->with(['category', 'images', 'variants', 'optionGroups.values'])
             ->orderBy('display_order')
             ->latest()
             ->take(4)

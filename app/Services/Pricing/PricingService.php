@@ -25,6 +25,9 @@ final class PricingService implements PriceBook
 
     private array $priceCache = [];
 
+    /** Ids of priced records loaded during this request, fetched together on the first price lookup. */
+    private array $expected = [];
+
     private bool $hasSchema = false;
 
     public function installed(): bool
@@ -36,6 +39,7 @@ final class PricingService implements PriceBook
     {
         $this->current = null;
         $this->priceCache = [];
+        $this->expected = [];
         $this->hasSchema = false;
     }
 
@@ -109,12 +113,36 @@ final class PricingService implements PriceBook
 
             return $variants->filter(fn ($row) => isset($prices[$row->priced_variant_id]))->mapWithKeys(fn ($row) => [(int) $row->id => $prices[$row->priced_variant_id]])->all();
         }
-        $namespace = $this->context()->revision.':'.$currency.':'.$kind;
-        $missing = array_values(array_filter($ids, fn ($id) => ! array_key_exists($id, $this->priceCache[$namespace] ?? [])));
+
+        return $this->rows($kind, $ids, $currency);
+    }
+
+    /** Record a priced model loaded in this request so its price is read in the same query as its siblings. */
+    public function expect(string $kind, int $id): void
+    {
+        $this->expected[$kind][$id] = true;
+    }
+
+    /** The stored currency row for one record, e.g. a product's own price (not its priced variant). */
+    public function storedPrice(string $kind, int $id, string $currency): ?array
+    {
+        return $this->rows($kind, [$id], $currency, $kind === 'product' ? 'stored' : $kind)[$id] ?? null;
+    }
+
+    private function rows(string $kind, array $ids, string $currency, ?string $bucket = null): array
+    {
+        $namespace = $this->context()->revision.':'.$currency.':'.($bucket ?? $kind);
+        $cached = $this->priceCache[$namespace] ?? [];
+        $missing = array_values(array_filter($ids, fn ($id) => ! array_key_exists($id, $cached)));
         if ($missing) {
-            $rows = DB::table('currency_prices')->useWritePdo()->where('kind', $kind)->where('currency', $currency)->whereIn('entity_id', $missing)->get()->keyBy('entity_id');
-            foreach ($missing as $id) {
-                $this->priceCache[$namespace][$id] = isset($rows[$id]) ? $this->moneyRow($rows[$id]) : null;
+            // Fetch every record of this kind loaded so far together, instead of one query per record.
+            $expected = array_slice(array_keys($this->expected[$kind] ?? []), -1000);
+            $missing = array_values(array_unique([...$missing, ...array_filter($expected, fn ($id) => ! array_key_exists($id, $cached))]));
+            foreach (array_chunk($missing, 500) as $chunk) {
+                $rows = DB::table('currency_prices')->useWritePdo()->where('kind', $kind)->where('currency', $currency)->whereIn('entity_id', $chunk)->get()->keyBy('entity_id');
+                foreach ($chunk as $id) {
+                    $this->priceCache[$namespace][$id] = isset($rows[$id]) ? $this->moneyRow($rows[$id]) : null;
+                }
             }
         }
 

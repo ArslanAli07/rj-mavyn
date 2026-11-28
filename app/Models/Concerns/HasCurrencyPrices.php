@@ -11,6 +11,15 @@ use Mavyn\Core\Money;
 /** Legacy writes remain in their stamped currency; normalized records are authoritative. */
 trait HasCurrencyPrices
 {
+    public static function bootHasCurrencyPrices(): void
+    {
+        static::retrieved(function ($model) {
+            if ($model->getKey() !== null) {
+                app(PricingService::class)->expect($model->priceKind(), (int) $model->getKey());
+            }
+        });
+    }
+
     public function delete()
     {
         $pricing = app(PricingService::class);
@@ -132,7 +141,7 @@ trait HasCurrencyPrices
             return (string) $legacy;
         }
         $value = $this->priceKind() === 'product'
-            ? DB::table('currency_prices')->where('kind', 'product')->where('entity_id', $this->id)->where('currency', $pricing->context()->currency)->value($key)
+            ? ($pricing->storedPrice('product', $this->id, $pricing->context()->currency)[$key] ?? null)
             : ($pricing->price($this->priceKind(), $this->id)[$key] ?? null);
 
         return $value === null ? null : Money::decimal($value);

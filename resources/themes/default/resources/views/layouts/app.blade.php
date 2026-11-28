@@ -54,6 +54,7 @@
     <style>[data-storefront-theme] { --color-primary: {{ $theme['settings']['accent_color'] }}; }</style>
     @foreach($theme['assets']['scripts'] as $url)<script type="module" src="{{ $url }}"></script>@endforeach
     @stack('head')
+    @include('components.site-verification')
 </head>
 <body data-storefront-theme="{{ $theme['id'] }}" class="font-sans bg-bg text-text antialiased storefront-theme pb-[calc(4.5rem+env(safe-area-inset-bottom))] md:pb-0"
       x-data="{ mobileOpen: false, searchOpen: false, cartOpen: false, scrolled: false, _scrollY: 0, orderingPausedNotice: {{ ordering_manually_enabled() ? 'false' : 'true' }} }"

@@ -15,6 +15,9 @@ final class ThemeRuntime
 
     private ?array $preview = null;
 
+    /** Resolved template paths for the current state, keyed by theme, preview flag and template name. */
+    private array $templates = [];
+
     public function __construct(private InstalledThemeCatalog $catalogs, private ThemeSettings $settings, private ThemeManager $manager) {}
 
     public function preview(string $id, array $draft): void
@@ -28,11 +31,13 @@ final class ThemeRuntime
     {
         $this->preview = null;
         $this->state = null;
+        $this->templates = [];
     }
 
     public function forget(): void
     {
         $this->state = null;
+        $this->templates = [];
     }
 
     public function state(): array
@@ -66,8 +71,20 @@ final class ThemeRuntime
 
     public function template(string $name): string
     {
+        // Views are looked up for every component render (dozens of product cards per page); the chain is fixed per state.
+        $state = $this->state();
+        $key = $state['id'].($state['preview'] ? ':preview' : '').':'.$name;
+        if (isset($this->templates[$key])) {
+            return $this->templates[$key];
+        }
+
+        return $this->templates[$key] = $this->resolveTemplate($state, $name);
+    }
+
+    private function resolveTemplate(array $state, string $name): string
+    {
         $catalog = $this->catalogs->load();
-        foreach ($this->state()['chain'] as $id) {
+        foreach ($state['chain'] as $id) {
             $package = $catalog->get($id);
             if ($path = $package['manifest']['templates'][$name] ?? null) {
                 return $this->catalogs->resource($package, $path);

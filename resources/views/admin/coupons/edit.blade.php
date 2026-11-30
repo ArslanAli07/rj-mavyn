@@ -1,5 +1,4 @@
-<x-admin-layout title="Edit coupon: {{ $coupon->
-    <p class="small text-muted">Changing the discount type clears other currencies’ coupon rules. Configure those rules again through currency management.</p>code }}">
+<x-admin-layout title="Edit coupon: {{ $coupon->code }}">
     @php($legacyCurrency = ($product ?? $coupon ?? $deliveryZone ?? null)?->getRawOriginal('price_currency') ?? app(\Mavyn\Contracts\Pricing\PriceBook::class)->context()->currency)
 
     {{-- Header --}}
@@ -30,6 +29,7 @@
                     <option value="percentage" {{ old('type', $coupon->type) === 'percentage' ? 'selected' : '' }}>Percentage (%)</option>
                     <option value="fixed" {{ old('type', $coupon->type) === 'fixed' ? 'selected' : '' }}>Fixed amount ({{ $legacyCurrency }})</option>
                 </select>
+                <p class="small text-muted mt-1 mb-0">Changing the discount type clears other currencies’ coupon rules. Configure those rules again through currency management.</p>
                 @error('type') <p class="text-danger small mt-1">{{ $message }}</p> @enderror
             </div>
         </div>

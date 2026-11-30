@@ -55,7 +55,13 @@ final class ReleaseManifest
             $name = substr($file->getPathname(), strlen(base_path('vendor')) + 1);
             if ($file->isLink()) {
                 $target = realpath($file->getPathname());
-                if (! str_starts_with($name, 'mavyn/') || ! $target || ! str_starts_with($target, realpath(base_path()).DIRECTORY_SEPARATOR)) {
+                // Path-repository links (core packages, plugins and themes, under any vendor
+                // name, e.g. a store theme) are allowed only when they resolve into this
+                // project's own packages/, plugins/ or themes/ directories.
+                $root = realpath(base_path()).DIRECTORY_SEPARATOR;
+                $local = $target && collect(['packages', 'plugins', 'themes'])
+                    ->contains(fn ($dir) => str_starts_with($target, $root.$dir.DIRECTORY_SEPARATOR));
+                if (! $local) {
                     throw new RuntimeException('Unsafe dependency symlink.');
                 }
                 $files[$name] = hash('sha256', 'link:'.substr($target, strlen(realpath(base_path())) + 1));

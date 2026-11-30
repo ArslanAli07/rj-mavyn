@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Jobs\Notifications\SendOutboxNotification;
+use App\Mail\AdminNewOrderMail;
 use App\Mail\ForgotPasswordMail;
 use App\Mail\OrderConfirmationMail;
 use App\Mail\OrderStatusUpdateMail;
@@ -59,6 +60,54 @@ class NotificationOutboxService
                 ]))->all(),
             ],
         ]);
+    }
+
+    /** Admin addresses from settings: one per line (commas tolerated), lowercased and de-duplicated. */
+    public static function adminRecipients(): array
+    {
+        $emails = [];
+        foreach (preg_split('/[\s,;]+/', (string) setting('admin_order_emails', '')) as $email) {
+            $email = strtolower(trim($email));
+            if ($email !== '' && filter_var($email, FILTER_VALIDATE_EMAIL)) {
+                $emails[$email] = $email;
+            }
+        }
+
+        return array_values($emails);
+    }
+
+    /**
+     * Called inside the transaction that marks an order paid. One row per admin address; order_id stays null so
+     * these rows never wait behind (or are held up by) the customer's own emails for the same order.
+     */
+    public function recordAdminNewOrder(Order $order): void
+    {
+        if (! setting('email_admin_new_order', true) || ($recipients = self::adminRecipients()) === []) {
+            return;
+        }
+        $order->loadMissing('items');
+        $payload = [
+            'version' => 1,
+            'order' => Arr::only($order->getAttributes(), ['id', 'order_number', 'status', 'payment_status',
+                'customer_name', 'customer_email', 'customer_phone', 'payment_method', 'delivery_address', 'delivery_city',
+                'delivery_country', 'delivery_area', 'delivery_postal_code', 'delivery_zone_id', 'order_notes',
+                'subtotal', 'delivery_fee', 'discount_amount', 'tax_amount', 'tax_rate', 'grand_total',
+                'currency', 'currency_symbol', 'brand_snapshot', 'shipping_snapshot', 'created_at']),
+            'items' => $order->items->map(fn ($item) => Arr::only($item->getAttributes(), [
+                'product_id', 'product_title', 'product_sku', 'variant_name', 'weight', 'options_snapshot',
+                'special_request', 'attributes_snapshot', 'customization', 'quantity', 'unit_price', 'total_price',
+            ]))->all(),
+        ];
+        foreach ($recipients as $email) {
+            NotificationOutbox::firstOrCreate(['event_key' => 'admin-new-order:'.$order->id.':'.sha1($email)], [
+                'order_id' => null,
+                'notification_type' => 'admin_new_order',
+                'recipient' => $email,
+                'message_id' => Str::uuid().'@mavyn.invalid',
+                'available_at' => now(),
+                'payload' => $payload,
+            ]);
+        }
     }
 
     public function recordStatusUpdate(Order $order, string $previousStatus): void
@@ -168,6 +217,7 @@ class NotificationOutboxService
                     $mail = match ($entry->notification_type) {
                         'order_confirmation' => new OrderConfirmationMail($order, $entry->message_id),
                         'order_status_update' => new OrderStatusUpdateMail($order, $entry->message_id),
+                        'admin_new_order' => new AdminNewOrderMail($order, $entry->message_id),
                         default => throw new \RuntimeException('Unsupported notification type.'),
                     };
                 }

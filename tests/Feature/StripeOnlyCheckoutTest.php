@@ -3,12 +3,15 @@
 namespace Tests\Feature;
 
 use App\Models\Admin;
+use App\Mail\AdminNewOrderMail;
 use App\Models\Category;
 use App\Models\Coupon;
+use App\Models\NotificationOutbox;
 use App\Models\Order;
 use App\Models\Product;
 use App\Models\Setting;
 use App\Services\CheckoutAttemptService;
+use App\Services\NotificationOutboxService;
 use App\Services\OrderStateService;
 use App\Services\Payments\PaymentService;
 use App\Services\Plugins\PluginRoutes;
@@ -16,6 +19,7 @@ use App\Services\Plugins\PluginRuntime;
 use App\Services\ShippingService;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Validation\ValidationException;
 use Mavyn\Contracts\Payments\PaymentResult;
@@ -200,4 +204,63 @@ class StripeOnlyCheckoutTest extends TestCase
         $this->assertSame(4000, ShippingService::builtInFeeMinor(10000000));
     }
 
+    public function test_every_admin_address_gets_one_new_order_email_once_payment_succeeds(): void
+    {
+        Mail::fake();
+        Setting::set('email_admin_new_order', '1', 'email', 'boolean');
+        Setting::set('admin_order_emails', "owner@example.test\nPacking@Example.test", 'commerce', 'text');
+        $this->postJson(route('cart.add'), ['product_id' => $this->product->id, 'quantity' => 1])->assertOk();
+        $input = $this->input();
+        $input['review_token'] = $this->postJson(route('checkout.quote'), $input)->assertOk()->json('review_token');
+        $order = Order::findOrFail($this->postJson(route('checkout.place-order'), $this->withHoneypot($input))->assertOk()->json('order_id'));
+
+        // Nothing for staff while the card payment is still open.
+        $this->assertSame(0, NotificationOutbox::where('notification_type', 'admin_new_order')->count());
+
+        $attempt = app(PaymentService::class)->forOrder($order->id);
+        $this->postJson(route('payments.start', $order))->assertOk();
+        $context = app(Payments::class)->context($attempt->id);
+        $paid = new PaymentResult($attempt->id, 'paid-event', 'paid', $context->amountMinor, $context->currency, $context->reference ?? 'payment-'.$attempt->id);
+        app(Payments::class)->apply('test.cardonly.card', $paid);
+        app(Payments::class)->apply('test.cardonly.card', $paid); // replayed webhook
+        app(OrderStateService::class)->updateMany([$order->id], ['status' => 'confirmed', 'payment_status' => 'paid'], $this->actor);
+
+        $rows = NotificationOutbox::where('notification_type', 'admin_new_order')->orderBy('recipient')->get();
+        $this->assertSame(['owner@example.test', 'packing@example.test'], $rows->pluck('recipient')->all());
+        $this->assertTrue($rows->every(fn ($row) => $row->order_id === null && $row->payload['order']['customer_email'] === 'rider@example.test'));
+
+        foreach ($rows as $row) {
+            app(NotificationOutboxService::class)->deliver($row->id);
+            app(NotificationOutboxService::class)->deliver($row->id);
+        }
+        Mail::assertSent(AdminNewOrderMail::class, 2);
+        Mail::assertSent(AdminNewOrderMail::class, fn ($mail) => $mail->hasTo('packing@example.test')
+            && $mail->hasReplyTo('rider@example.test')
+            && str_contains($mail->envelope()->subject, $order->order_number));
+        $html = Mail::sent(AdminNewOrderMail::class)->first()->render(); // rebuilt from the outbox payload
+        $this->assertStringContainsString('rider@example.test', $html);
+        $this->assertStringContainsString('Custom race suit', $html);
+        $this->assertStringContainsString(route('admin.orders.show', $order->id), $html);
+    }
+
+    public function test_admin_new_order_emails_respect_the_toggle_and_an_empty_list(): void
+    {
+        $this->postJson(route('cart.add'), ['product_id' => $this->product->id, 'quantity' => 1])->assertOk();
+        $input = $this->input();
+        $input['review_token'] = $this->postJson(route('checkout.quote'), $input)->assertOk()->json('review_token');
+        $order = Order::findOrFail($this->postJson(route('checkout.place-order'), $this->withHoneypot($input))->assertOk()->json('order_id'));
+        $service = app(NotificationOutboxService::class);
+
+        Setting::set('admin_order_emails', '', 'commerce', 'text');
+        $service->recordAdminNewOrder($order);
+        Setting::set('admin_order_emails', 'owner@example.test', 'commerce', 'text');
+        Setting::set('email_admin_new_order', '0', 'email', 'boolean');
+        $service->recordAdminNewOrder($order);
+        $this->assertSame(0, NotificationOutbox::where('notification_type', 'admin_new_order')->count());
+
+        Setting::set('email_admin_new_order', '1', 'email', 'boolean');
+        $service->recordAdminNewOrder($order);
+        $service->recordAdminNewOrder($order);
+        $this->assertSame(1, NotificationOutbox::where('notification_type', 'admin_new_order')->count());
+    }
 }

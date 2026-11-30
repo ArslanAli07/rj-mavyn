@@ -151,6 +151,29 @@
         "permission": "settings.manage",
         "secret": false
     },
+    "email_admin_new_order": {
+        "type": "boolean",
+        "default": true,
+        "rules": [
+            "required",
+            "boolean"
+        ],
+        "group": "commerce",
+        "permission": "settings.manage",
+        "secret": false
+    },
+    "admin_order_emails": {
+        "type": "text",
+        "default": null,
+        "rules": [
+            "nullable",
+            "string",
+            "max:2000"
+        ],
+        "group": "commerce",
+        "permission": "settings.manage",
+        "secret": false
+    },
     "shipping_flat_fee": {
         "type": "text",
         "default": "50",

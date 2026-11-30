@@ -64,6 +64,7 @@ class OrderStateService
                     }
                 }
                 $oldStatus = $order->status;
+                $oldPayment = $order->payment_status;
                 $this->inventory->settle($order, $status, $payment, $actor);
                 $payload = $data + ['status' => $status, 'payment_status' => $payment];
                 $payload['status'] = $status;
@@ -75,6 +76,10 @@ class OrderStateService
                 }
                 // Fulfillment never implies staff confirmation that money was received.
                 $order->update($payload);
+                if ($payment === 'paid' && $oldPayment !== 'paid') {
+                    // Staff hear about an order once its money is in; the per-recipient event key keeps it once-only.
+                    app(NotificationOutboxService::class)->recordAdminNewOrder($order);
+                }
                 if ($status === 'cancelled' && $oldStatus !== 'cancelled') {
                     // Placement counted these units toward best sellers; cancelled orders are terminal, so undo once.
                     foreach ($order->items()->whereNotNull('product_id')->get(['product_id', 'quantity']) as $item) {

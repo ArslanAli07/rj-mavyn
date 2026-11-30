@@ -45,6 +45,9 @@ class SettingController extends Controller
         if ($unknown !== []) {
             throw ValidationException::withMessages(array_fill_keys($unknown, 'Unknown setting.'));
         }
+        if ($request->exists('admin_order_emails')) {
+            $request->merge(['admin_order_emails' => $this->normaliseEmailList($request->input('admin_order_emails'))]);
+        }
         $rules = [];
         foreach ($definitions as $key => $definition) {
             $rules[$key] = ['sometimes', ...$definition['rules']];
@@ -83,5 +86,33 @@ class SettingController extends Controller
         Cache::forget('homepage_gallery');
 
         return back()->with('success', 'Settings saved successfully!');
+    }
+
+    /**
+     * Admin new-order recipients arrive as repeated inputs (or one comma/newline separated string) and are
+     * stored as one lowercase address per line. Invalid or excess addresses fail validation on the field.
+     */
+    private function normaliseEmailList(mixed $input): ?string
+    {
+        $parts = is_array($input) ? $input : preg_split('/[\s,;]+/', (string) $input);
+        $emails = [];
+        foreach ($parts as $part) {
+            if (! is_scalar($part) && $part !== null) {
+                throw ValidationException::withMessages(['admin_order_emails' => 'Enter email addresses only.']);
+            }
+            $email = strtolower(trim((string) $part));
+            if ($email === '') {
+                continue;
+            }
+            if (validator(['email' => $email], ['email' => 'email:rfc|max:254'])->fails()) {
+                throw ValidationException::withMessages(['admin_order_emails' => "\"{$email}\" is not a valid email address."]);
+            }
+            $emails[$email] = $email;
+        }
+        if (count($emails) > 10) {
+            throw ValidationException::withMessages(['admin_order_emails' => 'Add at most 10 notification addresses.']);
+        }
+
+        return $emails === [] ? null : implode("\n", $emails);
     }
 }

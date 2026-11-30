@@ -50,6 +50,24 @@ class SettingsSchemaTest extends TestCase
         $this->assertSame('12.50', Setting::get('delivery_fee'));
     }
 
+    public function test_admin_order_emails_are_normalised_and_invalid_addresses_rejected(): void
+    {
+        $this->putJson(route('admin.settings.update'), ['admin_order_emails' => ['', ' Owner@Example.com ', 'packing@example.com', 'owner@example.com', '']])->assertRedirect();
+        $this->assertSame("owner@example.com\npacking@example.com", Setting::get('admin_order_emails'));
+
+        $this->putJson(route('admin.settings.update'), ['admin_order_emails' => ['ok@example.com', 'not-an-email']])
+            ->assertUnprocessable()->assertJsonValidationErrors('admin_order_emails');
+        $this->putJson(route('admin.settings.update'), ['admin_order_emails' => array_map(fn ($i) => "a{$i}@example.com", range(1, 11))])
+            ->assertUnprocessable()->assertJsonValidationErrors('admin_order_emails');
+        $this->assertSame("owner@example.com\npacking@example.com", Setting::get('admin_order_emails'));
+
+        // Removing every address clears the list.
+        $this->putJson(route('admin.settings.update'), ['admin_order_emails' => ['']])->assertRedirect();
+        $this->assertNull(Setting::get('admin_order_emails'));
+
+        $this->get(route('admin.settings.index'))->assertOk()->assertSee('Admin notification recipients')->assertSee('+ Add email');
+    }
+
     public function test_shipping_fee_settings_are_validated(): void
     {
         $this->putJson(route('admin.settings.update'), ['shipping_flat_fee' => '-5', 'free_shipping_over' => 'abc'])

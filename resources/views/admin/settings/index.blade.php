@@ -407,6 +407,42 @@
                                 <span class="text-body-secondary">Sent to customers when an administrator updates their order status (e.g. to Processing, Shipped, Delivered).</span>
                             </div>
                         </div>
+
+                        {{-- Admin New-Order Email --}}
+                        <div class="d-flex align-items-start gap-4 p-3 border border-light-subtle rounded-2">
+                            <div class="d-flex align-items-center admin-height-5">
+                                <input type="hidden" name="email_admin_new_order" value="0">
+                                <input type="checkbox" id="email_admin_new_order" name="email_admin_new_order" value="1"
+                                       {{ filter_var($settings->get('email_admin_new_order')?->value, FILTER_VALIDATE_BOOLEAN) ? 'checked' : '' }}
+                                       class="form-check-input">
+                            </div>
+                            <div class="flex-grow-1">
+                                <label for="email_admin_new_order" class="fw-semibold text-body d-block admin-clickable">Admin new-order notifications</label>
+                                <span class="text-body-secondary">Sent to every address below as soon as an order's payment succeeds, with the customer, items, options and totals.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    @php
+                        $adminOrderEmails = old('admin_order_emails');
+                        $adminOrderEmails = is_array($adminOrderEmails) ? array_values($adminOrderEmails)
+                            : array_values(array_filter(preg_split('/[\s,;]+/', (string) $settings->get('admin_order_emails')?->value)));
+                    @endphp
+                    <div class="admin-stack-3" x-data="{ emails: @js($adminOrderEmails ?: ['']) }">
+                        <h3 class="text-body border-bottom border-light-subtle pb-2 mb-1 admin-section-title">Admin notification recipients</h3>
+                        <p class="small text-body-secondary mb-2">Each address gets its own new-order email. Up to 10 addresses.</p>
+                        <input type="hidden" name="admin_order_emails[]" value="">
+                        <template x-for="(email, index) in emails" :key="index">
+                            <div class="d-flex gap-2 align-items-center">
+                                <label class="visually-hidden" :for="'admin_order_email_' + index" x-text="'Notification email ' + (index + 1)"></label>
+                                <input type="email" :id="'admin_order_email_' + index" name="admin_order_emails[]" x-model="emails[index]" placeholder="orders@example.com" autocomplete="off" class="form-control small">
+                                <button type="button" class="btn btn-sm btn-outline-secondary" @click="emails.splice(index, 1); if (!emails.length) emails.push('')" :aria-label="'Remove email ' + (index + 1)">Remove</button>
+                            </div>
+                        </template>
+                        <div>
+                            <button type="button" class="btn btn-sm btn-outline-secondary" x-show="emails.length < 10" @click="emails.push('')">+ Add email</button>
+                        </div>
+                        @error('admin_order_emails')<p class="small text-danger mb-0">{{ $message }}</p>@enderror
                     </div>
                 </div>
 

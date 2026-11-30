@@ -125,10 +125,13 @@
                                     @elseif($totals['delivery_fee'] > 0)
                                         {{ format_price($totals['delivery_fee']) }}
                                     @else
-                                        Free
+                                        Free shipping
                                     @endif
                                 </span>
                             </div>
+                            @if(!empty($totals['free_shipping_remaining']))
+                                <p class="text-xs text-espresso-500 text-right">Add {{ format_price($totals['free_shipping_remaining']) }} more for free shipping</p>
+                            @endif
                         </div>
 
                         {{-- Coupon Box --}}

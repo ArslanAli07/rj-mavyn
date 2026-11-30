@@ -269,7 +269,7 @@
                     @if((float) $totals['discount'] > 0)
                         <div class="ck-row"><span>Discount</span><span>−{{ format_price($totals['discount']) }}</span></div>
                     @endif
-                    <div class="ck-row"><span>Shipping</span><span>{{ $builtInDispatch ? \App\Services\ShippingService::dispatchLabel() : 'Select a delivery method' }}</span></div>
+                    <div class="ck-row"><span>Shipping</span><span>{{ $builtInDispatch ? ((float) $totals['delivery_fee'] > 0 ? format_price($totals['delivery_fee']) : 'Free shipping') : 'Select a delivery method' }}</span></div>
                     @if((float) $totals['tax'] > 0)
                         <div class="ck-row"><span>Tax</span><span>{{ format_price($totals['tax']) }}</span></div>
                     @endif
@@ -379,7 +379,7 @@
                         const row = document.createElement('div'); row.className = label === 'Total' ? 'ck-row ck-row--total' : 'ck-row';
                         const left = document.createElement('span'); left.textContent = label;
                         const right = document.createElement('span');
-                        right.textContent = label === 'Shipping' && minor === 0 ? (builtIn ? (quote.shipping.label || 'Free') : 'Free') : `${minor < 0 ? '−' : ''}${quote.currency} ${(Math.abs(minor) / 100).toFixed(2)}`;
+                        right.textContent = label === 'Shipping' && minor === 0 ? (builtIn ? 'Free shipping' : 'Free') : `${minor < 0 ? '−' : ''}${quote.currency} ${(Math.abs(minor) / 100).toFixed(2)}`;
                         row.append(left, right);
                         summary.append(row);
                     });

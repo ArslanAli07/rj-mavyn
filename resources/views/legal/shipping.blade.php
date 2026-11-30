@@ -29,10 +29,15 @@
     </section>
     <section id="cost">
         <h2>Shipping cost</h2>
+        @php
+            $flatFee = \App\Services\ShippingService::flatFeeMinor();
+        @endphp
+        @if($flatFee > 0)
+            <p>Shipping is a flat <strong>{{ $cur }}{{ number_format($flatFee / 100, 2) }}</strong> per order, to any country.</p>
+        @endif
         @if($g['free_shipping_over'] !== '')
-            <p><strong>Free worldwide shipping</strong> on orders over {{ $cur }}{{ $g['free_shipping_over'] }}.</p>
-            <p>Below {{ $cur }}{{ $g['free_shipping_over'] }}, shipping is calculated at checkout from the weight of the parcel and your address.</p>
-        @else
+            <p><strong>Free shipping</strong> — on orders over {{ $cur }}{{ is_numeric($g['free_shipping_over']) ? number_format((float) $g['free_shipping_over'], 2) : $g['free_shipping_over'] }} (after any discount code).</p>
+        @elseif($flatFee === 0)
             <p>Shipping is calculated at checkout from the weight of the parcel and your address.</p>
         @endif
     </section>

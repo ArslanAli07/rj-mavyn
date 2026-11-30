@@ -6,7 +6,8 @@
 - When a category contains dozens of items (e.g. 34 Film Jackets or 26 Movie Jackets), showcase the leading styles and provide an explicit "Shop All {Category} ({Total})" archive link rather than silently dropping items.
 
 ## 2. Product Detail Page Standards (LeatherCollection Benchmark)
-- **Feature Bar**: Use a compact horizontal 4-column feature grid (`Made To Order`, `Free Worldwide Shipping`, `Delivery & Returns`, `Size Guide`) directly underneath product actions rather than tall stacked vertical blocks.
+- **Feature Bar**: Use a compact horizontal 4-column feature grid (`Made To Order`, `Free Shipping` — "On orders over $699.00", `Delivery & Returns`, `Size Guide`) directly underneath product actions; on phones it becomes an icon list (icon, title, one-line description).
+- **Shipping message**: Wherever shipping cost is mentioned, use "Free shipping — on orders over $699.00" (driven by the `free_shipping_over` setting, store currency symbol, two decimals). Never say "free worldwide shipping".
 - **Custom Sizing & Options**:
   - Outerwear and suits must offer `Custom Size (+ $95.00)` alongside demographic size groupings (`Men`, `Women`).
   - Outerwear must support `Lining Options` (`Regular Viscose Lining`, `No Lining`, `Sublimated Print Lining`).

@@ -3,6 +3,8 @@
     {!! seo_schema(app(\App\Services\Seo\StructuredDataService::class)->productGraph($product)) !!}
 @endpush
 @php
+    // "On orders over $699.00": the single free-shipping wording (free_shipping_over setting).
+    $freeShipAmount = (function () { $t = trim((string) setting('free_shipping_over', config('ordering.free_shipping_over'))); return $t !== '' && is_numeric($t) ? setting('store_currency_symbol', '$').number_format((float) $t, 2) : null; })();
     $hasImage = (bool) ($product->main_image_asset_id || $product->main_image);
     $mainImage = $hasImage ? $product->detail_image : ['url' => theme_asset('images/placeholder.svg'), 'alt_text' => $product->main_image_alt];
     $gallery = collect([$mainImage])->merge($product->gallery_images)->unique('url')->values();
@@ -715,35 +717,35 @@
                         <p class="rj-checkout-secure-caption">Continue to secure checkout</p>
                         @endif
 
-                        {{-- Compact 4-Card Feature Bar: directly under the purchase actions --}}
+                        {{-- Service list directly under the purchase actions: a compact row on desktop, an icon list on phones. --}}
                         <div class="rj-product-features">
                             <a href="{{ route('guide.how-it-works') }}" class="rj-feature-card">
                                 <span class="rj-feature-card__icon">
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>
                                 </span>
                                 <span class="rj-feature-card__title">Made To Order</span>
-                                <span class="rj-feature-card__sub">See How It Works</span>
+                                <span class="rj-feature-card__sub">Cut and finished by hand after you order. See how it works.</span>
                             </a>
                             <a href="{{ route('shipping') }}" class="rj-feature-card">
                                 <span class="rj-feature-card__icon">
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
                                 </span>
-                                <span class="rj-feature-card__title">Free Worldwide Shipping</span>
-                                <span class="rj-feature-card__sub">On Orders Over $699.00 USD</span>
+                                <span class="rj-feature-card__title">Free Shipping</span>
+                                <span class="rj-feature-card__sub">{{ $freeShipAmount ? 'On orders over '.$freeShipAmount : 'See delivery details' }}</span>
                             </a>
                             <a href="{{ route('returns') }}" class="rj-feature-card">
                                 <span class="rj-feature-card__icon">
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
                                 </span>
                                 <span class="rj-feature-card__title">Delivery &amp; Returns</span>
-                                <span class="rj-feature-card__sub">View Timelines &amp; Policy</span>
+                                <span class="rj-feature-card__sub">Express tracked courier once your piece is made. View timelines &amp; policy.</span>
                             </a>
                             <button type="button" class="rj-feature-card" @click="openSizeModal = true">
                                 <span class="rj-feature-card__icon">
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.3 8.7 8.7 21.3a2.4 2.4 0 0 1-3.4 0l-2.6-2.6a2.4 2.4 0 0 1 0-3.4L15.3 2.7a2.4 2.4 0 0 1 3.4 0l2.6 2.6a2.4 2.4 0 0 1 0 3.4Z"/><path d="m7.5 10.5 2 2"/><path d="m10.5 7.5 2 2"/><path d="m13.5 4.5 2 2"/></svg>
                                 </span>
                                 <span class="rj-feature-card__title">Size Guide</span>
-                                <span class="rj-feature-card__sub">Find Your Size</span>
+                                <span class="rj-feature-card__sub">Find your fit, or order a custom size made to your measurements.</span>
                             </button>
                         </div>
                         @if($builder)

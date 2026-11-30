@@ -26,7 +26,7 @@
     <section id="prices">
         <h2>3. Prices and payment</h2>
         <ul>
-            <li>Prices are shown on the product pages. The shipping cost for your country is shown at checkout before you pay.@if($g['free_shipping_over'] !== '') Shipping is free worldwide on orders over {{ $cur }}{{ $g['free_shipping_over'] }}.@endif</li>
+            <li>Prices are shown on the product pages. The shipping cost for your country is shown at checkout before you pay.@if($g['free_shipping_over'] !== '') Shipping is free on orders over {{ $cur }}{{ is_numeric($g['free_shipping_over']) ? number_format((float) $g['free_shipping_over'], 2) : $g['free_shipping_over'] }}.@endif</li>
             <li>The price of each option you choose, such as leather type or extras, is shown on the product page and added to the price.</li>
             <li>You pay the full price when you order, by card through Stripe. Your card details go straight to Stripe; we never see or store your full card number.</li>
             <li>Our prices do not include import duties or local taxes. If your country charges them, you pay them to the carrier or customs when the parcel arrives.</li>

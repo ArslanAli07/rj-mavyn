@@ -20,7 +20,7 @@ class FaqSeeder extends Seeder
             ['category' => 'Ordering', 'question' => 'Can I change my order after placing it?', 'answer' => 'Modifications are possible if requested promptly before preparation begins. Contact us via WhatsApp as soon as you need a change.', 'display_order' => 3],
 
             ['category' => 'Delivery', 'question' => 'Do you deliver across Sialkot?', 'answer' => 'Yes — we deliver across Sialkot city and nearby areas including Daska, Sambrial, and Pasrur. Farther locations may include an extra fee.', 'display_order' => 4],
-            ['category' => 'Delivery', 'question' => 'What are your delivery charges?', 'answer' => 'Standard delivery within Sialkot is Rs. 200. Orders above Rs. 2,000 qualify for free delivery. Express same-day delivery is Rs. 400.', 'display_order' => 5],
+            ['category' => 'Delivery', 'question' => 'What are your delivery charges?', 'answer' => 'Shipping is a flat $50.00 per order to any country. Free shipping — on orders over $699.00 (after any discount code). Once your order is made, it ships by express tracked courier.', 'display_order' => 5],
             ['category' => 'Delivery', 'question' => 'Can I pick up my order?', 'answer' => 'Absolutely. Collect your order from our café at Main Boulevard, Model Town, Sialkot. Choose a pickup time when placing your order.', 'display_order' => 6],
 
             ['category' => 'Payment', 'question' => 'What payment methods do you accept?', 'answer' => 'We accept Cash on Delivery (COD), Easypaisa, JazzCash, and bank transfer. After ordering you will receive payment details if paying online.', 'display_order' => 7],

@@ -137,8 +137,9 @@
             'url' => $hero?->button_link ?: route('shop'),
         ];
 
+        $freeShipAmount = (function () { $t = trim((string) setting('free_shipping_over', config('ordering.free_shipping_over'))); return $t !== '' && is_numeric($t) ? setting('store_currency_symbol', '$').number_format((float) $t, 2) : null; })();
         $tickerWords = collect([
-            'Handmade leather', 'Made to order', 'Free worldwide shipping',
+            'Handmade leather', 'Made to order', $freeShipAmount ? 'Free shipping over '.$freeShipAmount : 'Shipped worldwide',
             'Full-grain hides', 'Finished by hand', $brandName,
         ]);
 
@@ -156,7 +157,7 @@
 
         $uspItems = [
             ['title' => 'Made to order', 'text' => 'Every piece is cut and finished by hand after you order.', 'href' => route('about'), 'icon' => 'needle'],
-            ['title' => 'Free worldwide shipping', 'text' => 'Complimentary tracked delivery on orders over $650.00 USD.', 'href' => route('shipping'), 'icon' => 'truck'],
+            ['title' => 'Free shipping', 'text' => $freeShipAmount ? 'On orders over '.$freeShipAmount : 'See delivery details', 'href' => route('shipping'), 'icon' => 'truck'],
             ['title' => 'Delivery & returns', 'text' => 'View timelines and policy for exchanges and returns.', 'href' => route('returns'), 'icon' => 'return'],
             ['title' => 'Size guide', 'text' => 'Find your fit with our detailed measuring charts.', 'href' => route('faq'), 'icon' => 'ruler'],
         ];

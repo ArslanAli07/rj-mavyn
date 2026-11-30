@@ -5,8 +5,7 @@
 
             <header class="rj-cart__head">
                 <div>
-                    <span class="rj-eyebrow">Your bag</span>
-                    <h1 class="rj-display rj-title" style="margin-top:12px">Your bag</h1>
+                    <h1 class="rj-display rj-title">Your bag @if($items->isNotEmpty())<span class="rj-cart__count">({{ $items->sum('quantity') }})</span>@endif</h1>
                 </div>
                 @if($items->isNotEmpty())
                     <p class="rj-lede" style="max-width:380px">Review your pieces before completing your order.</p>
@@ -64,14 +63,16 @@
                                 <div><span>Discount</span><strong>&minus;{{ format_price($totals['discount']) }}</strong></div>
                             @endif
                             <div>
-                                <span>Delivery fee</span>
+                                <span>Shipping</span>
                                 <strong>
                                     @if(is_null($totals['delivery_fee']))
                                         Depends on location
                                     @elseif($totals['delivery_fee'] > 0)
                                         {{ format_price($totals['delivery_fee']) }}
+                                        @if(!empty($totals['free_shipping_remaining']))<small class="rj-cart__ship-hint" style="display:block;font-weight:400">Add {{ format_price($totals['free_shipping_remaining']) }} more for free shipping</small>@endif
                                     @else
-                                        Free
+                                        @php $freeShipAmount = (function () { $t = trim((string) setting('free_shipping_over', config('ordering.free_shipping_over'))); return $t !== '' && is_numeric($t) ? setting('store_currency_symbol', '$').number_format((float) $t, 2) : null; })(); @endphp
+                                        <span class="rj-cart__ship">Free shipping @if($freeShipAmount)<small>On orders over {{ $freeShipAmount }}</small>@endif</span>
                                     @endif
                                 </strong>
                             </div>
@@ -100,7 +101,7 @@
 
                         <div class="rj-cart__total"><span>Total</span><span>{{ format_price($totals['grand_total']) }}</span></div>
 
-                        <a href="{{ route('checkout.index') }}" class="rj-button rj-button--accent" style="width:100%;margin-top:24px">Proceed to checkout <svg class="icon"><use href="#icon-arrow"/></svg></a>
+                        <a href="{{ route('checkout.index') }}" class="rj-button rj-button--accent" style="width:100%;margin-top:24px">Proceed to checkout <span class="rj-cart__cta-total">&middot; {{ format_price($totals['grand_total']) }}</span> <svg class="icon"><use href="#icon-arrow"/></svg></a>
                     </aside>
                 </div>
             @endif

@@ -258,6 +258,61 @@
 
     @stack('scripts')
 
+    {{-- Clickable table rows: a click anywhere on a row opens the same page as its Edit / View / Manage
+         link. Buttons, links, form fields and the selection checkbox keep working as before;
+         Ctrl/⌘-click or middle-click opens it in a new tab, and selecting text never navigates. --}}
+    <style>
+        tbody tr.admin-row-link {cursor: pointer;}
+        tbody tr.admin-row-link:hover > td {background-color: var(--bs-tertiary-bg, #f8f9fa);}
+    </style>
+    <script>
+        (function () {
+            const recordPath = /\/admin\/[\w-]+\/\d+(\/edit)?\/?$/;
+            function rowLink(row) {
+                if (row.dataset.rowLink !== undefined) return row.dataset.rowLinkHref ? {href: row.dataset.rowLinkHref} : null;
+                const links = [...row.querySelectorAll('a[href]')];
+                const link = row.querySelector('a[data-row-link]')
+                    || links.find(a => /^(edit|view|manage|open|details|review)$/i.test(a.textContent.trim()))
+                    || links.find(a => recordPath.test(new URL(a.href, location.href).pathname));
+                row.dataset.rowLink = '';
+                if (link) {
+                    row.dataset.rowLinkHref = link.href;
+                    row.classList.add('admin-row-link');
+                }
+                return link ? {href: link.href, el: link} : null;
+            }
+            const interactive = 'a, button, input, select, textarea, label, summary, details, form, [contenteditable], [data-no-row-link], .dropdown-menu';
+            function target(event) {
+                const row = event.target.closest('tbody tr');
+                if (!row || row.closest('[data-no-row-links]') || event.target.closest(interactive)) return null;
+                // Clicks in the selection-checkbox cell select the row, never open it.
+                const cell = event.target.closest('td, th');
+                if (cell && cell.querySelector('input[type="checkbox"]')) return null;
+                if (String(window.getSelection?.() || '').trim() !== '') return null;
+                return rowLink(row);
+            }
+            document.addEventListener('mouseover', event => {
+                const row = event.target.closest('tbody tr');
+                if (row && row.dataset.rowLink === undefined) rowLink(row);
+            });
+            document.addEventListener('click', event => {
+                if (event.button !== 0) return;
+                const link = target(event);
+                if (!link) return;
+                if (event.ctrlKey || event.metaKey || event.shiftKey) {
+                    window.open(link.href, '_blank', 'noopener');
+                } else {
+                    window.location.assign(link.href);
+                }
+            });
+            document.addEventListener('auxclick', event => {
+                if (event.button !== 1) return;
+                const link = target(event);
+                if (link) { event.preventDefault(); window.open(link.href, '_blank', 'noopener'); }
+            });
+        })();
+    </script>
+
     {{-- Admin table bulk actions: select-all, inject ids, confirm deletes --}}
     <script>
         (function () {

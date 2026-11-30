@@ -11,23 +11,23 @@
         },
         {
             "path": "dist/storefront.css",
-            "sha256": "359c107ba64500dd36d940b1ceaa1cfd4eb55de7680de1cea04e129ed99252d0"
+            "sha256": "d35e825316ca12e540d04094a9863e787b9e65409ddb05556f983a12d3355869"
         },
         {
             "path": "dist/theme.css",
-            "sha256": "bcd8f2784ec44172e82fe52862a27079ba098d4107f30da3129ac28a455f1381"
+            "sha256": "f6bb186603f46866ccd604c78906aaf9a24462a1341dec5a2d09969988fe294d"
         }
     ],
     "scripts": [
         {
-            "path": "dist/build/assets/main-BI_KPwK3.js",
-            "sha256": "880288d017b9346393ba9e4b6674a5ef3737853e25b38f2c900eb092ec4ad69e"
+            "path": "dist/build/assets/main-C703UgIm.js",
+            "sha256": "9f5ecb76cb6024eb9ea88558018a0fe17b9a2599b2799794fe0050b0b5ba9f01"
         }
     ],
     "files": {
-        "dist/build/assets/main-BI_KPwK3.js": {
-            "path": "dist/build/assets/main-BI_KPwK3.js",
-            "sha256": "880288d017b9346393ba9e4b6674a5ef3737853e25b38f2c900eb092ec4ad69e"
+        "dist/build/assets/main-C703UgIm.js": {
+            "path": "dist/build/assets/main-C703UgIm.js",
+            "sha256": "9f5ecb76cb6024eb9ea88558018a0fe17b9a2599b2799794fe0050b0b5ba9f01"
         },
         "dist/design/css/input.css": {
             "path": "dist/design/css/input.css",
@@ -195,11 +195,11 @@
         },
         "dist/images/favicon.svg": {
             "path": "dist/images/favicon.svg",
-            "sha256": "63a2c4575cf24d5cd68a940f0b220af23eced855183a4dcbc884d59ea1a72eac"
+            "sha256": "09447a40a6d01e27ac17103f14a194a9e0c108c50ee99dc333ccb7c76f764785"
         },
         "images/favicon.svg": {
             "path": "dist/images/favicon.svg",
-            "sha256": "63a2c4575cf24d5cd68a940f0b220af23eced855183a4dcbc884d59ea1a72eac"
+            "sha256": "09447a40a6d01e27ac17103f14a194a9e0c108c50ee99dc333ccb7c76f764785"
         },
         "dist/images/gallery/bespoke-getting.jpeg": {
             "path": "dist/images/gallery/bespoke-getting.jpeg",
@@ -265,149 +265,37 @@
             "path": "dist/images/gallery/newsletter.webp",
             "sha256": "265bca5f0415bcfc646d32eb6006b25741fe907befc5a393e7f80b805d29ea73"
         },
-        "dist/images/hero/banner-1-mobile.jpeg": {
-            "path": "dist/images/hero/banner-1-mobile.jpeg",
-            "sha256": "8930738282c71ad614af0b2e55a1824cfde30c27eebe5c1fd7f3f2e1976fffa1"
+        "dist/images/hero/winter-sale-men-960.jpg": {
+            "path": "dist/images/hero/winter-sale-men-960.jpg",
+            "sha256": "b492ea3f1dd023c7dc34dcfe0678f9f7d682978bce66c9b5c5346d25fea2be1a"
         },
-        "images/hero/banner-1-mobile.jpeg": {
-            "path": "dist/images/hero/banner-1-mobile.jpeg",
-            "sha256": "8930738282c71ad614af0b2e55a1824cfde30c27eebe5c1fd7f3f2e1976fffa1"
+        "images/hero/winter-sale-men-960.jpg": {
+            "path": "dist/images/hero/winter-sale-men-960.jpg",
+            "sha256": "b492ea3f1dd023c7dc34dcfe0678f9f7d682978bce66c9b5c5346d25fea2be1a"
         },
-        "dist/images/hero/banner-1-mobile.webp": {
-            "path": "dist/images/hero/banner-1-mobile.webp",
-            "sha256": "df1eea08cc34a75820004421adcceee0d86bd6b3717a3e9e5d4cb499ecd42873"
+        "dist/images/hero/winter-sale-men.jpg": {
+            "path": "dist/images/hero/winter-sale-men.jpg",
+            "sha256": "311a0e54537ae9d44c07bc8dcfe376096f25ed5eff3223b6b38a86d6bd4c071f"
         },
-        "images/hero/banner-1-mobile.webp": {
-            "path": "dist/images/hero/banner-1-mobile.webp",
-            "sha256": "df1eea08cc34a75820004421adcceee0d86bd6b3717a3e9e5d4cb499ecd42873"
+        "images/hero/winter-sale-men.jpg": {
+            "path": "dist/images/hero/winter-sale-men.jpg",
+            "sha256": "311a0e54537ae9d44c07bc8dcfe376096f25ed5eff3223b6b38a86d6bd4c071f"
         },
-        "dist/images/hero/banner-1-wide.jpeg": {
-            "path": "dist/images/hero/banner-1-wide.jpeg",
-            "sha256": "4dc7ab1f03ebce6b847dd5707f41931e986bb345f71bb6129c2e1760c814eda7"
+        "dist/images/hero/winter-sale-women-960.jpg": {
+            "path": "dist/images/hero/winter-sale-women-960.jpg",
+            "sha256": "9530d7c17cfb3aa2e70e47a27a8c7d3f4111c60cae07a16ec77e0bd266567c9b"
         },
-        "images/hero/banner-1-wide.jpeg": {
-            "path": "dist/images/hero/banner-1-wide.jpeg",
-            "sha256": "4dc7ab1f03ebce6b847dd5707f41931e986bb345f71bb6129c2e1760c814eda7"
+        "images/hero/winter-sale-women-960.jpg": {
+            "path": "dist/images/hero/winter-sale-women-960.jpg",
+            "sha256": "9530d7c17cfb3aa2e70e47a27a8c7d3f4111c60cae07a16ec77e0bd266567c9b"
         },
-        "dist/images/hero/banner-1-wide.webp": {
-            "path": "dist/images/hero/banner-1-wide.webp",
-            "sha256": "0ea8672beeaa5747d7760b7d83848988a46bab89e9c7ae92fea25b7a81d6812f"
+        "dist/images/hero/winter-sale-women.jpg": {
+            "path": "dist/images/hero/winter-sale-women.jpg",
+            "sha256": "501a6937f46e562524e56433f0391c326a5ce76afcb72a49446db5e232a62898"
         },
-        "images/hero/banner-1-wide.webp": {
-            "path": "dist/images/hero/banner-1-wide.webp",
-            "sha256": "0ea8672beeaa5747d7760b7d83848988a46bab89e9c7ae92fea25b7a81d6812f"
-        },
-        "dist/images/hero/banner-1.jpeg": {
-            "path": "dist/images/hero/banner-1.jpeg",
-            "sha256": "898b91a9c7a3fdef034a5fb2a3ff8fdc7c530acd36da5988fbc5b88943ac0793"
-        },
-        "images/hero/banner-1.jpeg": {
-            "path": "dist/images/hero/banner-1.jpeg",
-            "sha256": "898b91a9c7a3fdef034a5fb2a3ff8fdc7c530acd36da5988fbc5b88943ac0793"
-        },
-        "dist/images/hero/banner-1.webp": {
-            "path": "dist/images/hero/banner-1.webp",
-            "sha256": "c25979d1384085d32d315407e5f06bfb166bdcfb351b06ed37bd1a6da100c92c"
-        },
-        "images/hero/banner-1.webp": {
-            "path": "dist/images/hero/banner-1.webp",
-            "sha256": "c25979d1384085d32d315407e5f06bfb166bdcfb351b06ed37bd1a6da100c92c"
-        },
-        "dist/images/hero/banner-2-mobile.jpeg": {
-            "path": "dist/images/hero/banner-2-mobile.jpeg",
-            "sha256": "a2f13078f6c6f2c12c00cc6c5cff198c4b62694f855ab824728e07199babaf44"
-        },
-        "images/hero/banner-2-mobile.jpeg": {
-            "path": "dist/images/hero/banner-2-mobile.jpeg",
-            "sha256": "a2f13078f6c6f2c12c00cc6c5cff198c4b62694f855ab824728e07199babaf44"
-        },
-        "dist/images/hero/banner-2-mobile.webp": {
-            "path": "dist/images/hero/banner-2-mobile.webp",
-            "sha256": "2f710803f0a1e4a4f4c925ea887a7371ee16973371ed460b3ebee9d69c4bd9c9"
-        },
-        "images/hero/banner-2-mobile.webp": {
-            "path": "dist/images/hero/banner-2-mobile.webp",
-            "sha256": "2f710803f0a1e4a4f4c925ea887a7371ee16973371ed460b3ebee9d69c4bd9c9"
-        },
-        "dist/images/hero/banner-2-wide.jpeg": {
-            "path": "dist/images/hero/banner-2-wide.jpeg",
-            "sha256": "b3f644b8a12e19c908ef4963bf56e305e8f2dd20d726372237699a9b36d7d48c"
-        },
-        "images/hero/banner-2-wide.jpeg": {
-            "path": "dist/images/hero/banner-2-wide.jpeg",
-            "sha256": "b3f644b8a12e19c908ef4963bf56e305e8f2dd20d726372237699a9b36d7d48c"
-        },
-        "dist/images/hero/banner-2-wide.webp": {
-            "path": "dist/images/hero/banner-2-wide.webp",
-            "sha256": "c3de0a0e13b6d380accac96e93e468e320e81a064d639d70c00f25d4da5b1a9e"
-        },
-        "images/hero/banner-2-wide.webp": {
-            "path": "dist/images/hero/banner-2-wide.webp",
-            "sha256": "c3de0a0e13b6d380accac96e93e468e320e81a064d639d70c00f25d4da5b1a9e"
-        },
-        "dist/images/hero/banner-2.jpeg": {
-            "path": "dist/images/hero/banner-2.jpeg",
-            "sha256": "852e4709bc516a4c833941ffe4721b853ebbcd8f469409ee86dbf8909485e442"
-        },
-        "images/hero/banner-2.jpeg": {
-            "path": "dist/images/hero/banner-2.jpeg",
-            "sha256": "852e4709bc516a4c833941ffe4721b853ebbcd8f469409ee86dbf8909485e442"
-        },
-        "dist/images/hero/banner-2.webp": {
-            "path": "dist/images/hero/banner-2.webp",
-            "sha256": "e18cdde1ac7e1c6c0423658ab4cc16009112b221c6625ed35e54c041f6a00a2b"
-        },
-        "images/hero/banner-2.webp": {
-            "path": "dist/images/hero/banner-2.webp",
-            "sha256": "e18cdde1ac7e1c6c0423658ab4cc16009112b221c6625ed35e54c041f6a00a2b"
-        },
-        "dist/images/hero/banner-3-mobile.jpeg": {
-            "path": "dist/images/hero/banner-3-mobile.jpeg",
-            "sha256": "500de4b780dd3d4f01d1a2b9b4d083cf01dc608a4eeb4b3083f8d87bcfbabc09"
-        },
-        "images/hero/banner-3-mobile.jpeg": {
-            "path": "dist/images/hero/banner-3-mobile.jpeg",
-            "sha256": "500de4b780dd3d4f01d1a2b9b4d083cf01dc608a4eeb4b3083f8d87bcfbabc09"
-        },
-        "dist/images/hero/banner-3-mobile.webp": {
-            "path": "dist/images/hero/banner-3-mobile.webp",
-            "sha256": "e23dae078f0e87bd7852b292e29dbd3e76be860b9984ad3fa0ac182badc328bd"
-        },
-        "images/hero/banner-3-mobile.webp": {
-            "path": "dist/images/hero/banner-3-mobile.webp",
-            "sha256": "e23dae078f0e87bd7852b292e29dbd3e76be860b9984ad3fa0ac182badc328bd"
-        },
-        "dist/images/hero/banner-3-wide.jpeg": {
-            "path": "dist/images/hero/banner-3-wide.jpeg",
-            "sha256": "e9961ae52be5f198065cdf96177ffc82331d90f7a46c8865916d8dab47475bb6"
-        },
-        "images/hero/banner-3-wide.jpeg": {
-            "path": "dist/images/hero/banner-3-wide.jpeg",
-            "sha256": "e9961ae52be5f198065cdf96177ffc82331d90f7a46c8865916d8dab47475bb6"
-        },
-        "dist/images/hero/banner-3-wide.webp": {
-            "path": "dist/images/hero/banner-3-wide.webp",
-            "sha256": "890ebb997f6c6b6351eb1540ff18eb7ea1f4c458d6792d431549745b8eb7722e"
-        },
-        "images/hero/banner-3-wide.webp": {
-            "path": "dist/images/hero/banner-3-wide.webp",
-            "sha256": "890ebb997f6c6b6351eb1540ff18eb7ea1f4c458d6792d431549745b8eb7722e"
-        },
-        "dist/images/hero/banner-3.jpeg": {
-            "path": "dist/images/hero/banner-3.jpeg",
-            "sha256": "c67d8c92a2a54bd751baac795ae4de4a26034a5a4c24316d22cb0efdd1dd80be"
-        },
-        "images/hero/banner-3.jpeg": {
-            "path": "dist/images/hero/banner-3.jpeg",
-            "sha256": "c67d8c92a2a54bd751baac795ae4de4a26034a5a4c24316d22cb0efdd1dd80be"
-        },
-        "dist/images/hero/banner-3.webp": {
-            "path": "dist/images/hero/banner-3.webp",
-            "sha256": "051482bdcd5a0940ad7299665f2fe0e3751dc3e4d9f0d14c434ecf50d0b49c81"
-        },
-        "images/hero/banner-3.webp": {
-            "path": "dist/images/hero/banner-3.webp",
-            "sha256": "051482bdcd5a0940ad7299665f2fe0e3751dc3e4d9f0d14c434ecf50d0b49c81"
+        "images/hero/winter-sale-women.jpg": {
+            "path": "dist/images/hero/winter-sale-women.jpg",
+            "sha256": "501a6937f46e562524e56433f0391c326a5ce76afcb72a49446db5e232a62898"
         },
         "dist/images/hero.jpg": {
             "path": "dist/images/hero.jpg",
@@ -416,6 +304,22 @@
         "images/hero.jpg": {
             "path": "dist/images/hero.jpg",
             "sha256": "f10a7c01fa0c9c4dc9d59f5d47d59a93975364d216ffdcf5a0b013d11808f885"
+        },
+        "dist/images/logo-white.svg": {
+            "path": "dist/images/logo-white.svg",
+            "sha256": "a2a1249cdb7fa16577f225087fc5a52b178c2b95480b5249d1c5bfc3890e0c9f"
+        },
+        "images/logo-white.svg": {
+            "path": "dist/images/logo-white.svg",
+            "sha256": "a2a1249cdb7fa16577f225087fc5a52b178c2b95480b5249d1c5bfc3890e0c9f"
+        },
+        "dist/images/logo.svg": {
+            "path": "dist/images/logo.svg",
+            "sha256": "240dc75c25e4e52b70c5b32ccf39318887d28bf5dac77632ebbb025f9f2d3601"
+        },
+        "images/logo.svg": {
+            "path": "dist/images/logo.svg",
+            "sha256": "240dc75c25e4e52b70c5b32ccf39318887d28bf5dac77632ebbb025f9f2d3601"
         },
         "dist/images/placeholder.svg": {
             "path": "dist/images/placeholder.svg",
@@ -475,11 +379,11 @@
         },
         "dist/storefront.css": {
             "path": "dist/storefront.css",
-            "sha256": "359c107ba64500dd36d940b1ceaa1cfd4eb55de7680de1cea04e129ed99252d0"
+            "sha256": "d35e825316ca12e540d04094a9863e787b9e65409ddb05556f983a12d3355869"
         },
         "dist/theme.css": {
             "path": "dist/theme.css",
-            "sha256": "bcd8f2784ec44172e82fe52862a27079ba098d4107f30da3129ac28a455f1381"
+            "sha256": "f6bb186603f46866ccd604c78906aaf9a24462a1341dec5a2d09969988fe294d"
         }
     }
 }

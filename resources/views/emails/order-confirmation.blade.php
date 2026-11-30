@@ -3,106 +3,125 @@
 @section('title', 'Order Confirmation — '.$order->store_name)
 
 @section('content')
-    <div class="welcome">Hello, {{ $order->customer_name }}!</div>
-    <p class="intro">
-        Thank you for choosing {{ $order->store_name }}. We have successfully registered your order. Our team will contact you shortly on your provided phone number to confirm the dispatch details.
-    </p>
+    @php
+        $ink = '#17120f';
+        $muted = '#6f6f6f';
+        $line = '#e4e4e1';
+        $soft = '#f7f7f5';
+        $font = "font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;";
+        $label = "$font font-size: 10px; font-weight: bold; letter-spacing: 1.5px; text-transform: uppercase; color: $muted;";
+        $address = collect([$order->delivery_address, $order->delivery_area, $order->delivery_city, $order->delivery_postal_code, $order->delivery_country])->filter()->implode(', ');
+        $itemCount = $order->items->sum('quantity');
+    @endphp
 
-    {{-- Summary details --}}
-    <div class="summary-box">
-        <div class="summary-row">
-            <span class="summary-label">Order Number:</span>
-            <span class="summary-value">{{ $order->order_number }}</span>
-        </div>
-        <div class="summary-row">
-            <span class="summary-label">Payment Method:</span>
-            <span class="summary-value" style="text-transform: uppercase;">{{ $order->payment_method_label }}</span>
-        </div>
-        <div class="summary-row">
-            <span class="summary-label">Delivery Address:</span>
-            <span class="summary-value">{{ $order->delivery_address }}, {{ $order->delivery_city }}</span>
-        </div>
-    </div>
-
-    {{-- Order Items Table --}}
-    <table class="table">
-        <thead>
-            <tr>
-                <th>Creations</th>
-                <th style="text-align: center;">Qty</th>
-                <th style="text-align: right;">Total</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach($order->items as $item)
-                <tr>
-                    <td>
-                        <div style="font-weight: bold; color: #4A2E22;">{{ $item->product_title }}</div>
-                        @php
-                            $variantLabel = $item->variant_label ?? null;
-                            $options = $item->options_snapshot ?? [];
-                        @endphp
-                        @if($variantLabel)
-                            <div style="font-size: 11px; color: #8C7568;">Size: {{ $variantLabel }}</div>
-                        @endif
-                        @foreach($options as $option)
-                            <div style="font-size: 11px; color: #8C7568;">
-                                {{ $option['group_name'] ?? 'Option' }}: {{ $option['value_name'] ?? '' }}
-                                @if(!empty($option['price_adjustment']) && (float) $option['price_adjustment'] != 0)
-                                    ({{ (float) $option['price_adjustment'] > 0 ? '+' : '' }}{{ order_price($order, $option['price_adjustment']) }})
-                                @endif
-                            </div>
-                        @endforeach
-                        @foreach(\App\Services\ProductCustomizationService::lines($item->customization) as $custom)
-                            <div style="font-size: 11px; color: #8C7568;">{{ $custom['label'] }}: {{ $custom['value'] }}</div>
-                        @endforeach
-                        @if($item->special_request)
-                            <div style="font-size: 11px; color: #8C7568;">Note: {{ $item->special_request }}</div>
-                        @endif
-                        <div style="font-size: 11px; color: #8C7568;">SKU: {{ $item->product_sku }}</div>
-                    </td>
-                    <td style="text-align: center;">{{ $item->quantity }}</td>
-                    <td style="text-align: right; font-weight: bold;">{{ order_price($order, $item->total_price) }}</td>
-                </tr>
-            @endforeach
-        </tbody>
+    {{-- Greeting --}}
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse;">
+        <tr>
+            <td class="heading-sm" style="{{ $font }} font-size: 22px; font-weight: bold; color: {{ $ink }}; padding: 0 0 8px;">Thank you for your order, {{ $order->customer_name }}</td>
+        </tr>
+        <tr>
+            <td style="{{ $font }} font-size: 14px; line-height: 1.6; color: {{ $muted }}; padding: 0 0 22px;">
+                We have received your order and will start preparing it. Every piece is made to order, and we will email you as it moves through production and dispatch.
+            </td>
+        </tr>
     </table>
 
-    {{-- Pricing Totals --}}
-    <div class="total-box">
-        Subtotal: <span style="font-weight: normal; color: #2E1B12; margin-right: 15px;">{{ order_price($order, $order->subtotal) }}</span>
-        Delivery: <span style="font-weight: normal; color: #2E1B12; margin-right: 15px;">{{ $order->delivery_fee_label }}</span>
-        @if($order->discount_amount > 0)
-            Discount: <span style="font-weight: normal; color: #8FBF9F; margin-right: 15px;">-{{ order_price($order, $order->discount_amount) }}</span>
-        @endif
-        @if($order->tax_amount > 0)
-            Tax: <span>{{ order_price($order, $order->tax_amount) }}</span>
-        @endif
-        <div style="margin-top: 10px;">
-            Grand Total: <span class="total-value">{{ order_price($order, $order->grand_total) }}</span>
-        </div>
-    </div>
+    {{-- Order facts: one label/value pair per row, so nothing runs together on a phone --}}
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse; background: {{ $soft }}; border: 1px solid {{ $line }}; border-radius: 4px; margin-bottom: 28px;">
+        <tr>
+            <td style="{{ $font }} padding: 16px 18px 6px;">
+                <div style="{{ $label }} margin-bottom: 3px;">Order number</div>
+                <div style="font-size: 14px; font-weight: bold; color: {{ $ink }}; word-break: break-all;">{{ $order->order_number }}</div>
+            </td>
+        </tr>
+        <tr>
+            <td style="{{ $font }} padding: 10px 18px 6px;">
+                <div style="{{ $label }} margin-bottom: 3px;">Payment</div>
+                <div style="font-size: 14px; color: {{ $ink }};">{{ $order->payment_method_label }}</div>
+            </td>
+        </tr>
+        <tr>
+            <td style="{{ $font }} padding: 10px 18px 16px;">
+                <div style="{{ $label }} margin-bottom: 3px;">Ship to</div>
+                <div style="font-size: 14px; line-height: 1.5; color: {{ $ink }};">{{ $address ?: '—' }}</div>
+            </td>
+        </tr>
+    </table>
+
+    {{-- Items --}}
+    <div style="{{ $label }} padding: 0 0 8px; border-bottom: 1px solid {{ $ink }};">Your order · {{ $itemCount }} {{ \Illuminate\Support\Str::plural('item', $itemCount) }}</div>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse;">
+        @foreach($order->items as $item)
+            <tr>
+                <td style="{{ $font }} padding: 16px 10px 16px 0; border-bottom: 1px solid {{ $line }}; vertical-align: top;">
+                    <div style="font-size: 14px; font-weight: bold; color: {{ $ink }}; line-height: 1.4;">{{ $item->product_title }}</div>
+                    <div style="font-size: 12px; color: {{ $muted }}; line-height: 1.7; margin-top: 4px;">
+                        @if($item->variant_name)Size: <span style="color: {{ $ink }};">{{ $item->variant_name }}</span><br>@endif
+                        @foreach(($item->options_snapshot ?? []) as $option)
+                            {{ $option['group_name'] ?? 'Option' }}: <span style="color: {{ $ink }};">{{ $option['value_name'] ?? '' }}</span>@if(!empty($option['price_adjustment']) && (float) $option['price_adjustment'] != 0) ({{ (float) $option['price_adjustment'] > 0 ? '+' : '' }}{{ order_price($order, $option['price_adjustment']) }})@endif<br>
+                        @endforeach
+                        @foreach(\App\Services\ProductCustomizationService::lines($item->customization) as $custom)
+                            {{ $custom['label'] }}: <span style="color: {{ $ink }};">{{ $custom['value'] }}</span><br>
+                        @endforeach
+                        @if($item->special_request)Note: <span style="color: {{ $ink }};">{{ $item->special_request }}</span><br>@endif
+                        Qty {{ $item->quantity }}
+                    </div>
+                </td>
+                <td width="80" style="{{ $font }} padding: 16px 0; border-bottom: 1px solid {{ $line }}; vertical-align: top; text-align: right; font-size: 14px; font-weight: bold; color: {{ $ink }}; white-space: nowrap;">{{ order_price($order, $item->total_price) }}</td>
+            </tr>
+        @endforeach
+    </table>
+
+    {{-- Totals --}}
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse; margin: 6px 0 28px;">
+        @foreach(array_filter([
+            ['Subtotal', order_price($order, $order->subtotal)],
+            $order->discount_amount > 0 ? ['Discount', '−'.order_price($order, $order->discount_amount)] : null,
+            ['Shipping', $order->delivery_fee_label],
+            $order->tax_amount > 0 ? ['Tax', order_price($order, $order->tax_amount)] : null,
+        ]) as [$name, $value])
+            <tr>
+                <td style="{{ $font }} padding: 6px 0; font-size: 13px; color: {{ $muted }};">{{ $name }}</td>
+                <td style="{{ $font }} padding: 6px 0; font-size: 13px; color: {{ $ink }}; text-align: right; white-space: nowrap;">{{ $value }}</td>
+            </tr>
+        @endforeach
+        <tr>
+            <td style="{{ $font }} padding: 12px 0 0; border-top: 1px solid {{ $line }}; font-size: 14px; font-weight: bold; color: {{ $ink }};">Total</td>
+            <td style="{{ $font }} padding: 12px 0 0; border-top: 1px solid {{ $line }}; font-size: 18px; font-weight: bold; color: {{ $ink }}; text-align: right; white-space: nowrap;">{{ order_price($order, $order->grand_total) }}</td>
+        </tr>
+    </table>
 
     @if($order->needs_measurements)
-        <div style="margin: 24px 0; padding: 16px 18px; background: #f6f5f2; border-left: 3px solid #17120f;">
-            <strong>Next step: send your measurements</strong><br>
-            Your order includes a Custom Size or made-to-measure piece. Please send your body measurements with order number <strong>{{ $order->order_number }}</strong> so we can start production.
-            <div style="margin-top: 10px;">
-                <a href="{{ route('guide.how-to-measure') }}">How to measure</a> &nbsp;·&nbsp;
-                <a href="{{ route('guide.measurement-form', ['order' => $order->order_number]) }}">Send your measurements</a>
-            </div>
-        </div>
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse; margin-bottom: 28px;">
+            <tr>
+                <td style="{{ $font }} padding: 16px 18px; background: {{ $soft }}; border-left: 3px solid {{ $ink }}; font-size: 13px; line-height: 1.6; color: {{ $ink }};">
+                    <div style="font-size: 14px; font-weight: bold; margin-bottom: 4px;">Next step: send your measurements</div>
+                    Your order includes a Custom Size or made-to-measure piece. Please send your body measurements with order number <strong style="word-break: break-all;">{{ $order->order_number }}</strong> so we can start production.
+                    <div style="margin-top: 10px;">
+                        <a href="{{ route('guide.how-to-measure') }}" style="color: {{ $ink }}; font-weight: bold;">How to measure</a> &nbsp;·&nbsp;
+                        <a href="{{ route('guide.measurement-form', ['order' => $order->order_number]) }}" style="color: {{ $ink }}; font-weight: bold;">Send your measurements</a>
+                    </div>
+                </td>
+            </tr>
+        </table>
     @endif
 
-    <center>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse;">
         {{-- Manual methods (bank transfer, wallets) have instructions; card gateways and COD do not. --}}
         @if($order->payment_method !== 'cod' && ! ($order->payment_instructions_snapshot['gateway'] ?? false))
-            <a href="{{ route('checkout.payment-instructions', $order->id) }}" class="button" style="margin-right: 10px;">
-                View Payment Instructions
-            </a>
+            <tr>
+                <td align="center" style="padding: 0 0 12px;">
+                    <a href="{{ route('checkout.payment-instructions', $order->id) }}" style="{{ $font }} display: inline-block; background: #ffffff; color: {{ $ink }}; border: 1px solid {{ $ink }}; text-decoration: none; padding: 12px 26px; border-radius: 4px; font-size: 12px; font-weight: bold; letter-spacing: 1.5px; text-transform: uppercase;">View Payment Instructions</a>
+                </td>
+            </tr>
         @endif
-        <a href="{{ route('orders.track-guest', $order->tracking_token) }}" class="button">
-            Track Your Order
-        </a>
-    </center>
+        <tr>
+            <td align="center" style="padding: 0 0 4px;">
+                <a href="{{ route('orders.track-guest', $order->tracking_token) }}" style="{{ $font }} display: inline-block; background: {{ $ink }}; color: #ffffff; text-decoration: none; padding: 13px 28px; border-radius: 4px; font-size: 12px; font-weight: bold; letter-spacing: 1.5px; text-transform: uppercase;">Track your order</a>
+            </td>
+        </tr>
+        <tr>
+            <td align="center" style="{{ $font }} padding: 12px 0 0; font-size: 12px; color: {{ $muted }}; line-height: 1.5;">Questions about your order? Just reply to this email.</td>
+        </tr>
+    </table>
 @endsection

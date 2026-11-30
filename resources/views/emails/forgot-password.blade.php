@@ -21,6 +21,6 @@
 
     <div class="break-link">
         If you're having trouble clicking the "Reset Password" button, copy and paste the URL below into your web browser:<br>
-        <a href="{{ $resetUrl }}" style="color: #F88027;">{{ $resetUrl }}</a>
+        <a href="{{ $resetUrl }}" style="color: #17120f;">{{ $resetUrl }}</a>
     </div>
 @endsection

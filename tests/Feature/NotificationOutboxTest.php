@@ -195,7 +195,7 @@ class NotificationOutboxTest extends TestCase
         app(NotificationOutboxService::class)->dispatchPending();
         $this->assertDatabaseCount('jobs', 1);
         Mail::assertNothingSent();
-        $job = Queue::connection('database')->pop('default');
+        $job = Queue::connection('database')->pop(config('notifications.queue'));
         $this->assertNotNull($job);
         $job->fire();
         $job->delete();

@@ -202,7 +202,7 @@ class OrderStatusOutboxTest extends TestCase
         $this->assertNotNull($confirmation->fresh()->sent_at);
         Queue::swap(Queue::getFacadeRoot()->queue);
         $outbox->dispatchPending();
-        $job = Queue::connection('database')->pop('default');
+        $job = Queue::connection('database')->pop(config('notifications.queue'));
         $this->assertNotNull($job);
         $job->fire();
         $job->delete();

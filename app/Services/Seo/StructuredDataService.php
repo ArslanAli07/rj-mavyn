@@ -9,6 +9,7 @@ use App\Http\Controllers\GuideController;
 use App\Services\Catalog\CategoryTree;
 use App\Services\Pricing\PricingService;
 use App\Services\ShippingService;
+use App\Support\Money;
 use App\Support\Countries;
 use Illuminate\Support\Collection;
 use Illuminate\Support\HtmlString;
@@ -193,6 +194,21 @@ final class StructuredDataService
         }
 
         $offer += $this->merchantPolicies();
+        // Built-in dispatch: one flat fee per order, free once the order reaches the threshold. A single
+        // piece at or above the threshold therefore always ships free.
+        if (isset($offer['shippingDetails']['shippingRate']) && is_numeric($product->effective_price)) {
+            $fee = ShippingService::builtInFeeMinor(Money::minor(number_format((float) $product->effective_price, 2, '.', '')));
+            $offer['shippingDetails']['shippingRate']['value'] = $fee % 100 === 0 ? intdiv($fee, 100) : $fee / 100;
+        }
+        // Custom Size / Custom Made pieces are cut to the shopper's measurements and cannot be returned (refund policy).
+        if ($product->category && in_array($this->tree->root($product->category)?->slug, (array) config('ordering.non_returnable_roots', []), true)) {
+            $offer['hasMerchantReturnPolicy'] = [
+                '@type' => 'MerchantReturnPolicy',
+                'applicableCountry' => $offer['hasMerchantReturnPolicy']['applicableCountry'],
+                'url' => route('returns'),
+                'returnPolicyCategory' => 'https://schema.org/MerchantReturnNotPermitted',
+            ];
+        }
 
         $description = trim(strip_tags((string) ($product->meta_description ?: $product->short_description ?: $product->title)));
 
@@ -220,7 +236,7 @@ final class StructuredDataService
         $countries = array_keys(Countries::NAMES);
         $policies = [];
 
-        // Only the built-in dispatch has a known, fixed rate (free); plugin rates depend on the address.
+        // Only the built-in dispatch has a known rate (set per offer from its price); plugin rates depend on the address.
         if (app(ShippingService::class)->usesBuiltInDispatch()) {
             $shipping = [
                 '@type' => 'OfferShippingDetails',
@@ -240,15 +256,25 @@ final class StructuredDataService
         }
 
         $days = (int) ($facts['fit_window_days'] ?? 0);
+        // Google accepts at most 50 countries on a return policy; use the configured main markets.
+        $markets = array_slice(array_values(array_intersect((array) config('ordering.search_markets', []), $countries)), 0, 50);
+        $fees = match ((string) setting('return_fees', config('ordering.return_fees'))) {
+            'free' => 'https://schema.org/FreeReturn',
+            'customer' => 'https://schema.org/ReturnFeesCustomerResponsibility',
+            default => null,
+        };
+        // A plain number is read by Google as a percentage of the price.
+        $restocking = (float) setting('restocking_fee_percent', config('ordering.restocking_fee_percent', 0));
         $policies['hasMerchantReturnPolicy'] = [
             '@type' => 'MerchantReturnPolicy',
-            'applicableCountry' => $countries,
+            'applicableCountry' => $markets ?: array_slice($countries, 0, 50),
             'url' => route('returns'),
         ] + ($days > 0 ? [
             'returnPolicyCategory' => 'https://schema.org/MerchantReturnFiniteReturnWindow',
             'merchantReturnDays' => $days,
             'returnMethod' => 'https://schema.org/ReturnByMail',
-        ] : ['returnPolicyCategory' => 'https://schema.org/MerchantReturnNotPermitted']);
+        ] + ($fees ? ['returnFees' => $fees] : [])
+          + ($restocking > 0 ? ['restockingFee' => $restocking] : []) : ['returnPolicyCategory' => 'https://schema.org/MerchantReturnNotPermitted']);
 
         return $this->merchantPolicies = $policies;
     }
@@ -348,11 +374,8 @@ final class StructuredDataService
             return $uploaded;
         }
 
-        try {
-            return theme_asset('images/icon.png');
-        } catch (\InvalidArgumentException) {
-            return asset('icon.png');
-        }
+        // Raster artwork: search engines and social cards handle PNG more reliably than SVG.
+        return asset('brand/logo.png');
     }
 
     /** The store contact point, only when the merchant filled the fields. */

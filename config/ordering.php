@@ -25,8 +25,18 @@ return [
     ],
 
     'delivery_time' => '3–10 working days',  // setting: delivery_time
-    'free_shipping_over' => '699',             // setting: free_shipping_over (store currency)
+    'free_shipping_over' => '699',             // setting: free_shipping_over (store currency); empty = no free-shipping message
     'fit_window_days' => 14,                   // setting: fit_window_days
+
+    /*
+    | Google merchant listings. A return policy may name at most 50 countries, so it lists these main markets
+    | (shipping itself stays worldwide). return_fees: null (not stated), 'free', or 'customer' (shopper pays
+    | return shipping) — setting: return_fees.
+    */
+    'search_markets' => ['US', 'GB', 'CA', 'AU', 'NZ', 'IE', 'DE', 'FR', 'IT', 'ES', 'NL', 'BE', 'AT', 'CH', 'SE', 'NO', 'DK', 'FI', 'PL', 'PT', 'CZ', 'GR', 'HU', 'RO', 'LU', 'AE', 'SA', 'QA', 'KW', 'BH', 'OM', 'IL', 'TR', 'ZA', 'NG', 'JP', 'KR', 'SG', 'MY', 'HK', 'TW', 'IN', 'PK', 'MX', 'BR', 'AR', 'CL', 'CO', 'PH', 'TH'],
+    'return_fees' => null,
+    'restocking_fee_percent' => 25,            // setting: restocking_fee_percent (refund policy: 25% on standard returns)
+    'non_returnable_roots' => ['customize'],   // top-level categories whose pieces are made to measure, never returnable
 
     /*
     | Measurement form fields. "for" lists the garments that need the field; "women" marks

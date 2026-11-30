@@ -68,7 +68,8 @@ class StorefrontPerformanceSeoTest extends TestCase
         $offer = $this->productNode($this->get(route('product.show', 'jacket-1'))->assertOk()->getContent())['offers'];
 
         $shipping = $offer['shippingDetails'];
-        $this->assertSame(0, $shipping['shippingRate']['value']);
+        // A 101.00 piece is under the free-shipping threshold, so it carries the flat per-order fee.
+        $this->assertSame(50, $shipping['shippingRate']['value']);
         $this->assertContains('US', $shipping['shippingDestination']['addressCountry']);
         $this->assertSame([10, 15], [$shipping['deliveryTime']['handlingTime']['minValue'], $shipping['deliveryTime']['handlingTime']['maxValue']]);
         $this->assertSame([3, 10], [$shipping['deliveryTime']['transitTime']['minValue'], $shipping['deliveryTime']['transitTime']['maxValue']]);
@@ -77,6 +78,32 @@ class StorefrontPerformanceSeoTest extends TestCase
         $this->assertSame('https://schema.org/MerchantReturnFiniteReturnWindow', $returns['returnPolicyCategory']);
         $this->assertSame(21, $returns['merchantReturnDays']);
         $this->assertSame(route('returns'), $returns['url']);
+        $this->assertLessThanOrEqual(50, count($returns['applicableCountry']));
+        $this->assertContains('US', $returns['applicableCountry']);
+        $this->assertArrayNotHasKey('returnFees', $returns, 'Fees are only stated when the store has set them.');
+
+        Setting::set('return_fees', 'customer');
+        app()->forgetInstance(StructuredDataService::class);
+        $returns = $this->productNode($this->get(route('product.show', 'jacket-1'))->getContent())['offers']['hasMerchantReturnPolicy'];
+        $this->assertSame('https://schema.org/ReturnFeesCustomerResponsibility', $returns['returnFees']);
+        $this->assertEquals(25, $returns['restockingFee']);
+
+        Setting::set('free_shipping_over', '100');
+        app()->forgetInstance(StructuredDataService::class);
+        $offer = $this->productNode($this->get(route('product.show', 'jacket-1'))->getContent())['offers'];
+        $this->assertSame(0, $offer['shippingDetails']['shippingRate']['value'], 'A piece at or over the threshold ships free on its own.');
+    }
+
+    public function test_made_to_measure_products_are_marked_non_returnable(): void
+    {
+        $customize = Category::create(['name' => 'Customize', 'slug' => 'customize', 'is_active' => true]);
+        $fashion = Category::create(['name' => 'Fashion', 'slug' => 'customize-fashion', 'parent_id' => $customize->id, 'is_active' => true]);
+        $product = Product::create(['category_id' => $fashion->id, 'title' => 'Custom Jacket', 'slug' => 'custom-jacket', 'sku' => 'CJ', 'price' => 399, 'is_active' => true, 'in_stock' => true]);
+        $product->variants()->create(['name' => 'Regular', 'weight' => 'Regular', 'price' => 399, 'is_default' => true, 'is_active' => true]);
+
+        $returns = $this->productNode($this->get(route('product.show', 'custom-jacket'))->assertOk()->getContent())['offers']['hasMerchantReturnPolicy'];
+        $this->assertSame('https://schema.org/MerchantReturnNotPermitted', $returns['returnPolicyCategory']);
+        $this->assertArrayNotHasKey('merchantReturnDays', $returns);
     }
 
     public function test_business_day_ranges_parse_lead_times(): void

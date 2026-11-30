@@ -2,8 +2,6 @@
 @php
     $hasImage = (bool) ($product->main_image_asset_id || $product->main_image);
     $image = $hasImage ? $product->main_image_url : theme_asset('images/placeholder.svg');
-    $gallery = $product->gallery_images ?? [];
-    $hoverImage = (!empty($gallery) && isset($gallery[0]['url']) && $gallery[0]['url'] !== $image) ? $gallery[0]['url'] : null;
     $categoryName = $product->category?->name ? preg_replace('/^for\s+/i', '', $product->category->name) : null;
     $material = null;
     if (!empty($product->specifications) && is_array($product->specifications)) {
@@ -24,7 +22,7 @@
         }
     }
 @endphp
-{{-- Reference product card: grey media tile with a hover view, rectangular
+{{-- Reference product card: grey media tile, rectangular
      badge, circular product button, uppercase title and a text/price row. --}}
 <article class="rj-card" data-product="{{ $product->id }}" data-price="{{ $product->effective_price }}"
     data-new="{{ $product->is_new_arrival ? 1 : 0 }}">
@@ -34,11 +32,6 @@
                 sizes="(max-width: 640px) 80vw, 25vw" alt="{{ $product->main_image_alt }}" loading="lazy"
                 width="600" height="750">
         </a>
-        @if($hoverImage)
-            <a class="rj-card__link rj-card__link--hover" href="{{ route('product.show', $product->slug) }}" tabindex="-1" aria-hidden="true">
-                <img src="{{ $hoverImage }}" alt="" loading="lazy" width="600" height="750">
-            </a>
-        @endif
 
         @if (!$product->available_for_sale)
             <span class="rj-card__badge">Sold out</span>

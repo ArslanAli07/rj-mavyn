@@ -1916,3 +1916,47 @@ body.rj-popup-open {overflow:hidden;}
     .rj-banner__slide,.rj-banner__slide.is-active,.rj-banner__actions {transition:none;}
     .rj-banner__dot[aria-selected="true"] span::after {animation:none;transform:scaleX(1);}
 }
+
+.rj-tool--search {display:none;}
+@media(max-width:899px) {.rj-tool--search {display:inline-flex;}}
+
+/* ---------- Search screen ----------
+   Full-screen sheet: the field on top, then collections, category photos and
+   useful pages; live product suggestions replace them while typing. */
+.rj-storefront dialog.dialog.search-dialog:not(.drawer-dialog):not(.filter-dialog) .dialog__panel {position:absolute;inset:0 0 auto 0;width:100%;max-width:none;height:100dvh;max-height:100dvh;margin:0;padding:0;overflow-y:auto;box-shadow:none;}
+@media(min-width:900px) {
+    .rj-storefront dialog.dialog.search-dialog:not(.drawer-dialog):not(.filter-dialog) .dialog__panel {height:auto;max-height:90dvh;}
+}
+.rj-search-overlay__bar {position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:12px;height:60px;padding:0 var(--rj-gutter,20px);background:#fff;border-bottom:1px solid var(--rj-line);}
+.rj-search-overlay__bar > .icon {width:20px;height:20px;flex-shrink:0;color:var(--rj-ink);}
+.rj-search-overlay__bar input {flex:1;min-width:0;height:100%;border:0;outline:0;background:transparent;font-size:16px;color:var(--rj-ink);padding:0;transition:opacity .3s ease;}
+.rj-search-overlay__bar input::-webkit-search-cancel-button {-webkit-appearance:none;display:none;}
+.rj-storefront dialog.dialog .rj-search-overlay__close {position:static;flex-shrink:0;}
+.rj-search-overlay__body {padding:22px 0 40px;}
+.rj-search-overlay__section {padding:0 var(--rj-gutter,20px);margin-bottom:26px;}
+.rj-storefront dialog.dialog .rj-search-overlay__label {margin:0 0 12px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--rj-ink);}
+.rj-search-overlay__chips {display:flex;gap:22px;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--rj-gutter,20px) * -1);padding-inline:var(--rj-gutter,20px);}
+.rj-search-overlay__chips::-webkit-scrollbar {display:none;}
+.rj-search-overlay__chips a {flex:0 0 auto;font-size:14px;color:var(--rj-ink);white-space:nowrap;}
+.rj-search-overlay__chips a:hover {text-decoration:underline;}
+.rj-search-overlay__tiles {display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 2px) / 2);gap:2px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-bottom:28px;}
+.rj-search-overlay__tiles::-webkit-scrollbar {display:none;}
+@media(min-width:900px) {.rj-search-overlay__tiles {grid-auto-columns:calc((100% - 6px) / 4);}}
+.rj-search-overlay__tile {display:flex;flex-direction:column;gap:12px;color:var(--rj-ink);scroll-snap-align:start;}
+.rj-search-overlay__tile-media {display:block;aspect-ratio:4/5;overflow:hidden;background:var(--rj-surface,#e1e0dc);}
+.rj-search-overlay__tile-media img {width:100%;height:100%;object-fit:cover;}
+.rj-search-overlay__tile-label {display:inline-flex;align-items:center;gap:10px;padding-left:var(--rj-gutter,20px);font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;}
+.rj-search-overlay__tile-label .icon {width:20px;height:20px;}
+.rj-search-overlay__results {padding:0 var(--rj-gutter,20px);}
+.rj-search-overlay__list {display:flex;flex-direction:column;margin:0 0 22px;padding:0;list-style:none;}
+.rj-search-overlay__list a {display:grid;grid-template-columns:60px minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--rj-line-soft);color:var(--rj-ink);}
+.rj-search-overlay__thumb {display:block;width:60px;height:72px;background:var(--rj-surface,#e1e0dc);overflow:hidden;}
+.rj-search-overlay__thumb img {width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;}
+.rj-search-overlay__name {font-size:13px;font-weight:600;line-height:1.35;}
+.rj-search-overlay__price {font-size:13px;font-weight:700;white-space:nowrap;}
+.rj-search-overlay__all {width:100%;justify-content:center;}
+.rj-search-overlay__empty {font-size:14px;line-height:1.6;color:var(--rj-muted);}
+
+.rj-search-overlay__bar input,
+.rj-search-overlay__bar input:focus,
+.rj-search-overlay__bar input:focus-visible {border:0 !important;outline:none !important;box-shadow:none !important;}

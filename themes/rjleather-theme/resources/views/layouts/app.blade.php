@@ -478,6 +478,7 @@
                     </div>
                 </div>
                 <span class="rj-tool rj-tool--country">{{ $countryCode }} | {{ $locale }}</span>
+                <button type="button" class="rj-tool rj-tool--search" data-dialog="search-dialog" aria-label="Search products" aria-haspopup="dialog"><svg class="icon"><use href="#icon-search"/></svg></button>
                 <a class="rj-tool" href="{{ auth('web')->check() ? route('account.dashboard') : route('login') }}" aria-label="Your account"><svg class="icon"><use href="#icon-user"/></svg></a>
                 <a class="rj-tool wishlist-toggle" data-wishlist-link href="{{ route('wishlist.index') }}" aria-label="Your wishlist"><svg class="icon"><use href="#icon-heart"/></svg><span class="rj-tool__count wishlist-count" hidden>0</span></a>
                 <button class="rj-tool bag-toggle" data-dialog="bag-dialog" aria-label="Shopping bag"><svg class="icon"><use href="#icon-bag"/></svg><span class="rj-tool__count" data-cart-badge @if(cart_count() === 0) hidden @endif>{{ cart_count() }}</span></button>
@@ -489,7 +490,7 @@
         <div class="rj-mobile-menu__bar">
             <a class="rj-logo" href="{{ route('home') }}" aria-label="{{ $storeName }} home"><img src="{{ $logo }}" alt="{{ $storeName }}" width="208" height="88"></a>
             <div class="rj-mobile-menu__actions">
-                <button type="button" class="rj-mobile-menu__action" data-mobile-search-focus aria-label="Search products"><svg class="icon"><use href="#icon-search"/></svg></button>
+                <button type="button" class="rj-mobile-menu__action" data-dialog="search-dialog" data-close-menu aria-label="Search products" aria-haspopup="dialog"><svg class="icon"><use href="#icon-search"/></svg></button>
                 <button type="button" class="rj-mobile-menu__action" data-dialog="bag-dialog" aria-label="Shopping bag"><svg class="icon"><use href="#icon-bag"/></svg><span class="rj-tool__count" data-cart-badge @if(cart_count() === 0) hidden @endif>{{ cart_count() }}</span></button>
                 <button type="button" class="rj-mobile-menu__action" data-mobile-menu-close aria-label="Close menu"><svg class="icon"><use href="#icon-close"/></svg></button>
             </div>
@@ -520,7 +521,6 @@
         @endforeach
         <a href="{{ route('about') }}">Our Story <svg class="icon rj-mobile-menu__chevron" aria-hidden="true"><use href="#icon-chevron"/></svg></a>
         <a href="{{ route('contact') }}">Contact <svg class="icon rj-mobile-menu__chevron" aria-hidden="true"><use href="#icon-chevron"/></svg></a>
-        <form action="{{ route('search') }}" role="search"><label for="mobile-search" class="sr-only">Search products</label><input type="search" name="q" id="mobile-search" placeholder="Search {{ $storeName }}" maxlength="255"><button aria-label="Search"><svg class="icon"><use href="#icon-search"/></svg></button></form>
     </nav>
 </header>
 @if(session('success'))<p class="rj-flash" role="status">{{ session('success') }}</p>@endif
@@ -670,6 +670,59 @@
                     <a class="rj-textlink" href="{{ route('checkout.index') }}">Checkout <svg class="icon"><use href="#icon-arrow"/></svg></a>
                 </div>
             @endif
+        </div>
+    </div>
+</dialog>
+<dialog id="search-dialog" class="dialog search-dialog" aria-label="Search {{ $storeName }}">
+    <div class="dialog__panel rj-search-overlay">
+        <form action="{{ route('search') }}" class="rj-search-overlay__bar" role="search" data-search-overlay-form>
+            <svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg>
+            <label for="search-overlay-input" class="sr-only">Search products</label>
+            <input id="search-overlay-input" type="search" name="q" placeholder="Search for... Jackets" maxlength="255" autocomplete="off" autofocus
+                   data-search-live data-suggest-url="{{ route('search.suggestions') }}"
+                   data-rotating-placeholder data-placeholder-terms="Jackets,Motorcycle gear,MotoGP suits,Gloves,Coats,Chaps">
+            <button type="button" class="dialog-close rj-search-overlay__close" aria-label="Close search"><svg class="icon"><use href="#icon-close"/></svg></button>
+        </form>
+        <div class="rj-search-overlay__body">
+            <div data-search-default>
+                <section class="rj-search-overlay__section">
+                    <h2 class="rj-search-overlay__label">Popular collections</h2>
+                    <div class="rj-search-overlay__chips">
+                        @foreach($navGroups as $quickGroup)
+                            <a href="{{ route('category.show', $quickGroup->slug) }}">{{ preg_replace('/^For\s+/i', '', $quickGroup->name) }}</a>
+                        @endforeach
+                    </div>
+                </section>
+                @php
+                    $searchTiles = $navGroups->map(function ($group) {
+                        try { $photo = theme_asset('images/category/'.$group->slug.'.jpeg'); } catch (\InvalidArgumentException) { $photo = null; }
+                        return ['group' => $group, 'photo' => $photo, 'label' => preg_replace('/^For\s+/i', '', $group->name)];
+                    })->filter(fn ($tile) => $tile['photo'])->take(4)->values();
+                @endphp
+                @if($searchTiles->isNotEmpty())
+                    <div class="rj-search-overlay__tiles">
+                        @foreach($searchTiles as $tile)
+                            <a class="rj-search-overlay__tile" href="{{ route('category.show', $tile['group']->slug) }}">
+                                <span class="rj-search-overlay__tile-media"><img data-src="{{ $tile['photo'] }}" alt="" decoding="async"></span>
+                                <span class="rj-search-overlay__tile-label">{{ $tile['label'] }} <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></span>
+                            </a>
+                        @endforeach
+                    </div>
+                @endif
+                <section class="rj-search-overlay__section">
+                    <h2 class="rj-search-overlay__label">Useful pages</h2>
+                    <div class="rj-search-overlay__chips">
+                        <a href="{{ route('about') }}">Our Story</a>
+                        <a href="{{ route('guide.how-it-works') }}">How It Works</a>
+                        <a href="{{ route('guide.size-guide') }}">Size Guide</a>
+                        <a href="{{ route('shipping') }}">Delivery</a>
+                        <a href="{{ route('returns') }}">Returns</a>
+                        <a href="{{ route('faq') }}">Help Centre</a>
+                        <a href="{{ route('contact') }}">Contact</a>
+                    </div>
+                </section>
+            </div>
+            <div class="rj-search-overlay__results" data-search-results aria-live="polite" hidden></div>
         </div>
     </div>
 </dialog>

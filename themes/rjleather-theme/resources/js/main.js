@@ -69,12 +69,56 @@ function ready() {
         if (panel) panel.hidden = open;
     }));
     $$('[data-mobile-menu-close]').forEach(button => button.addEventListener('click', () => closeMenu()));
-    $$('[data-mobile-search-focus]').forEach(button => button.addEventListener('click', () => {
-        const input = document.getElementById('mobile-search');
-        if (!input) return;
-        input.scrollIntoView({ block: 'nearest' });
-        input.focus({ preventScroll: true });
-    }));
+    // Opening search from inside the drawer swaps the drawer for the search screen.
+    $$('[data-close-menu]').forEach(button => button.addEventListener('click', () => closeMenu(true)));
+
+    // Search screen: suggestions appear as the shopper types; the default
+    // collections and pages return when the field is cleared.
+    const liveInput = $('[data-search-live]');
+    if (liveInput) {
+        const overlayDialog = liveInput.closest('dialog');
+        const defaults = $('[data-search-default]', overlayDialog);
+        const results = $('[data-search-results]', overlayDialog);
+        const entities = {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'};
+        const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, char => entities[char]);
+        let timer, controller;
+        const reset = () => { results.hidden = true; results.innerHTML = ''; defaults.hidden = false; };
+        const render = (items, query) => {
+            defaults.hidden = true;
+            results.hidden = false;
+            const allUrl = liveInput.form.action + '?q=' + encodeURIComponent(query);
+            if (!items.length) {
+                results.innerHTML = '<p class="rj-search-overlay__empty">No pieces match &ldquo;' + escapeHtml(query) + '&rdquo;. Try another word, or browse the collections.</p>';
+                return;
+            }
+            const rows = items.map(item => '<li><a href="' + escapeHtml(item.url) + '">'
+                + '<span class="rj-search-overlay__thumb">' + (item.image ? '<img src="' + escapeHtml(item.image) + '" alt="" loading="lazy">' : '') + '</span>'
+                + '<span class="rj-search-overlay__name">' + escapeHtml(item.title) + '</span>'
+                + '<span class="rj-search-overlay__price">' + escapeHtml(item.price) + '</span></a></li>').join('');
+            results.innerHTML = '<h2 class="rj-search-overlay__label">Products</h2><ul class="rj-search-overlay__list">' + rows + '</ul>'
+                + '<a class="rj-button rj-search-overlay__all" href="' + escapeHtml(allUrl) + '">View all results <svg class="icon"><use href="#icon-arrow"/></svg></a>';
+        };
+        liveInput.addEventListener('input', () => {
+            clearTimeout(timer);
+            const query = liveInput.value.trim();
+            if (query.length < 2) { controller?.abort(); reset(); return; }
+            timer = setTimeout(async () => {
+                controller?.abort();
+                controller = new AbortController();
+                try {
+                    const response = await fetch(liveInput.dataset.suggestUrl + '?q=' + encodeURIComponent(query), {headers:{Accept:'application/json'}, signal:controller.signal});
+                    if (!response.ok) return;
+                    render(await response.json(), query);
+                } catch (error) { if (error.name !== 'AbortError') reset(); }
+            }, 220);
+        });
+        overlayDialog?.addEventListener('close', () => { liveInput.value = ''; reset(); });
+        // Category photos only download the first time search is opened.
+        document.addEventListener('click', event => {
+            if (!event.target.closest('[data-dialog="search-dialog"]')) return;
+            $$('img[data-src]', overlayDialog).forEach(image => { image.src = image.dataset.src; image.removeAttribute('data-src'); });
+        });
+    }
     document.addEventListener('keydown', event => {
         const dialog = $('dialog[open]');
         if (event.key === 'Escape') {

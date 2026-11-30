@@ -49,4 +49,14 @@ class SettingsSchemaTest extends TestCase
         $this->assertSame('Existing', Setting::get('site_name'));
         $this->assertSame('12.50', Setting::get('delivery_fee'));
     }
+
+    public function test_shipping_fee_settings_are_validated(): void
+    {
+        $this->putJson(route('admin.settings.update'), ['shipping_flat_fee' => '-5', 'free_shipping_over' => 'abc'])
+            ->assertUnprocessable()->assertJsonValidationErrors(['shipping_flat_fee', 'free_shipping_over']);
+        $this->putJson(route('admin.settings.update'), ['shipping_flat_fee' => '45.50', 'free_shipping_over' => '800'])->assertRedirect();
+        $this->assertSame('45.50', Setting::get('shipping_flat_fee'));
+        $this->assertSame('800', Setting::get('free_shipping_over'));
+        $this->get(route('admin.settings.index'))->assertOk()->assertSee('Shipping fee per order')->assertSee('value="45.50"', false);
+    }
 }

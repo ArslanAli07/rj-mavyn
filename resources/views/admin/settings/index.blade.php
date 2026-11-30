@@ -61,7 +61,7 @@
                 <button type="button" @click="activeTab = 'delivery'"
                         :class="activeTab === 'delivery' ? 'bg-primary-subtle text-primary' : 'text-body '"
                         class="btn btn-sm btn-outline-secondary w-100 text-start px-3 py-2 rounded-2 small fw-semibold">
-                    🚚 Delivery rates
+                    🚚 Shipping & delivery
                 </button>
                 <button type="button" @click="activeTab = 'payment'"
                         :class="activeTab === 'payment' ? 'bg-primary-subtle text-primary' : 'text-body '"
@@ -181,6 +181,24 @@
                 </fieldset>
 
                 {{-- Delivery Rates Tab --}}
+                <div x-show.important="activeTab === 'delivery'" class="admin-stack-4 mb-5">
+                    <h3 class="text-body border-bottom border-light-subtle pb-2 mb-3 admin-section-title">Worldwide shipping</h3>
+                    <p class="small text-body-secondary">One flat fee per order, charged at checkout. Orders whose products (after coupon discounts) reach the free-shipping amount ship free. Amounts are in {{ app(\App\Services\Pricing\PricingService::class)->context()->currency }}.</p>
+                    <div class="d-grid admin-cols-1 admin-cols-sm-2 gap-4">
+                        <div>
+                            <label for="shipping_flat_fee" class="form-label">Shipping fee per order</label>
+                            <input type="number" min="0" step="0.01" id="shipping_flat_fee" name="shipping_flat_fee" value="{{ $settings->get('shipping_flat_fee')?->value }}" class="form-control small num" required>
+                            @error('shipping_flat_fee')<p class="small text-danger mb-0">{{ $message }}</p>@enderror
+                        </div>
+                        <div>
+                            <label for="free_shipping_over" class="form-label">Free shipping on orders over</label>
+                            <input type="number" min="0" step="0.01" id="free_shipping_over" name="free_shipping_over" value="{{ $settings->get('free_shipping_over')?->value }}" class="form-control small num">
+                            <span class="small text-body-secondary">Leave empty to always charge the fee.</span>
+                            @error('free_shipping_over')<p class="small text-danger mb-0">{{ $message }}</p>@enderror
+                        </div>
+                    </div>
+                    @unless(app(\App\Services\ShippingService::class)->usesBuiltInDispatch())<p class="small text-warning-emphasis">A fulfillment plugin is active, so its rates are used at checkout instead of this fee.</p>@endunless
+                </div>
                 <fieldset @disabled(!plugin_active('mavyn.local-delivery')) x-show.important="activeTab === 'delivery'" class="admin-stack-4">
                     @unless(plugin_active('mavyn.local-delivery'))<p class="small">This plugin is disabled. Enable it from Plugins to change these settings.</p>@endunless
                     <h3 class="text-body border-bottom border-light-subtle pb-2 mb-3 admin-section-title">Delivery configurations</h3>

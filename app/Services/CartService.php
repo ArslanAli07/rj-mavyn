@@ -384,7 +384,10 @@ class CartService
             $coupon = $this->getAppliedCoupon();
             $discount = $coupon && $coupon->is_valid && $coupon->currencyRule() ? $coupon->calculateDiscount($subtotal) : '0.00';
             $tax = app(StoreFinancials::class)->taxMinor(Money::minor($subtotal), Money::minor($discount));
-            $grandTotal = Money::decimal(max(0, Money::minor($subtotal) - Money::minor($discount)) + $tax);
+            $merchandiseMinor = max(0, Money::minor($subtotal) - Money::minor($discount));
+            // Plugins quote by destination at checkout; the built-in option is one flat fee, free over the threshold.
+            $deliveryFeeMinor = app(ShippingService::class)->usesBuiltInDispatch() && $this->items()->isNotEmpty() ? ShippingService::builtInFeeMinor($merchandiseMinor) : null;
+            $grandTotal = Money::decimal($merchandiseMinor + $tax + ($deliveryFeeMinor ?? 0));
 
             $this->cachedTotals = [
                 'currency' => app(PricingService::class)->context()->currency,
@@ -392,8 +395,9 @@ class CartService
                 'has_unavailable' => $this->items()->contains(fn ($item) => $item->pricing_available === false),
                 'subtotal' => $subtotal,
                 'discount' => $discount,
-                // Unknown until checkout when plugins quote by destination; built-in dispatch is always free.
-                'delivery_fee' => app(ShippingService::class)->usesBuiltInDispatch() ? '0.00' : null,
+                // Null (unknown until checkout) when a fulfillment plugin quotes by destination.
+                'delivery_fee' => $deliveryFeeMinor === null ? (app(ShippingService::class)->usesBuiltInDispatch() ? '0.00' : null) : Money::decimal($deliveryFeeMinor),
+                'free_shipping_remaining' => $deliveryFeeMinor > 0 && ShippingService::freeShippingOverMinor() !== null ? Money::decimal(ShippingService::freeShippingOverMinor() - $merchandiseMinor) : null,
                 'tax' => Money::decimal($tax),
                 'grand_total' => $grandTotal,
                 'coupon' => $coupon,

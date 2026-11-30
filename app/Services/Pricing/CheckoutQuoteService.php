@@ -77,7 +77,8 @@ final class CheckoutQuoteService implements CheckoutReview
         $discount = $coupon ? $coupon->calculateDiscount($subtotal) : '0.00';
         $financials = app(StoreFinancials::class)->snapshot();
         $taxMinor = app(StoreFinancials::class)->taxMinor($subtotalMinor, Money::minor($discount), $financials['tax_rate']);
-        $shipping = app(ShippingService::class)->choose($input, $subtotalMinor);
+        // Free shipping is measured on the products after coupon discounts.
+        $shipping = app(ShippingService::class)->choose($input, max(0, $subtotalMinor - Money::minor($discount)));
         $payment = app(PaymentMethodService::class)->choose($input['payment_method'], $context->currency);
         $total = max(0, $subtotalMinor - Money::minor($discount)) + $taxMinor + $shipping['quote']->feeMinor;
         Currencies::amount($total);

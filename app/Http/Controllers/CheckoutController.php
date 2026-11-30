@@ -50,7 +50,7 @@ class CheckoutController extends Controller
         $addresses = auth('web')->check() ? auth('web')->user()->load('addresses')->addresses : collect();
         $defaultAddr = auth('web')->check() ? auth('web')->user()->default_address : null;
         $shipping = app(ShippingService::class);
-        $shippingChoices = $shipping->choices($shipping->request(Money::minor($totals['subtotal']), (string) setting('store_country', config('site.country'))));
+        $shippingChoices = $shipping->choices($shipping->request(max(0, Money::minor($totals['subtotal']) - Money::minor($totals['discount'])), (string) setting('store_country', config('site.country'))));
         $shippingOptions = collect($shippingChoices)->map(fn ($choice, $token) => (object) ['id' => $token, 'name' => $choice['option']->label, 'delivery_fee' => Money::decimal($choice['option']->feeMinor), 'legacy_zone_id' => $choice['legacy_zone_id']]);
         // Preserve numeric delivery-zone view data for previously released themes.
         $zones = $shippingOptions->filter(fn ($choice) => $choice->legacy_zone_id !== null)->map(fn ($choice) => (object) ['id' => $choice->legacy_zone_id, 'name' => $choice->name, 'delivery_fee' => $choice->delivery_fee])->values();
@@ -83,7 +83,7 @@ class CheckoutController extends Controller
         $input = $this->normalizeCountry($request->validate(['country' => 'required|string|max:100', 'postal_code' => 'nullable|string|max:30']));
         $shipping = app(ShippingService::class);
         $totals = $this->cart->totals();
-        $choices = $shipping->choices($shipping->request(Money::minor($totals['subtotal']), $input['country'], postalCode: $input['postal_code'] ?? null));
+        $choices = $shipping->choices($shipping->request(max(0, Money::minor($totals['subtotal']) - Money::minor($totals['discount'])), $input['country'], postalCode: $input['postal_code'] ?? null));
 
         return response()->json(['currency' => $totals['currency'],
             'shipping' => collect($choices)->map(fn ($choice, $token) => ['id' => $token, 'label' => $choice['option']->label, 'fee_minor' => $choice['option']->feeMinor])->values(),

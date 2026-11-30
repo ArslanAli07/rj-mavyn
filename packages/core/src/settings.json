@@ -151,6 +151,32 @@
         "permission": "settings.manage",
         "secret": false
     },
+    "shipping_flat_fee": {
+        "type": "text",
+        "default": "50",
+        "rules": [
+            "required",
+            "numeric",
+            "min:0",
+            "max:100000"
+        ],
+        "group": "commerce",
+        "permission": "settings.manage",
+        "secret": false
+    },
+    "free_shipping_over": {
+        "type": "text",
+        "default": "699",
+        "rules": [
+            "nullable",
+            "numeric",
+            "min:0",
+            "max:10000000"
+        ],
+        "group": "commerce",
+        "permission": "settings.manage",
+        "secret": false
+    },
     "about_text": {
         "type": "text",
         "default": null,

@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Services\Plugins\PluginRuntime;
 use App\Services\Pricing\PricingService;
 use App\Support\Countries;
+use App\Support\Money;
 use Illuminate\Validation\ValidationException;
 use Mavyn\Contracts\Plugins\DeliveryZoneStore;
 use Mavyn\Contracts\Plugins\SelectableShippingProvider;
@@ -17,7 +18,8 @@ final class ShippingService
 {
     /**
      * Built-in fulfillment used only when no fulfillment plugin is active: made-to-order goods ship after
-     * production at no extra charge (e.g. a Stripe-only store). Any active fulfillment plugin replaces it.
+     * production for one flat fee per order (shipping_flat_fee), free once the products after discounts
+     * reach free_shipping_over. Any active fulfillment plugin replaces it.
      */
     public const DISPATCH_PROVIDER = 'core.dispatch';
 
@@ -28,6 +30,29 @@ final class ShippingService
     public static function dispatchLabel(): string
     {
         return trim((string) setting('dispatch_label', 'Ships after production')) ?: 'Ships after production';
+    }
+
+    /** Free-shipping threshold in minor units of the store currency, or null when none is configured. */
+    public static function freeShippingOverMinor(): ?int
+    {
+        $value = trim((string) setting('free_shipping_over', config('ordering.free_shipping_over')));
+
+        return $value !== '' && is_numeric($value) && (float) $value >= 0 ? Money::minor(number_format((float) $value, 2, '.', '')) : null;
+    }
+
+    public static function flatFeeMinor(): int
+    {
+        $value = trim((string) setting('shipping_flat_fee', '50'));
+
+        return $value !== '' && is_numeric($value) && (float) $value > 0 ? Money::minor(number_format((float) $value, 2, '.', '')) : 0;
+    }
+
+    /** Built-in fee for an order whose products come to $merchandiseMinor after coupon discounts. */
+    public static function builtInFeeMinor(int $merchandiseMinor): int
+    {
+        $threshold = self::freeShippingOverMinor();
+
+        return $threshold !== null && $merchandiseMinor >= $threshold ? 0 : self::flatFeeMinor();
     }
 
     /** True when checkout has no fulfillment plugins and uses the built-in dispatch option. */
@@ -60,7 +85,7 @@ final class ShippingService
         if ($this->usesBuiltInDispatch()) {
             return [self::DISPATCH_PROVIDER.':'.self::DISPATCH_OPTION => [
                 'provider_key' => self::DISPATCH_PROVIDER,
-                'option' => new ShippingOption(self::DISPATCH_OPTION, self::dispatchLabel(), 0, $request->currency),
+                'option' => new ShippingOption(self::DISPATCH_OPTION, self::dispatchLabel(), self::builtInFeeMinor($request->subtotalMinor), $request->currency),
                 'legacy_zone_id' => null,
             ]];
         }
@@ -99,7 +124,10 @@ final class ShippingService
         return $choices;
     }
 
-    /** Resolve under the order transaction; submitted fees and labels are ignored. */
+    /**
+     * Resolve under the order transaction; submitted fees and labels are ignored. $subtotalMinor is the
+     * products total after coupon discounts (the amount the free-shipping threshold is measured against).
+     */
     public function choose(array $data, int $subtotalMinor): array
     {
         $request = $this->request($subtotalMinor, $data['country'], postalCode: $data['postal_code'] ?? null);
@@ -114,7 +142,7 @@ final class ShippingService
         }
         $choice = $choices[$token] ?? throw ValidationException::withMessages([$error => 'Choose an available fulfillment option.']);
         if ($choice['provider_key'] === self::DISPATCH_PROVIDER) {
-            return $choice + ['quote' => new ShippingQuote(0, $request->currency, $choice['option']->label)];
+            return $choice + ['quote' => new ShippingQuote($choice['option']->feeMinor, $request->currency, $choice['option']->label)];
         }
         $quote = $this->runtime->providers()->get('fulfillment', $choice['provider_key'])->quote(
             new ShippingRequest($request->subtotalMinor, $request->currency, $request->country, $request->postalCode, $choice['option']->id),

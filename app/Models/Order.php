@@ -140,7 +140,7 @@ class Order extends Model
         ])->map(fn ($part) => trim((string) $part))->filter()->implode(', ');
     }
 
-    /** "$ 10", "Free" (quoted at checkout, incl. free-shipping thresholds) or "To be confirmed" (legacy unquoted orders). */
+    /** "$ 10", "Free" (a quoted option with no charge) or "To be confirmed" (legacy unquoted orders). */
     public function getDeliveryFeeLabelAttribute(): string
     {
         if ((float) $this->delivery_fee > 0) {

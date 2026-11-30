@@ -38,8 +38,6 @@ class Occasion extends Model
 
     public function getImageUrlAttribute(): string
     {
-        return $this->image
-            ? asset('storage/' . $this->image)
-            : asset('images/placeholder.svg');
+        return public_image_url($this->image);
     }
 }

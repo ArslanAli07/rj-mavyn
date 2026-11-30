@@ -86,16 +86,6 @@ class HomeSlide extends Model
 
     private function resolvePublicOrStorageUrl(?string $path): string
     {
-        if (empty($path)) {
-            return asset('images/placeholder.svg');
-        }
-
-        if (str_starts_with($path, 'images/') || str_starts_with($path, 'assets/')) {
-            $segments = array_map('rawurlencode', explode('/', $path));
-
-            return asset(implode('/', $segments));
-        }
-
-        return asset('storage/'.$path);
+        return public_image_url($path);
     }
 }

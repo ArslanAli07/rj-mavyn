@@ -264,13 +264,7 @@ class Product extends Model
 
     private function publicAssetUrl(string $path): string
     {
-        if (str_starts_with($path, 'assets/') || str_starts_with($path, 'images/')) {
-            $segments = array_map('rawurlencode', explode('/', $path));
-
-            return asset(implode('/', $segments));
-        }
-
-        return asset('storage/'.$path);
+        return public_image_url($path);
     }
 
     public function getIsOnSaleAttribute(): bool

@@ -62,13 +62,7 @@ class OrderItem extends Model
                 return $asset->getFirstMedia('original')?->getUrl() ?? asset('images/placeholder.svg');
             }
         }
-        if ($this->product_image && (str_starts_with($this->product_image, 'assets/') || str_starts_with($this->product_image, 'images/'))) {
-            return asset(implode('/', array_map('rawurlencode', explode('/', $this->product_image))));
-        }
-
-        return $this->product_image
-            ? asset('storage/'.$this->product_image)
-            : asset('images/placeholder.svg');
+        return public_image_url($this->product_image);
     }
 
     public function getVariantLabelAttribute(): ?string

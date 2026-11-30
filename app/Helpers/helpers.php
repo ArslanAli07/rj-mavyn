@@ -170,3 +170,30 @@ function theme_asset(string $name): string
 {
     return app(ThemeRuntime::class)->state()['assets']['files'][$name] ?? throw new InvalidArgumentException('Theme asset not declared.');
 }
+
+/**
+ * URL for an image stored by path: document-root files ("images/…", "assets/…")
+ * or the public storage disk (anything else). Appends "?v=<mtime>" so a photo
+ * replaced under the same file name reaches browsers despite the long
+ * image cache lifetime in public/.htaccess.
+ */
+function public_image_url(?string $path, string $placeholder = 'images/placeholder.svg'): string
+{
+    static $versions = [];
+    if (blank($path)) {
+        return asset($placeholder);
+    }
+    if (str_starts_with($path, 'http://') || str_starts_with($path, 'https://') || str_starts_with($path, '//')) {
+        return $path;
+    }
+    $path = ltrim($path, '/');
+    $documentRoot = str_starts_with($path, 'images/') || str_starts_with($path, 'assets/');
+    $relative = $documentRoot ? $path : 'storage/'.$path;
+    $file = $documentRoot ? public_path($path) : storage_path('app/public/'.$path);
+    if (! array_key_exists($file, $versions)) {
+        $versions[$file] = is_file($file) ? (int) filemtime($file) : null;
+    }
+    $url = asset(implode('/', array_map('rawurlencode', explode('/', $relative))));
+
+    return $versions[$file] ? $url.'?v='.$versions[$file] : $url;
+}

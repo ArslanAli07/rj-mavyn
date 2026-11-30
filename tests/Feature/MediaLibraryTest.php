@@ -91,7 +91,9 @@ class MediaLibraryTest extends TestCase
         $this->put(route('admin.products.update', $one), $this->productPayload($category, [
             'title' => $one->title, 'main_image_asset_id' => '',
         ]))->assertSessionHasNoErrors()->assertRedirect();
-        $this->assertSame(asset('assets/product/latte.jpg'), $one->fresh()->main_image_url);
+        // Legacy path images keep their URL, version-stamped so a replaced photo is never served stale.
+        $this->assertSame(public_image_url('assets/product/latte.jpg'), $one->fresh()->main_image_url);
+        $this->assertStringStartsWith(asset('assets/product/latte.jpg'), $one->fresh()->main_image_url);
         $this->assertDatabaseCount('media_assets', 2);
         Storage::disk('media_public')->assertExists($asset->getFirstMedia('original')->getPathRelativeToRoot());
         $this->delete(route('admin.products.destroy', $two))->assertRedirect();

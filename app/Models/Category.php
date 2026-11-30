@@ -80,17 +80,7 @@ class Category extends Model
         if ($image) {
             return $image['url'];
         }
-        if (empty($this->image)) {
-            return asset('images/placeholder.svg');
-        }
-
-        if (str_starts_with($this->image, 'assets/') || str_starts_with($this->image, 'images/')) {
-            $segments = array_map('rawurlencode', explode('/', $this->image));
-
-            return asset(implode('/', $segments));
-        }
-
-        return asset('storage/'.$this->image);
+        return public_image_url($this->image);
     }
 
     public function getImageAssetIdAttribute(): ?int

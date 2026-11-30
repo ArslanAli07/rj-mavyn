@@ -730,8 +730,3 @@
     .rj-monogram {font-size:31px;}
     .rj-brand {width:60px;margin-bottom:0;}
 }
-@media(max-width:420px) {
-    .rj-catalog .rj-grid,
-    .rj-catalog__grid.rj-grid,
-    .rj-catalog__grid {grid-template-columns:1fr !important;}
-}

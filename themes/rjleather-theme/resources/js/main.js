@@ -72,6 +72,25 @@ function ready() {
     // Opening search from inside the drawer swaps the drawer for the search screen.
     $$('[data-close-menu]').forEach(button => button.addEventListener('click', () => closeMenu(true)));
 
+    // Header hides while scrolling down a phone page and returns on the way
+    // up, so the product photography gets the full screen.
+    const header = $('.rj-header');
+    const compactHeader = window.matchMedia('(max-width: 899px)');
+    if (header) {
+        let lastY = window.scrollY, ticking = false;
+        const update = () => {
+            ticking = false;
+            const y = window.scrollY;
+            const menuOpen = toggle?.getAttribute('aria-expanded') === 'true';
+            const hide = compactHeader.matches && !menuOpen && y > 160 && y > lastY + 4;
+            const show = !compactHeader.matches || menuOpen || y < lastY - 4 || y <= 160;
+            if (hide) header.classList.add('is-tucked');
+            else if (show) header.classList.remove('is-tucked');
+            if (Math.abs(y - lastY) > 4) lastY = y;
+        };
+        window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, {passive:true});
+    }
+
     // Search screen: suggestions appear as the shopper types; the default
     // collections and pages return when the field is cleared.
     const liveInput = $('[data-search-live]');
@@ -527,11 +546,26 @@ function ready() {
         galleryButtons[next]?.scrollIntoView({behavior: 'smooth', inline: 'center', block: 'nearest'});
         setActiveThumb(next);
     }));
-    galleryTrack?.addEventListener('scroll', () => {
-        const width = galleryButtons[0]?.getBoundingClientRect().width || 1;
-        const index = Math.min(galleryButtons.length - 1, Math.max(0, Math.round(galleryTrack.scrollLeft/(width+2))));
-        setActiveThumb(index);
-    }, {passive:true});
+    // Product info pills: keep the chosen one fully in view on a phone.
+    $$('.rj-product-tabs__nav button').forEach(button => button.addEventListener('click', () => {
+        button.scrollIntoView({behavior: reduced.matches ? 'instant' : 'smooth', inline:'nearest', block:'nearest'});
+    }));
+    // Phones: swipe the main image left/right to move through the views.
+    if (stageButton && galleryButtons.length > 1) {
+        let startX = 0, startY = 0, swiped = false;
+        stageButton.addEventListener('touchstart', event => { startX = event.touches[0].clientX; startY = event.touches[0].clientY; swiped = false; }, {passive:true});
+        stageButton.addEventListener('touchend', event => {
+            const dx = event.changedTouches[0].clientX - startX;
+            const dy = event.changedTouches[0].clientY - startY;
+            if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)) return;
+            swiped = true;
+            const next = (activeIndex + (dx < 0 ? 1 : -1) + galleryButtons.length) % galleryButtons.length;
+            galleryButtons[next]?.scrollIntoView({behavior:'smooth', inline:'center', block:'nearest'});
+            setActiveThumb(next);
+        }, {passive:true});
+        // A swipe must not also open the lightbox.
+        stageButton.addEventListener('click', event => { if (swiped) { event.stopImmediatePropagation(); swiped = false; } }, true);
+    }
 
     window.updateCartDrawer = async () => {
         const response = await fetch(location.href,{headers:{'Accept':'text/html'}});
@@ -590,9 +624,17 @@ function ready() {
                 if (document.querySelector('dialog[open]') || /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName)) return;
                 shown = true; window.removeEventListener('scroll', onScroll);
                 lastFocus = document.activeElement; popup.hidden = false; document.body.classList.add('rj-popup-open');
-                document.addEventListener('keydown', onKey); $('input[type=email]',popup)?.focus({preventScroll:true});
+                document.addEventListener('keydown', onKey);
+                // Touch screens: focus the panel, not the field, so the keyboard doesn't jump up uninvited.
+                if (window.matchMedia('(hover: none)').matches) panel?.focus({preventScroll:true});
+                else $('input[type=email]',popup)?.focus({preventScroll:true});
             };
-            function onScroll() { if (window.scrollY > Math.min(500, window.innerHeight * 0.6)) open(); }
+            // Only once the visitor has settled in: a while on the page AND a
+            // real scroll through it, so the first screens of products stay clear.
+            let dwelled = false, scrolled = false;
+            const tryOpen = () => { if (dwelled && scrolled) open(); };
+            function onScroll() { if (window.scrollY > window.innerHeight * 1.5) { scrolled = true; tryOpen(); } }
+            setTimeout(() => { dwelled = true; tryOpen(); }, 25000);
             window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
             popup.addEventListener('click', event => { if (event.target.closest('[data-popup-close]')) close(14); });
             popup.addEventListener('newsletter:subscribed', () => { store.set('subscribed', 365); setTimeout(hide, 2500); });

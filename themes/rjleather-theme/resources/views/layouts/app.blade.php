@@ -101,7 +101,7 @@
 {{-- The sprite contains presentation icons only. --}}
 @include('components.breadcrumb', ['iconsOnly' => true])
 <header class="rj-header">
-    <a class="rj-announcement" href="{{ route('shop') }}">{{ $theme['settings']['announcement_text'] }} <svg class="icon icon-sm"><use href="#icon-arrow"/></svg></a>
+    <a class="rj-announcement" href="{{ route('shop') }}"><span class="rj-announcement__text">{{ $theme['settings']['announcement_text'] }}</span> <svg class="icon icon-sm"><use href="#icon-arrow"/></svg></a>
     @unless(ordering_enabled())
         <p class="rj-ordering-notice" role="status">{{ !ordering_manually_enabled() ? 'Online ordering is paused. You can still browse our collection.' : 'Online ordering is available from '.ordering_hours_label().'.' }}</p>
     @endunless
@@ -652,7 +652,7 @@
     <div class="dialog__panel">
         <button class="dialog-close" aria-label="Close shopping bag"><svg class="icon"><use href="#icon-close"/></svg></button>
         <div data-bag-content>
-            <h2 id="bag-title">Your bag <span>({{ cart_count() }})</span></h2>
+            <h2 id="bag-title" tabindex="-1" autofocus>Your bag <span>({{ cart_count() }})</span></h2>
             @if($cartItems->isEmpty())
                 <div class="rj-cart__empty">
                     <h3>Your bag is empty</h3>
@@ -663,11 +663,13 @@
                 <div class="rj-bag__items">@foreach($cartItems as $item)
                     <div class="rj-bag__line"><span class="rj-bag__thumb"><img src="{{ $item->product?->main_image_url ?? theme_asset('images/placeholder.svg') }}" alt="{{ $item->product?->title }}"></span><div><h3 class="rj-bag__title">{{ $item->product?->title }}</h3>@include('components.item-configuration', ['item' => $item, 'class' => 'rj-item-config', 'labelClass' => 'rj-item-config__row', 'optionClass' => 'rj-item-config__row', 'titleClass' => 'rj-item-config__label', 'adjustmentClass' => 'rj-item-config__row'])<p class="rj-bag__meta">Quantity: {{ $item->quantity }}</p><strong>{{ format_price($item->line_total) }}</strong><form action="{{ route('cart.remove', $item->id) }}" method="POST" data-bag-remove>@csrf @method('DELETE')<button type="submit" class="rj-bag__remove">Remove</button></form></div></div>
                 @endforeach</div>
-                <div class="rj-bag__total"><span>Subtotal</span><span class="bag-subtotal">{{ format_price($drawerTotals['subtotal']) }}</span></div>
-                @php $freeShipAmount = (function () { $t = trim((string) setting('free_shipping_over', config('ordering.free_shipping_over'))); return $t !== '' && is_numeric($t) ? setting('store_currency_symbol', '$').number_format((float) $t, 2) : null; })(); @endphp<p class="rj-bag__note">Made to order.@if($freeShipAmount) Free shipping on orders over {{ $freeShipAmount }}.@endif</p>
-                <div class="rj-bag__actions">
-                    <a class="rj-button" href="{{ route('cart.index') }}">View bag <svg class="icon"><use href="#icon-arrow"/></svg></a>
-                    <a class="rj-textlink" href="{{ route('checkout.index') }}">Checkout <svg class="icon"><use href="#icon-arrow"/></svg></a>
+                <div class="rj-bag__foot">
+                    <div class="rj-bag__total"><span>Subtotal</span><span class="bag-subtotal">{{ format_price($drawerTotals['subtotal']) }}</span></div>
+                    @php $freeShipAmount = (function () { $t = trim((string) setting('free_shipping_over', config('ordering.free_shipping_over'))); return $t !== '' && is_numeric($t) ? setting('store_currency_symbol', '$').number_format((float) $t, 2) : null; })(); @endphp<p class="rj-bag__note">Made to order.@if($freeShipAmount) Free shipping on orders over {{ $freeShipAmount }}.@endif</p>
+                    <div class="rj-bag__actions">
+                        <a class="rj-button" href="{{ route('checkout.index') }}">Checkout <svg class="icon"><use href="#icon-arrow"/></svg></a>
+                        <a class="rj-button rj-button--outline" href="{{ route('cart.index') }}">View bag</a>
+                    </div>
                 </div>
             @endif
         </div>
@@ -739,7 +741,7 @@
     </div>
 </dialog>
 <div class="toast" role="status" aria-live="polite" hidden></div>
-@unless($theme['preview'] || request()->routeIs('checkout*', 'admin.*', 'login', 'register', 'password.*'))
+@unless($theme['preview'] || request()->routeIs('checkout*', 'cart.*', 'product.show', 'orders.*', 'account.*', 'wishlist.*', 'payments.*', 'admin.*', 'login', 'register', 'password.*'))
     @php $popupImage = theme_asset('images/gallery/newsletter.jpeg'); @endphp
     <div class="rj-popup" id="newsletter-popup" role="dialog" aria-modal="true" aria-labelledby="newsletter-popup-title" hidden>
         <div class="rj-popup__backdrop" data-popup-close></div>

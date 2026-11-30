@@ -66,8 +66,15 @@
     <link rel="canonical" href="{{ $canonical }}">
     <link rel="sitemap" href="{{ url('sitemap.xml') }}" type="application/xml">
     {!! seo_schema(app(\App\Services\Seo\StructuredDataService::class)->websiteGraph()) !!}
-    <link rel="icon" href="{{ store_media_url('site_favicon', theme_asset('images/favicon.svg')) }}">
-    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('apple-touch-icon.png?v=rj-20261128') }}">
+    @if($uploadedFavicon = store_media_url('site_favicon', ''))
+        <link rel="icon" href="{{ $uploadedFavicon }}">
+    @else
+        <link rel="icon" type="image/svg+xml" href="{{ theme_asset('images/favicon.svg') }}">
+        <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png?v=rj-20261130') }}">
+        <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('favicon-16x16.png?v=rj-20261130') }}">
+    @endif
+    <link rel="manifest" href="{{ asset('site.webmanifest?v=rj-20261130') }}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('apple-touch-icon.png?v=rj-20261130') }}">
     @foreach($theme['assets']['styles'] as $url)
         <link rel="stylesheet" href="{{ $url }}">
     @endforeach

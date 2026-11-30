@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <link rel="icon" href="{{ store_media_url('site_favicon', asset('assets/favicon-32x32.png?v=rj-20261128')) }}">
+    <link rel="icon" href="{{ store_media_url('site_favicon', asset('assets/favicon-32x32.png?v=rj-20261130')) }}">
 
     <title>{{ $title ?? 'Admin Dashboard' }} — {{ setting('site_name', 'Store') }}</title>
 
@@ -409,7 +409,7 @@
     <script>
         (function () {
             const pollUrl = @json(route('admin.orders.poll'));
-            const notificationIcon = @json(store_media_url('site_favicon', asset('assets/favicon-32x32.png?v=rj-20261128')));
+            const notificationIcon = @json(store_media_url('site_favicon', asset('assets/favicon-32x32.png?v=rj-20261130')));
             const soundUrl = @json(asset('order-notification-sound.mp3'));
             const askPermissionOnLoad = @json((bool) session('ask_order_notifications'));
             const POLL_MS = 2000;

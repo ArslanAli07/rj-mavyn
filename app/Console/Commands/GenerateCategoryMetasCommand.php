@@ -255,16 +255,16 @@ class GenerateCategoryMetasCommand extends Command
 
         if (str_contains($phrase, 'Leather Jacket for')) {
             $base = "{$phrase} as seen on screen, cut from full-grain leather and made to your measurements.";
-            $extra = 'Free worldwide shipping.';
+            $extra = 'Shipped worldwide.';
         } elseif (str_contains(strtolower($phrase), 'race suit')) {
             $base = "{$phrase} built for the track: premium hides, CE armour and a made-to-measure fit, handcrafted by ".self::BRAND.'.';
-            $extra = 'Free worldwide shipping.';
+            $extra = 'Shipped worldwide.';
         } elseif (str_contains(strtolower($phrase), 'custom')) {
             $base = "{$phrase} — send your sketch or reference: full-grain hides, Pantone colour matching and a perfect made-to-measure fit.";
             $extra = null;
         } else {
             $base = "Handcrafted {$phrase} from full-grain leather, made to your measurements with custom colours, sizes and linings.";
-            $extra = 'Free worldwide shipping.';
+            $extra = 'Shipped worldwide.';
         }
 
         // Assemble from the fullest copy down, keeping the description whole

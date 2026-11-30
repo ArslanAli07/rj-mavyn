@@ -54,9 +54,14 @@ class DatabaseBootstrapTest extends TestCase
         $this->assertTrue(Setting::get('email_account_signup'));
         $this->assertDatabaseMissing('settings', ['key' => 'homepage_gallery']);
         $this->assertDatabaseMissing('settings', ['key' => 'site_logo']);
-        foreach (['products', 'product_variants', 'product_images', 'product_option_groups', 'product_option_values', 'categories', 'occasions', 'home_slides', 'delivery_zones', 'coupons', 'users', 'addresses', 'orders', 'order_items', 'faqs', 'testimonials', 'newsletter_subscribers', 'contact_messages', 'seo_meta', 'media', 'media_assets', 'media_usages'] as $table) {
+        foreach (['products', 'product_variants', 'product_images', 'product_option_groups', 'product_option_values', 'categories', 'occasions', 'home_slides', 'delivery_zones', 'coupons', 'users', 'addresses', 'orders', 'order_items', 'faqs', 'testimonials', 'newsletter_subscribers', 'contact_messages', 'media', 'media_assets', 'media_usages'] as $table) {
             $this->assertDatabaseCount($table, 0);
         }
+        // SEO defaults for the static pages are platform copy, not catalog content.
+        $this->assertSame(
+            ['about', 'contact', 'faq', 'gallery', 'home', 'privacy', 'returns', 'shipping', 'shop', 'terms'],
+            \Illuminate\Support\Facades\DB::table('seo_meta')->orderBy('page_key')->pluck('page_key')->all()
+        );
         $this->get(route('home'))->assertOk();
         $this->get(route('shop'))->assertOk();
         $this->get(route('admin.login'))->assertOk();

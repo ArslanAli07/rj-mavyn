@@ -46,7 +46,7 @@
             <span style="font-size:12px;text-transform:uppercase;letter-spacing:0.1em;color:rgba(255,255,255,0.7);display:block;margin-bottom:8px;">Bespoke Leather Craft</span>
             <h3 style="font-size:24px;margin:0 0 12px;color:#fff;">Looking for a Custom Made-to-Measure Fit?</h3>
             <p style="font-size:14px;color:rgba(255,255,255,0.8);max-width:540px;margin:0 auto 20px;">
-                Every jacket, suit, and pant at RJ Motorbike is handmade from premium full-grain hides, cut precisely to your measurements with free worldwide shipping.
+                Every jacket, suit, and pant at RJ Motorbike is handmade from premium full-grain hides, cut precisely to your measurements and shipped worldwide.
             </p>
             <a href="{{ route('shop') }}" class="rj-button" style="background:#fff;color:#181615;">Explore the Collection</a>
         </div>

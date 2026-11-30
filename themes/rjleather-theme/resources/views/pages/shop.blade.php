@@ -12,7 +12,7 @@
     // The all-products page keeps its visible heading but gets keyword-led head copy.
     if ($isShop && empty($metaTitle)) {
         $metaTitle = 'Shop Custom Leather Jackets, Race Suits & Gear | '.setting('site_name', config('site.name', 'RJ Motorbike'));
-        $metaDescription = $metaDescription ?? 'Browse handmade leather jackets, MotoGP race suits, motorcycle gear, coats and vests, all made to measure from full-grain leather with free worldwide shipping.';
+        $metaDescription = $metaDescription ?? 'Browse handmade leather jackets, MotoGP race suits, motorcycle gear, coats and vests, all made to measure from full-grain leather and shipped worldwide.';
     }
 
     /*

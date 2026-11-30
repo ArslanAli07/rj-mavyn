@@ -245,7 +245,7 @@ class UpgradeProductSeoCommand extends Command
             $room = $max - mb_strlen("{$title} — .");
             $base = "{$title} — ".$this->clipSpec($spec, $room).'.';
 
-            foreach ([' Made to measure by RJ Motorbike. Free worldwide shipping.', ' Made to measure by RJ Motorbike.', ' Free worldwide shipping.', ''] as $tail) {
+            foreach ([' Made to measure by RJ Motorbike. Shipped worldwide.', ' Made to measure by RJ Motorbike.', ' Shipped worldwide.', ''] as $tail) {
                 if (mb_strlen($base.$tail) <= $max) {
                     if (mb_strlen($base.$tail) >= 100) {
                         return $base.$tail;
@@ -255,12 +255,12 @@ class UpgradeProductSeoCommand extends Command
             }
 
             // A very short spec line: pad with the brand sentence instead.
-            $text = $this->fitWords("{$title} — {$spec}. Handcrafted by RJ Motorbike from full-grain leather, made to your measurements. Free worldwide shipping.", 158);
+            $text = $this->fitWords("{$title} — {$spec}. Handcrafted by RJ Motorbike from full-grain leather, made to your measurements. Shipped worldwide.", 158);
 
             return preg_match('/[.!?]$/u', $text) ? $text : $text.'.';
         }
 
-        $text = $this->fitWords("Shop {$title}, handcrafted by RJ Motorbike from full-grain leather. Made to your exact measurements with free worldwide shipping.", 158);
+        $text = $this->fitWords("Shop {$title}, handcrafted by RJ Motorbike from full-grain leather. Made to your exact measurements and shipped worldwide.", 158);
 
         return preg_match('/[.!?]$/u', $text) ? $text : $text.'.';
     }

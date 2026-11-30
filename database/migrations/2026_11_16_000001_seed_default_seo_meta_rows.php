@@ -18,7 +18,7 @@ return new class extends Migration
         $pages = [
             'home' => [
                 'meta_title' => 'Custom Leather Jackets & Motorcycle Gear | '.$brand,
-                'meta_description' => 'Handmade leather jackets, MotoGP race suits and motorcycle gear, cut to your measurements from full-grain hides. Made to order with free worldwide shipping.',
+                'meta_description' => 'Handmade leather jackets, MotoGP race suits and motorcycle gear, cut to your measurements from full-grain hides. Made to order and shipped worldwide.',
                 'meta_keywords' => 'custom leather jacket, leather motorcycle jacket, motoGP leather suit, made to measure leather, leather race suit',
             ],
             'shop' => [
@@ -63,8 +63,8 @@ return new class extends Migration
             ],
             'shipping' => [
                 'meta_title' => 'Shipping & Delivery Policy | '.$brand,
-                'meta_description' => 'Free worldwide shipping on qualifying orders: production times, tracked delivery estimates and customs information for '.$brand.' leather goods.',
-                'meta_keywords' => 'shipping policy, free worldwide shipping, delivery times',
+                'meta_description' => 'Production times, tracked worldwide delivery estimates and customs information for '.$brand.' leather goods.',
+                'meta_keywords' => 'shipping policy, worldwide delivery, delivery times',
             ],
         ];
 

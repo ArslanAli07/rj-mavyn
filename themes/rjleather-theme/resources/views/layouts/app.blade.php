@@ -85,7 +85,12 @@
 </head>
 <body data-storefront-theme="{{ $theme['id'] }}" class="rj-storefront" data-customer-authenticated="{{ auth('web')->check() ? 'true' : 'false' }}" data-wishlist-count="{{ wishlist_count() }}" x-data="{}">
 <a class="skip-link" href="#main-content">Skip to main content</a>
-@php $logo = store_media_url('site_logo', ''); @endphp
+@php
+    // An admin-uploaded logo (Settings → Branding) wins; otherwise the theme's own RJ Motorbike artwork.
+    $uploadedLogo = store_media_url('site_logo', '');
+    $logo = $uploadedLogo ?: theme_asset('images/logo.svg');
+    $logoOnDark = $uploadedLogo ?: theme_asset('images/logo-white.svg');
+@endphp
 {{-- The sprite contains presentation icons only. --}}
 @include('components.breadcrumb', ['iconsOnly' => true])
 <header class="rj-header">
@@ -96,7 +101,7 @@
     <div class="rj-container">
         <div class="rj-header__main">
             <a class="rj-logo" href="{{ route('home') }}" aria-label="{{ $storeName }} home">
-                @if($logo)<img src="{{ $logo }}" alt="{{ $storeName }}">@else<span class="rj-monogram"><span class="rj-monogram__mark" aria-hidden="true">RJ</span><span class="rj-monogram__word">Motorbike</span></span>@endif
+                <img src="{{ $logo }}" alt="{{ $storeName }}" width="208" height="88">
             </a>
             <nav class="rj-nav" aria-label="Main navigation">
                 @php
@@ -475,7 +480,7 @@
     </div>
     <nav id="mobile-menu" class="rj-mobile-menu" aria-label="Mobile navigation" hidden>
         <div class="rj-mobile-menu__bar">
-            <a class="rj-logo" href="{{ route('home') }}" aria-label="{{ $storeName }} home"><span class="rj-monogram"><span class="rj-monogram__mark" aria-hidden="true">RJ</span><span class="rj-monogram__word">Motorbike</span></span></a>
+            <a class="rj-logo" href="{{ route('home') }}" aria-label="{{ $storeName }} home"><img src="{{ $logo }}" alt="{{ $storeName }}" width="208" height="88"></a>
             <div class="rj-mobile-menu__actions">
                 <button type="button" class="rj-mobile-menu__action" data-mobile-search-focus aria-label="Search products"><svg class="icon"><use href="#icon-search"/></svg></button>
                 <button type="button" class="rj-mobile-menu__action" data-dialog="bag-dialog" aria-label="Shopping bag"><svg class="icon"><use href="#icon-bag"/></svg><span class="rj-tool__count" data-cart-badge @if(cart_count() === 0) hidden @endif>{{ cart_count() }}</span></button>
@@ -620,6 +625,7 @@
             </div>
         </div>
         <div class="rj-footer__bottom">
+            <a class="rj-footer__logo" href="{{ route('home') }}" aria-label="{{ $storeName }} home"><img src="{{ $logoOnDark }}" alt="{{ $storeName }}" width="208" height="88" loading="lazy"></a>
             <span>© {{ date('Y') }} {{ $storeName }}. {{ setting('store_country', config('site.country')) }}</span>
             <div>
                 <a href="{{ route('privacy') }}">Privacy Policy</a>

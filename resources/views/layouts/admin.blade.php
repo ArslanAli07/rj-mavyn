@@ -20,9 +20,7 @@
         {{-- Sidebar Brand --}}
         <div class="px-4 py-3 border-bottom border-light-subtle d-flex align-items-center justify-content-between flex-shrink-0">
             <a href="{{ route('admin.workspace') }}" class="d-flex align-items-center gap-2">
-                @if($logoUrl = store_media_url('site_logo', ''))
-                    <img src="{{ $logoUrl }}" alt="Store logo" class="admin-height-8 w-auto">
-                @endif
+                <img src="{{ store_media_url('site_logo', '') ?: asset('brand/logo.svg') }}" alt="Store logo" class="admin-height-8 w-auto">
                 <div class="d-flex flex-column lh-1">
                     <span id="admin-sidebar-title" class="admin-heading fw-semibold fs-6 text-body">{{ setting('site_name', 'Store') }} <span class="text-primary">Admin</span></span>
                     <span class="small text-body-secondary admin-letter-spacing fw-normal">Store management</span>

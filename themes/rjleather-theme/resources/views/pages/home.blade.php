@@ -114,28 +114,21 @@
         $galleryMedia = $bundledGallery->merge(collect($galleryImages)->take(4))->take(4)->values();
 
         /*
-         * The hero carries the first administrator slide; with no slides in the
-         * media library it still opens on a real photograph with the theme's
-         * own copy.
+         * Hero: full-width campaign banners. The offer text is part of each image, so a slide is always shown
+         * with only a thin top/bottom trim (focus keeps heads and the printed headline in frame); only the
+         * buttons are links and sit bottom-left. tone picks button colours that
+         * read on that corner of the artwork (dark pills on light images, light pills on dark). Each banner links
+         * to its own collection. Artwork is served as high-quality JPEG at its native width (text-heavy images
+         * lose their crisp edges in the WebP encoder).
          */
-        $heroSlides = $slides->take(5);
-        $hero = $heroSlides->first();
-        $heroImage = null;
-        if ($heroSlides->isNotEmpty()) {
-            $hasImage = fn (?string $url) => filled($url) && ! str_contains($url, 'placeholder.svg');
-            $heroImage = $bundledPhoto('hero/banner-1.jpeg') ?: ($hasImage($hero->image_url) ? $hero->image_url : null);
-            $heroMobile = $bundledPhoto('hero/banner-1-mobile.jpeg') ?: ($hasImage($hero->mobile_image_url) ? $hero->mobile_image_url : null);
-        } else {
-            $heroImage = $bundledPhoto('hero/banner-1.jpeg');
-            $heroMobile = $bundledPhoto('hero/banner-1-mobile.jpeg');
-        }
-        $heroTitle = $hero?->title ?? theme_setting('hero_title', 'Crafted to last. Made to be yours.');
-        $heroHighlight = $hero?->title_highlighted;
-        $heroText = $hero?->description ?? theme_setting('hero_description');
-        $heroButton = [
-            'label' => $hero?->button_text ?: theme_setting('hero_button', 'Shop the collection'),
-            'url' => $hero?->button_link ?: route('shop'),
-        ];
+        $heroBanners = collect([
+            ['image' => 'hero/winter-sale-men', 'alt' => 'Winter sale — up to 20% off men\'s leather jackets',
+             'url' => route('category.show', ['slug' => 'for-men', 'all' => 1]), 'tone' => 'dark', 'width' => 1838, 'focus' => '50% 38%'],
+            ['image' => 'hero/winter-sale-women', 'alt' => 'Winter sale — up to 20% off women\'s leather jackets',
+             'url' => route('category.show', ['slug' => 'for-women', 'all' => 1]), 'tone' => 'light', 'width' => 2021, 'focus' => '50% 18%'],
+        ])->map(fn ($banner) => $banner + [
+            'jpg' => $bundledPhoto($banner['image'].'.jpg'), 'jpg_small' => $bundledPhoto($banner['image'].'-960.jpg'),
+        ])->filter(fn ($banner) => filled($banner['jpg']))->values();
 
         $freeShipAmount = (function () { $t = trim((string) setting('free_shipping_over', config('ordering.free_shipping_over'))); return $t !== '' && is_numeric($t) ? setting('store_currency_symbol', '$').number_format((float) $t, 2) : null; })();
         $tickerWords = collect([
@@ -165,31 +158,36 @@
 
     {{-- Hero: full-bleed media with the copy set over the lower left, the way
          the reference landing opens. --}}
-    <section class="rj-hero">
-        <div class="rj-hero__media">
-            <picture>
-                @if($heroMobile ?? null)
-                    @if($webpFor($heroMobile))<source media="(max-width: 767px)" type="image/webp" srcset="{{ $webpFor($heroMobile) }}">@endif
-                    <source media="(max-width: 767px)" srcset="{{ $heroMobile }}">
-                @endif
-                @if($webpFor($heroImage))<source type="image/webp" srcset="{{ $webpFor($heroImage) }}">@endif
-                <img src="{{ $heroImage }}" alt="{{ $hero?->image_alt ?? $heroTitle }}" fetchpriority="high" width="2200" height="1228">
-            </picture>
-            <span class="rj-hero__scrim"></span>
-        </div>
-        <div class="rj-container rj-hero__inner">
-            <div class="rj-hero__content">
-                <h1 class="rj-hero__title">Custom Leather Jackets &amp; Motorcycle Gear</h1>
-                <p class="rj-hero__tagline" style="font-size: 1.125rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; margin-top: 0.75rem; margin-bottom: 0.25rem; color: rgba(255,255,255,0.95);">
-                    {{ $heroTitle }} @if($heroHighlight)<span>{{ $heroHighlight }}</span>@endif
-                </p>
-                @if($heroText)<p class="rj-hero__text">{{ $heroText }}</p>@endif
-                <div class="rj-hero__buttons">
-                    <a class="rj-button" href="{{ $heroButton['url'] }}">{{ $heroButton['label'] }}</a>
-                    <a class="rj-button rj-button--ghost" href="{{ route('about') }}">Our story</a>
+    {{-- Hero: campaign banner slider (crossfade, arrows, dots, swipe; pauses on hover and for reduced motion). --}}
+    <section class="rj-banner" data-banner-slider aria-roledescription="carousel" aria-label="Current offers">
+        <h1 class="rj-visually-hidden">Custom Leather Jackets &amp; Motorcycle Gear</h1>
+        <div class="rj-banner__track">
+            @foreach($heroBanners as $index => $banner)
+                <div class="rj-banner__slide {{ $index === 0 ? 'is-active' : '' }}" data-banner-slide role="group" aria-roledescription="slide"
+                     aria-label="{{ $index + 1 }} of {{ $heroBanners->count() }}" @if($index > 0) aria-hidden="true" @endif>
+                    <div class="rj-banner__media" style="--focus: {{ $banner['focus'] }};">
+                        <picture>
+                            <img src="{{ $banner['jpg'] }}" srcset="{{ $banner['jpg_small'] }} 960w, {{ $banner['jpg'] }} {{ $banner['width'] }}w" sizes="100vw"
+                                 alt="{{ $banner['alt'] }}" width="1838" height="856"
+                                 @if($index === 0) fetchpriority="high" @else loading="lazy" @endif decoding="async">
+                        </picture>
+                    </div>
+                    <div class="rj-banner__actions rj-banner__actions--{{ $banner['tone'] }}">
+                        <a class="rj-banner__button" href="{{ $banner['url'] }}" @if($index > 0) tabindex="-1" @endif>Shop the collection</a>
+                        <a class="rj-banner__button" href="{{ route('about') }}" @if($index > 0) tabindex="-1" @endif>Our story</a>
+                    </div>
                 </div>
-            </div>
+            @endforeach
         </div>
+        @if($heroBanners->count() > 1)
+            <button class="rj-banner__arrow rj-banner__arrow--prev" type="button" data-banner-prev aria-label="Previous banner"><svg class="icon" aria-hidden="true"><use href="#icon-chevron"/></svg></button>
+            <button class="rj-banner__arrow rj-banner__arrow--next" type="button" data-banner-next aria-label="Next banner"><svg class="icon" aria-hidden="true"><use href="#icon-chevron"/></svg></button>
+            <div class="rj-banner__dots" role="tablist" aria-label="Choose a banner">
+                @foreach($heroBanners as $index => $banner)
+                    <button type="button" class="rj-banner__dot" data-banner-dot role="tab" aria-label="Banner {{ $index + 1 }}" aria-selected="{{ $index === 0 ? 'true' : 'false' }}"><span></span></button>
+                @endforeach
+            </div>
+        @endif
     </section>
 
     {{-- Bestselling carousel --}}

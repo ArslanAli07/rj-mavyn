@@ -100,48 +100,69 @@ function ready() {
             event.preventDefault(); motion.toggleAccordion(details);
         });
     });
-    motion.reveal($$('.hero-content > *, .rj-hero__content > *, .rj-page-head__title, .rj-page-head .rj-lede, .purchase-sticky > h1'), {key:document.body,y:16,duration:0.4,stagger:0.05});
+    motion.reveal($$('.hero-content > *, .rj-page-head__title, .rj-page-head .rj-lede, .purchase-sticky > h1'), {key:document.body,y:16,duration:0.4,stagger:0.05});
 
-    // Landing hero: dot pager and arrows over the administrator's hero slides.
-    const hero = $('[data-hero]');
-    if (hero) {
-        const heroSlides = $$('[data-hero-slide]', hero);
-        const heroDots = $$('[data-hero-dot]', hero);
-        let heroIndex = Math.max(0, heroSlides.findIndex(slide => slide.classList.contains('is-active')));
-        const heroTitle = $('.rj-hero__title');
-        const heroText = $('.rj-hero__text');
-        const heroButton = $('[data-hero-button]');
-        const showSlide = next => {
-            if (!heroSlides.length) return;
-            heroIndex = (next + heroSlides.length) % heroSlides.length;
-            heroSlides.forEach((slide, index) => slide.classList.toggle('is-active', index === heroIndex));
-            heroDots.forEach((dot, index) => dot.setAttribute('aria-current', String(index === heroIndex)));
-            const slide = heroSlides[heroIndex];
-            // The slide owns its copy; the page keeps a single heading.
-            if (heroTitle && slide.dataset.title !== undefined) {
-                const highlight = slide.dataset.highlight ? ' <span>' + slide.dataset.highlight + '</span>' : '';
-                heroTitle.innerHTML = slide.dataset.title + highlight;
-                if (heroText) heroText.textContent = slide.dataset.description || '';
-                if (heroButton) {
-                    heroButton.href = slide.dataset.buttonLink || heroButton.href;
-                    heroButton.firstChild.textContent = slide.dataset.buttonText ? slide.dataset.buttonText + ' ' : '';
-                }
-                const content = $('.rj-hero__content');
-                if (content) motion.reveal(content.children, { key: content, y: 12, duration: 0.35, stagger: 0.04 });
-            }
+    // Landing banner slider: crossfade between campaign banners; arrows, dots, keyboard and swipe.
+    // Autoplay pauses while hovered/focused, when the tab is hidden, and never runs for reduced motion.
+    const banner = $('[data-banner-slider]');
+    if (banner) {
+        const slides = $$('[data-banner-slide]', banner);
+        const dots = $$('[data-banner-dot]', banner);
+        const interval = 6500;
+        banner.style.setProperty('--rj-banner-interval', interval + 'ms');
+        let index = 0;
+        let timer = null;
+        const show = next => {
+            if (slides.length < 2) return;
+            index = (next + slides.length) % slides.length;
+            slides.forEach((slide, i) => {
+                const active = i === index;
+                slide.classList.toggle('is-active', active);
+                slide.setAttribute('aria-hidden', String(!active));
+                $$('.rj-banner__actions a', slide).forEach(control => {
+                    if (active) control.removeAttribute('tabindex'); else control.setAttribute('tabindex', '-1');
+                });
+                // The next slide starts loading before it is shown.
+                const image = $('img', slide);
+                if (image && (active || i === (index + 1) % slides.length)) image.loading = 'eager';
+            });
+            dots.forEach((dot, i) => {
+                dot.setAttribute('aria-selected', String(i === index));
+                // Restart the progress bar on the newly selected dot.
+                const bar = $('span', dot);
+                if (bar) { bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = ''; }
+            });
         };
-        $('[data-hero-next]', hero)?.addEventListener('click', () => { showSlide(heroIndex + 1); restart(); });
-        $('[data-hero-prev]', hero)?.addEventListener('click', () => { showSlide(heroIndex - 1); restart(); });
-        heroDots.forEach((dot, index) => dot.addEventListener('click', () => { showSlide(index); restart(); }));
-        let timer;
-        const restart = () => {
-            clearInterval(timer);
-            if (heroSlides.length < 2 || reduced.matches) return;
-            timer = setInterval(() => showSlide(heroIndex + 1), 7000);
+        const stop = () => { clearInterval(timer); timer = null; };
+        const start = () => {
+            stop();
+            if (slides.length < 2 || reduced.matches || document.hidden || banner.classList.contains('is-paused')) return;
+            timer = setInterval(() => show(index + 1), interval);
         };
-        hero.addEventListener('mouseenter', () => clearInterval(timer));
-        hero.addEventListener('mouseleave', restart);
-        restart();
+        const go = next => { show(next); start(); };
+        $('[data-banner-next]', banner)?.addEventListener('click', () => go(index + 1));
+        $('[data-banner-prev]', banner)?.addEventListener('click', () => go(index - 1));
+        dots.forEach((dot, i) => dot.addEventListener('click', () => go(i)));
+        banner.addEventListener('keydown', event => {
+            if (event.key === 'ArrowRight') go(index + 1);
+            if (event.key === 'ArrowLeft') go(index - 1);
+        });
+        const pause = () => { banner.classList.add('is-paused'); stop(); };
+        const resume = () => { banner.classList.remove('is-paused'); start(); };
+        banner.addEventListener('mouseenter', pause);
+        banner.addEventListener('mouseleave', resume);
+        banner.addEventListener('focusin', pause);
+        banner.addEventListener('focusout', event => { if (!banner.contains(event.relatedTarget)) resume(); });
+        document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
+        let touchX = null;
+        banner.addEventListener('touchstart', event => { touchX = event.touches[0].clientX; }, { passive: true });
+        banner.addEventListener('touchend', event => {
+            if (touchX === null) return;
+            const delta = event.changedTouches[0].clientX - touchX;
+            touchX = null;
+            if (Math.abs(delta) > 40) go(index + (delta < 0 ? 1 : -1));
+        }, { passive: true });
+        start();
     }
 
     // Horizontal scrollers used by the landing page sections.

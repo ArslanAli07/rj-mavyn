@@ -18,7 +18,10 @@ class HomepageSeoTest extends TestCase
         $response->assertOk();
         $response->assertSee('<h1', false);
         $response->assertSee('Custom Leather Jackets &amp; Motorcycle Gear', false);
-        $response->assertSee('Crafted to last.', false);
+        // Campaign banners carry their offer as artwork; each links to its own collection.
+        $response->assertSee('data-banner-slider', false);
+        $response->assertSee(route('category.show', ['slug' => 'for-men', 'all' => 1]), false);
+        $response->assertSee(route('category.show', ['slug' => 'for-women', 'all' => 1]), false);
     }
 }
 

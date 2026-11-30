@@ -72,6 +72,7 @@ class CommercePluginsTest extends TestCase
 
     public function test_checkout_renders_provider_receipt_choices_and_one_upload_control(): void
     {
+        $this->requireExtensions('mavyn.manual-payments');
         $this->cart();
         $response = $this->get(route('checkout.index'))->assertOk();
         $this->assertSame(1, preg_match_all('/<input[^>]*name="payment_receipt"/', $response->getContent()));
@@ -83,6 +84,7 @@ class CommercePluginsTest extends TestCase
 
     public function test_existing_host_features_are_installed_and_enabled_with_legacy_identifiers(): void
     {
+        $this->requireExtensions('mavyn.food-products', 'mavyn.local-delivery', 'mavyn.manual-payments', 'mavyn.store-availability');
         $this->assertSame(4, DB::table('plugin_states')->where('active', true)->count());
         $this->assertSame(['cod', 'easypaisa', 'jazzcash', 'bank_transfer'], app(PaymentMethodService::class)->enabled());
         $this->assertCount(3, app(ProductAttributesService::class)->fields());
@@ -92,6 +94,7 @@ class CommercePluginsTest extends TestCase
 
     public function test_manual_payment_disable_blocks_new_checkout_but_preserves_cart(): void
     {
+        $this->requireExtensions('mavyn.manual-payments');
         $this->cart();
         $data = $this->checkout();
         app(PluginManager::class)->change('mavyn.manual-payments', false);
@@ -103,6 +106,7 @@ class CommercePluginsTest extends TestCase
 
     public function test_local_delivery_disable_blocks_checkout_admin_and_preserves_zones(): void
     {
+        $this->requireExtensions('mavyn.local-delivery');
         $this->cart();
         $data = $this->checkout();
         app(PluginManager::class)->change('mavyn.local-delivery', false);
@@ -115,6 +119,7 @@ class CommercePluginsTest extends TestCase
 
     public function test_completed_checkout_replays_after_all_commerce_plugins_are_disabled(): void
     {
+        $this->requireExtensions('mavyn.manual-payments');
         $this->cart();
         $data = $this->checkout();
         $this->postJson(route('checkout.place-order'), $data)->assertOk();
@@ -128,6 +133,7 @@ class CommercePluginsTest extends TestCase
 
     public function test_payment_instruction_and_attribute_snapshots_survive_config_changes_and_disable(): void
     {
+        $this->requireExtensions('mavyn.manual-payments');
         Setting::set('easypaisa_account', 'original-account');
         Setting::set('easypaisa_name', 'Original recipient');
         $this->cart();
@@ -147,6 +153,7 @@ class CommercePluginsTest extends TestCase
 
     public function test_direct_service_checks_availability_again_inside_order_transaction(): void
     {
+        $this->requireExtensions('mavyn.manual-payments', 'mavyn.store-availability');
         $this->cart();
         $data = $this->checkout();
         Setting::set('ordering_enabled', false);
@@ -164,6 +171,7 @@ class CommercePluginsTest extends TestCase
 
     public function test_food_disable_hides_fields_rejects_writes_and_preserves_existing_values(): void
     {
+        $this->requireExtensions('mavyn.food-products');
         app(PluginManager::class)->change('mavyn.food-products', false);
         $this->actingAs($this->actor(), 'admin');
         $this->get(route('admin.products.edit', $this->product))->assertOk()->assertDontSee('name="ingredients"', false)->assertDontSee('name="allergens"', false)->assertDontSee('][servings]', false);
@@ -179,6 +187,7 @@ class CommercePluginsTest extends TestCase
 
     public function test_plugin_food_fields_validate_and_save_through_existing_transaction(): void
     {
+        $this->requireExtensions('mavyn.food-products');
         $this->actingAs($this->actor(), 'admin');
         $data = $this->productData(['ingredients' => 'New ingredients', 'allergens' => 'New allergens']);
         $data['variants'][0]['servings'] = 'Three servings';
@@ -192,6 +201,7 @@ class CommercePluginsTest extends TestCase
 
     public function test_legacy_setting_aliases_and_plugin_settings_share_authoritative_values(): void
     {
+        $this->requireExtensions('mavyn.manual-payments', 'mavyn.store-availability');
         $owner = $this->actor();
         app(PluginSettings::class)->save('mavyn.store-availability', ['ordering_enabled' => false], $owner);
         $this->assertFalse(Setting::get('ordering_enabled'));
@@ -209,6 +219,7 @@ class CommercePluginsTest extends TestCase
 
     public function test_active_plugin_quote_revalidates_zone_fee_and_activity(): void
     {
+        $this->requireExtensions('mavyn.manual-payments');
         $this->cart();
         $data = $this->checkout();
         $this->zone->update(['delivery_fee' => '3.35']);
@@ -227,6 +238,7 @@ class CommercePluginsTest extends TestCase
 
     public function test_theme_switch_during_checkout_preserves_actions_totals_and_order_replay(): void
     {
+        $this->requireExtensions('mavyn.manual-payments');
         $this->cart();
         $data = $this->checkout();
         app(ThemeManager::class)->activate(ThemeCatalog::DEFAULT);

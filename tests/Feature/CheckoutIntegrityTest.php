@@ -98,6 +98,7 @@ class CheckoutIntegrityTest extends TestCase
 
     public function test_guest_limit_survives_new_cart_identity_and_email_case_changes(): void
     {
+        $this->requireExtensions('mavyn.manual-payments');
         $coupon = $this->reusableCoupon();
         $data = $this->buyWithCoupon('Customer@Example.com');
         $this->postJson(route('checkout.place-order'), $data)->assertOk()->assertJsonPath('replayed', true);
@@ -113,6 +114,7 @@ class CheckoutIntegrityTest extends TestCase
 
     public function test_cart_application_without_email_is_provisional_and_checkout_rechecks_email(): void
     {
+        $this->requireExtensions('mavyn.manual-payments');
         $this->reusableCoupon();
         $this->buyWithCoupon('customer@example.com');
         $this->addToCart();
@@ -124,6 +126,7 @@ class CheckoutIntegrityTest extends TestCase
 
     public function test_guest_then_account_purchase_shares_email_limit_even_with_other_contact_email(): void
     {
+        $this->requireExtensions('mavyn.manual-payments');
         $this->reusableCoupon();
         $this->buyWithCoupon('customer@example.com');
         $this->actingAs(User::factory()->create(['email' => 'CUSTOMER@example.com']), 'web');
@@ -135,6 +138,7 @@ class CheckoutIntegrityTest extends TestCase
 
     public function test_account_purchase_counts_against_both_account_and_checkout_email_for_guests(): void
     {
+        $this->requireExtensions('mavyn.manual-payments');
         $coupon = $this->reusableCoupon();
         $user = User::factory()->create(['email' => 'account@example.com']);
         $this->actingAs($user, 'web');
@@ -150,6 +154,7 @@ class CheckoutIntegrityTest extends TestCase
 
     public function test_usage_survives_order_deletion_and_cancellation_and_counts_each_row_once(): void
     {
+        $this->requireExtensions('mavyn.manual-payments');
         $coupon = $this->reusableCoupon(2);
         $user = User::factory()->create(['email' => 'customer@example.com']);
         $this->actingAs($user, 'web');
@@ -164,6 +169,7 @@ class CheckoutIntegrityTest extends TestCase
 
     public function test_email_ip_combination_allows_a_different_ip_and_ignores_untrusted_forwarded_headers(): void
     {
+        $this->requireExtensions('mavyn.manual-payments');
         $coupon = $this->reusableCoupon();
         $this->buyWithCoupon('customer@example.com');
         $this->addToCart();
@@ -188,6 +194,7 @@ class CheckoutIntegrityTest extends TestCase
 
     public function test_admin_guard_does_not_supply_coupon_customer_identity(): void
     {
+        $this->requireExtensions('mavyn.manual-payments');
         $coupon = $this->reusableCoupon();
         $this->buyWithCoupon('admin@example.com');
         $admin = Admin::create(['name' => 'Admin', 'email' => 'admin@example.com', 'password' => 'password', 'role' => 'super_admin', 'is_active' => true]);
@@ -261,6 +268,7 @@ class CheckoutIntegrityTest extends TestCase
 
     public function test_new_price_is_refreshed_and_requires_customer_resubmission(): void
     {
+        $this->requireExtensions('mavyn.manual-payments');
         $this->addToCart();
         $this->product->variants()->first()->update(['price' => 650]);
         $this->postJson(route('checkout.place-order'), $this->checkout())
@@ -276,6 +284,7 @@ class CheckoutIntegrityTest extends TestCase
 
     public function test_inactive_products_are_rejected_at_checkout_without_losing_cart(): void
     {
+        $this->requireExtensions('mavyn.manual-payments');
         $this->addToCart();
         $this->product->update(['is_active' => false]);
         $this->postJson(route('checkout.place-order'), $this->checkout())
@@ -286,6 +295,7 @@ class CheckoutIntegrityTest extends TestCase
 
     public function test_inactive_variants_are_revalidated_at_checkout(): void
     {
+        $this->requireExtensions('mavyn.manual-payments');
         $this->addToCart();
         $this->product->variants()->first()->update(['is_active' => false]);
         $this->postJson(route('checkout.place-order'), $this->checkout())
@@ -295,6 +305,7 @@ class CheckoutIntegrityTest extends TestCase
 
     public function test_new_required_options_are_revalidated_at_checkout(): void
     {
+        $this->requireExtensions('mavyn.manual-payments');
         $this->addToCart();
         $group = $this->product->optionGroups()->create([
             'name' => 'Material', 'selection_type' => 'single', 'min_selections' => 1,
@@ -308,6 +319,7 @@ class CheckoutIntegrityTest extends TestCase
 
     public function test_expired_coupon_cannot_be_used_after_it_was_applied(): void
     {
+        $this->requireExtensions('mavyn.manual-payments');
         $this->addToCart();
         $coupon = $this->coupon();
         $this->post(route('cart.coupon'), ['code' => $coupon->code])->assertSessionHasNoErrors();
@@ -320,6 +332,7 @@ class CheckoutIntegrityTest extends TestCase
 
     public function test_exhausted_coupon_cannot_be_used_after_it_was_applied(): void
     {
+        $this->requireExtensions('mavyn.manual-payments');
         $this->addToCart();
         $coupon = $this->coupon();
         $this->post(route('cart.coupon'), ['code' => $coupon->code]);
@@ -331,6 +344,7 @@ class CheckoutIntegrityTest extends TestCase
 
     public function test_successful_checkout_snapshots_current_labels_and_records_coupon_once(): void
     {
+        $this->requireExtensions('mavyn.manual-payments');
         $this->addToCart();
         $coupon = $this->coupon();
         $this->post(route('cart.coupon'), ['code' => $coupon->code]);
@@ -347,6 +361,7 @@ class CheckoutIntegrityTest extends TestCase
 
     public function test_receipt_upload_is_private_and_admin_only(): void
     {
+        $this->requireExtensions('mavyn.manual-payments');
         Storage::fake('local');
         Storage::fake('public');
         $this->addToCart();
@@ -373,6 +388,7 @@ class CheckoutIntegrityTest extends TestCase
 
     public function test_invalid_checkout_does_not_leave_uploaded_receipts(): void
     {
+        $this->requireExtensions('mavyn.manual-payments');
         Storage::fake('local');
         $this->addToCart();
         $this->product->update(['in_stock' => false]);

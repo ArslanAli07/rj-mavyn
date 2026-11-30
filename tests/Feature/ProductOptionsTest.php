@@ -216,6 +216,7 @@ class ProductOptionsTest extends TestCase
 
     public function test_admin_can_create_and_rename_variants_and_option_groups(): void
     {
+        $this->requireExtensions('mavyn.food-products');
         $admin = Admin::create([
             'name' => 'Admin',
             'email' => 'admin@example.com',
@@ -351,6 +352,7 @@ class ProductOptionsTest extends TestCase
 
     public function test_checkout_snapshots_options_and_survives_catalog_rename(): void
     {
+        $this->requireExtensions('mavyn.manual-payments');
         extract($this->createConfiguredProduct());
         $zone = DeliveryZone::create([
             'name' => 'Sialkot City',

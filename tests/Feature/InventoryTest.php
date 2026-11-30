@@ -85,6 +85,7 @@ class InventoryTest extends TestCase
 
     public function test_checkout_reserves_without_deducting_on_hand_and_cart_does_not_reserve(): void
     {
+        $this->requireExtensions('mavyn.manual-payments');
         $this->add(2);
         $this->assertSame(0, $this->product->fresh()->reserved_quantity);
         $this->postJson(route('checkout.place-order'), $this->data())->assertOk();
@@ -98,6 +99,7 @@ class InventoryTest extends TestCase
 
     public function test_untracked_products_keep_explicit_availability_and_never_touch_quantities(): void
     {
+        $this->requireExtensions('mavyn.manual-payments');
         $this->product->update(['inventory_mode' => 'untracked', 'stock_quantity' => 0]);
         $order = $this->place(20);
         $this->transition($order, 'confirmed');
@@ -111,6 +113,7 @@ class InventoryTest extends TestCase
 
     public function test_checkout_aggregates_different_configurations_and_preserves_the_cart_on_insufficient_stock(): void
     {
+        $this->requireExtensions('mavyn.manual-payments');
         $this->add(2, request: 'First');
         $this->add(3, request: 'Second');
         $this->product->update(['stock_quantity' => 4]);
@@ -123,6 +126,7 @@ class InventoryTest extends TestCase
 
     public function test_shared_stock_applies_across_variants_and_cart_reports_excess_quantity_early(): void
     {
+        $this->requireExtensions('mavyn.manual-payments');
         $other = $this->product->variants()->create(['name' => 'Large', 'weight' => 'Large', 'price' => 500]);
         $this->add(3);
         $this->postJson(route('cart.add'), ['product_id' => $this->product->id, 'product_variant_id' => $other->id, 'quantity' => 3])
@@ -136,6 +140,7 @@ class InventoryTest extends TestCase
 
     public function test_variants_can_have_independent_tracked_or_untracked_stock_and_availability(): void
     {
+        $this->requireExtensions('mavyn.manual-payments');
         $this->product->update(['inventory_mode' => 'variant']);
         $this->variant->update(['track_inventory' => true, 'stock_quantity' => 2]);
         $other = $this->product->variants()->create(['name' => 'Large', 'weight' => 'Large', 'price' => 500,
@@ -156,6 +161,7 @@ class InventoryTest extends TestCase
 
     public function test_variant_availability_changes_are_revalidated_at_checkout(): void
     {
+        $this->requireExtensions('mavyn.manual-payments');
         $this->add();
         $this->variant->update(['in_stock' => false]);
         $this->postJson(route('checkout.place-order'), $this->data())->assertUnprocessable()->assertJsonValidationErrors('cart');
@@ -165,6 +171,7 @@ class InventoryTest extends TestCase
 
     public function test_confirmation_consumes_once_and_early_cancellation_restores_once(): void
     {
+        $this->requireExtensions('mavyn.manual-payments');
         $order = $this->place(2);
         $this->transition($order, 'confirmed');
         $this->transition($order, 'confirmed');
@@ -182,6 +189,7 @@ class InventoryTest extends TestCase
 
     public function test_pending_cancellation_releases_once_and_cancelled_orders_cannot_be_reopened(): void
     {
+        $this->requireExtensions('mavyn.manual-payments');
         $order = $this->place(2);
         $this->transition($order, 'cancelled');
         $this->transition($order, 'cancelled');
@@ -199,6 +207,7 @@ class InventoryTest extends TestCase
 
     public function test_manual_receipt_reservations_do_not_expire_and_payment_confirmation_consumes_them(): void
     {
+        $this->requireExtensions('mavyn.manual-payments');
         $this->add(2);
         $this->post(route('checkout.place-order'), $this->data(['payment_method' => 'bank_transfer', 'payment_receipt' => UploadedFile::fake()->image('receipt.jpg')]))->assertSessionHasNoErrors();
         $order = Order::firstOrFail();
@@ -213,6 +222,7 @@ class InventoryTest extends TestCase
 
     public function test_pending_payment_failure_cancels_and_releases_stock(): void
     {
+        $this->requireExtensions('mavyn.manual-payments');
         $order = $this->place(2);
         app(OrderStateService::class)->updateMany([$order->id], ['payment_status' => 'failed'], null);
         $this->assertSame('cancelled', $order->fresh()->status);
@@ -222,6 +232,7 @@ class InventoryTest extends TestCase
 
     public function test_delivery_does_not_mark_payment_paid_and_dispatched_stock_is_not_automatically_restocked(): void
     {
+        $this->requireExtensions('mavyn.manual-payments');
         $order = $this->place(2);
         $this->transition($order, 'out_for_delivery');
         try {
@@ -240,6 +251,7 @@ class InventoryTest extends TestCase
 
     public function test_second_customer_cannot_buy_stock_reserved_by_the_first_customer(): void
     {
+        $this->requireExtensions('mavyn.manual-payments');
         $this->actingAs(User::factory()->create());
         $this->add(3);
         $buyer = User::factory()->create();
@@ -255,6 +267,7 @@ class InventoryTest extends TestCase
 
     public function test_failure_after_reservation_rolls_back_stock_audit_coupon_order_cart_and_receipt(): void
     {
+        $this->requireExtensions('mavyn.manual-payments');
         $this->add(2);
         $coupon = Coupon::create(['code' => 'SAVE', 'type' => 'fixed', 'amount' => 50, 'minimum_order' => 0,
             'is_active' => true, 'usage_limit' => 10, 'per_user_limit' => 1]);
@@ -278,6 +291,7 @@ class InventoryTest extends TestCase
 
     public function test_price_refresh_does_not_reserve_stock(): void
     {
+        $this->requireExtensions('mavyn.manual-payments');
         $this->add(2);
         $this->variant->update(['price' => 600]);
         $this->postJson(route('checkout.place-order'), $this->data())->assertUnprocessable();
@@ -289,6 +303,7 @@ class InventoryTest extends TestCase
 
     public function test_stale_admin_stock_edits_and_quantities_below_holds_are_rejected(): void
     {
+        $this->requireExtensions('mavyn.manual-payments');
         $order = $this->place(3);
         $inventory = app(InventoryService::class);
         foreach ([[5, 0], [2, $this->product->fresh()->inventory_version]] as [$quantity, $version]) {
@@ -309,6 +324,7 @@ class InventoryTest extends TestCase
 
     public function test_inventory_mode_cannot_change_with_open_allocations_and_adjustments_are_audited(): void
     {
+        $this->requireExtensions('mavyn.manual-payments');
         $order = $this->place(2);
         $this->transition($order, 'confirmed');
         $inventory = app(InventoryService::class);
@@ -335,6 +351,7 @@ class InventoryTest extends TestCase
 
     public function test_product_variant_and_order_deletion_protect_allocations_then_preserve_terminal_audit(): void
     {
+        $this->requireExtensions('mavyn.manual-payments');
         $order = $this->place(2);
         foreach ([$this->product, $this->variant, $order] as $model) {
             try {
@@ -359,6 +376,7 @@ class InventoryTest extends TestCase
 
     public function test_delivered_payment_can_be_updated_after_catalog_deletion_without_moving_stock(): void
     {
+        $this->requireExtensions('mavyn.manual-payments');
         $order = $this->place(2);
         $this->transition($order, 'delivered');
         $this->product->delete();
@@ -370,6 +388,7 @@ class InventoryTest extends TestCase
 
     public function test_bulk_status_transitions_are_atomic_and_do_not_skip_inventory(): void
     {
+        $this->requireExtensions('mavyn.manual-payments');
         $first = $this->place(2);
         $second = $this->place(2);
         $this->actingAs($this->admin(), 'admin')->post(route('admin.orders.bulk'), ['ids' => [$first->id, $second->id], 'bulk_action' => 'set_status', 'status' => 'confirmed'])->assertSessionHasNoErrors();
@@ -385,6 +404,7 @@ class InventoryTest extends TestCase
 
     public function test_cached_storefront_availability_reflects_current_stock_and_disabled_variants(): void
     {
+        $this->requireExtensions('mavyn.manual-payments');
         $cached = $this->product->load('variants');
         Cache::put('product_'.$this->product->slug, $cached, 600);
         $this->place(5);
@@ -414,6 +434,7 @@ class InventoryTest extends TestCase
 
     public function test_stale_admin_submission_rolls_back_product_content_changes(): void
     {
+        $this->requireExtensions('mavyn.manual-payments');
         $stale = $this->productPayload(['title' => 'Stale overwrite']);
         $this->place(2);
         $this->actingAs($this->admin(), 'admin')->put(route('admin.products.update', $this->product), $stale)->assertSessionHasErrors('stock_quantity');
@@ -424,6 +445,7 @@ class InventoryTest extends TestCase
 
     public function test_admin_cannot_remove_a_variant_with_an_active_allocation(): void
     {
+        $this->requireExtensions('mavyn.manual-payments');
         $this->place(2);
         $this->actingAs($this->admin(), 'admin')->put(route('admin.products.update', $this->product), $this->productPayload([
             'title' => 'Rejected change', 'variants' => [['name' => 'Replacement', 'price' => 500, 'is_default' => 1, 'is_active' => 1]],
@@ -435,6 +457,7 @@ class InventoryTest extends TestCase
 
     public function test_single_order_admin_updates_use_the_same_inventory_transition_rules(): void
     {
+        $this->requireExtensions('mavyn.manual-payments');
         $order = $this->place(2);
         $this->actingAs($this->admin(), 'admin');
         foreach (['confirmed', 'confirmed', 'cancelled', 'cancelled'] as $status) {
@@ -447,6 +470,7 @@ class InventoryTest extends TestCase
 
     public function test_deleting_active_orders_does_not_unlink_their_private_receipts(): void
     {
+        $this->requireExtensions('mavyn.manual-payments');
         $this->add(2);
         $this->post(route('checkout.place-order'), $this->data(['payment_method' => 'bank_transfer', 'payment_receipt' => UploadedFile::fake()->image('receipt.jpg')]))->assertSessionHasNoErrors();
         $order = Order::firstOrFail();

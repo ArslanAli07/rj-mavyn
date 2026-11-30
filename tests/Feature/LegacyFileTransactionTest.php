@@ -19,6 +19,19 @@ class LegacyFileTransactionTest extends TestCase
     // Real commits exercise cleanup after the outer admin/audit transaction.
     use DatabaseMigrations;
 
+    /**
+     * Same as DatabaseMigrations, minus the rollback afterwards: some migrations are
+     * deliberately irreversible (payment review reasons), and every test starts
+     * from migrate:fresh on its own in-memory database anyway.
+     */
+    public function runDatabaseMigrations()
+    {
+        $this->beforeRefreshingDatabase();
+        $this->refreshTestDatabase();
+        $this->afterRefreshingDatabase();
+        $this->beforeApplicationDestroyed(fn () => \Illuminate\Foundation\Testing\RefreshDatabaseState::$migrated = false);
+    }
+
     public static function deletionCases(): array
     {
         return [['category'], ['gallery'], ['receipt']];

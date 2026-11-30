@@ -45,6 +45,25 @@ abstract class TestCase extends BaseTestCase
     }
 
     /**
+     * Plugins and themes are installed per application clone (they are not in this
+     * repository). A test that exercises one skips with the package name when this
+     * clone does not have it, instead of failing for an environment reason.
+     *
+     * @param  string  ...$ids  Plugin/theme ids such as "mavyn.manual-payments".
+     */
+    protected function requireExtensions(string ...$ids): void
+    {
+        $missing = array_values(array_filter($ids, function (string $id): bool {
+            $package = preg_replace('/\./', '/', $id, 1);
+
+            return ! \Composer\InstalledVersions::isInstalled($package);
+        }));
+        if ($missing !== []) {
+            $this->markTestSkipped('Needs '.implode(', ', $missing).' (not installed in this clone).');
+        }
+    }
+
+    /**
      * Merge valid honeypot fields; checkout payloads also obtain a server-issued key.
      */
     protected function withHoneypot(array $data = [], bool $filled = false, ?int $startedSecondsAgo = null): array

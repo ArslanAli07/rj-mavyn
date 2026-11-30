@@ -18,6 +18,7 @@ class NonFoodPilotTest extends TestCase
 
     public function test_stationery_catalog_admin_and_storefront_have_generic_fields_and_precise_prices(): void
     {
+        $this->requireExtensions('mavyn.food-products');
         ['admin' => $admin, 'category' => $category] = PilotCatalog::configure('stationery');
         $this->actingAs($admin, 'admin')->get(route('admin.products.create'))->assertOk()->assertDontSee('name="ingredients"', false)->assertDontSee('name="allergens"', false)->assertDontSee('][servings]', false);
         $this->post(route('admin.products.store'), PilotCatalog::product('stationery', $category->id))->assertSessionHasNoErrors();
@@ -33,6 +34,7 @@ class NonFoodPilotTest extends TestCase
 
     public function test_stationery_guest_configured_checkout_receipt_coupon_stock_and_snapshots(): void
     {
+        $this->requireExtensions('mavyn.food-products');
         ['admin' => $admin, 'category' => $category, 'zone' => $zone] = PilotCatalog::configure('stationery');
         Storage::fake('local');
         $this->actingAs($admin, 'admin')->post(route('admin.products.store'), PilotCatalog::product('stationery', $category->id))->assertSessionHasNoErrors();
@@ -69,6 +71,7 @@ class NonFoodPilotTest extends TestCase
 
     public function test_food_profile_keeps_independent_theme_fields_settings_and_snapshot_policy(): void
     {
+        $this->requireExtensions('mavyn.food-products');
         ['admin' => $admin, 'category' => $category] = PilotCatalog::configure('beverage');
         $this->actingAs($admin, 'admin')->post(route('admin.products.store'), PilotCatalog::product('beverage', $category->id))->assertSessionHasNoErrors();
         $product = Product::sole();

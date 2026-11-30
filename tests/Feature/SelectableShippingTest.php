@@ -34,7 +34,10 @@ class SelectableShippingTest extends TestCase
         $this->catalogPath = tempnam(sys_get_temp_dir(), 'mavyn-shipping-');
         file_put_contents($this->catalogPath, json_encode(['format' => 1, 'lock_hash' => hash_file('sha256', base_path('composer.lock')), 'packages' => $packages]));
         config(['extensions.catalog' => $this->catalogPath]);
-        app(PluginManager::class)->change('mavyn.local-delivery', false);
+        // This clone may not have local delivery at all; when it does, it is switched off.
+        if (\Composer\InstalledVersions::isInstalled('mavyn/local-delivery')) {
+            app(PluginManager::class)->change('mavyn.local-delivery', false);
+        }
         app(PluginManager::class)->change('test.shipping', true);
         Setting::set('ordering_enabled', true);
         Setting::set('ordering_start_time', '00:00');
@@ -63,6 +66,7 @@ class SelectableShippingTest extends TestCase
 
     public function test_checkout_uses_another_shipping_plugin_without_local_delivery(): void
     {
+        $this->requireExtensions('mavyn.manual-payments');
         $this->get(route('checkout.index'))->assertOk()->assertSee('Fixture shipping')->assertSee('name="shipping_option"', false);
         $data = $this->checkout(['delivery_fee' => 0]);
         $this->postJson(route('checkout.place-order'), $data)->assertOk();
@@ -78,6 +82,7 @@ class SelectableShippingTest extends TestCase
 
     public function test_unknown_or_disabled_provider_rejects_purchase_without_losing_cart(): void
     {
+        $this->requireExtensions('mavyn.manual-payments');
         $this->postJson(route('checkout.place-order'), $this->checkout(['shipping_option' => 'test.shipping.shipping:unknown']))->assertUnprocessable()->assertJsonValidationErrors('shipping_option');
         app(PluginManager::class)->change('test.shipping', false);
         $this->postJson(route('checkout.place-order'), $this->checkout())->assertUnprocessable()->assertJsonValidationErrors('shipping_option');
@@ -87,6 +92,7 @@ class SelectableShippingTest extends TestCase
 
     public function test_namespaced_product_and_variant_attributes_save_and_survive_plugin_disable(): void
     {
+        $this->requireExtensions('mavyn.manual-payments');
         $product = Product::sole();
         $variant = $product->variants()->sole();
         $admin = Admin::create(['name' => 'Operator', 'email' => 'attributes@example.test', 'password' => 'password', 'role' => 'super_admin', 'is_active' => true]);
@@ -117,6 +123,7 @@ class SelectableShippingTest extends TestCase
 
     public function test_currency_tax_and_brand_snapshots_survive_later_configuration_changes(): void
     {
+        $this->requireExtensions('mavyn.manual-payments');
         // Provision a separate synthetic USD client; public currency changes are tested below.
         Setting::set('store_currency', 'USD');
         Setting::set('store_currency_symbol', '$');

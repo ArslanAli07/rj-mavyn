@@ -63,6 +63,7 @@ class CheckoutIdempotencyTest extends TestCase
 
     public function test_fractional_checkout_rounds_coupon_once_and_persists_exact_totals(): void
     {
+        $this->requireExtensions('mavyn.manual-payments');
         $this->product->variants()->first()->update(['price' => '0.10']);
         $this->zone->update(['delivery_fee' => '0.20']);
         Coupon::create(['code' => 'HALF', 'type' => 'percentage', 'amount' => '50.00',
@@ -83,6 +84,7 @@ class CheckoutIdempotencyTest extends TestCase
 
     public function test_retry_after_lost_response_and_cache_session_result_loss_returns_original_order(): void
     {
+        $this->requireExtensions('mavyn.manual-payments');
         $this->add();
         $data = $this->data();
         $first = $this->postJson(route('checkout.place-order'), $data)->assertOk()->assertJsonPath('replayed', false)->json();
@@ -103,6 +105,7 @@ class CheckoutIdempotencyTest extends TestCase
 
     public function test_committed_retry_ignores_disabled_shop_payment_zone_and_catalog_afterwards(): void
     {
+        $this->requireExtensions('mavyn.manual-payments');
         $this->add();
         $data = $this->data();
         $first = $this->postJson(route('checkout.place-order'), $data)->assertOk()->json('order_id');
@@ -120,6 +123,7 @@ class CheckoutIdempotencyTest extends TestCase
 
     public function test_committed_key_rejects_changed_customer_delivery_payment_and_notes(): void
     {
+        $this->requireExtensions('mavyn.manual-payments');
         $this->add();
         $data = $this->data();
         $this->postJson(route('checkout.place-order'), $data)->assertOk();
@@ -135,6 +139,7 @@ class CheckoutIdempotencyTest extends TestCase
 
     public function test_manual_receipt_retry_preserves_one_private_file_coupon_usage_and_reservation(): void
     {
+        $this->requireExtensions('mavyn.manual-payments');
         $this->add();
         $coupon = Coupon::create(['code' => 'SAVE', 'type' => 'fixed', 'amount' => 50, 'minimum_order' => 0,
             'is_active' => true, 'usage_limit' => 1, 'per_user_limit' => 1]);
@@ -159,6 +164,7 @@ class CheckoutIdempotencyTest extends TestCase
 
     public function test_retry_with_different_receipt_bytes_is_a_conflict(): void
     {
+        $this->requireExtensions('mavyn.manual-payments');
         $this->add();
         $data = $this->data(['payment_method' => 'bank_transfer', 'payment_receipt' => UploadedFile::fake()->image('receipt.jpg', 20, 20)]);
         $this->post(route('checkout.place-order'), $data)->assertSessionHasNoErrors();
@@ -170,6 +176,7 @@ class CheckoutIdempotencyTest extends TestCase
 
     public function test_retry_recovers_an_interrupted_precommit_receipt_write_at_the_same_private_path(): void
     {
+        $this->requireExtensions('mavyn.manual-payments');
         $this->add();
         $receipt = UploadedFile::fake()->image('receipt.jpg');
         $data = $this->data(['payment_method' => 'bank_transfer', 'payment_receipt' => $receipt]);
@@ -183,6 +190,7 @@ class CheckoutIdempotencyTest extends TestCase
 
     public function test_committed_retry_still_requires_valid_honeypot_fields(): void
     {
+        $this->requireExtensions('mavyn.manual-payments');
         $this->add();
         $data = $this->data();
         $this->postJson(route('checkout.place-order'), $data)->assertOk();
@@ -194,6 +202,7 @@ class CheckoutIdempotencyTest extends TestCase
 
     public function test_original_key_does_not_consume_a_new_cart_or_remove_its_coupon(): void
     {
+        $this->requireExtensions('mavyn.manual-payments');
         $this->add();
         $data = $this->data();
         $original = $this->postJson(route('checkout.place-order'), $data)->assertOk()->json('order_id');
@@ -212,6 +221,7 @@ class CheckoutIdempotencyTest extends TestCase
 
     public function test_foreign_guest_key_cannot_read_or_place_the_original_order(): void
     {
+        $this->requireExtensions('mavyn.manual-payments');
         $this->add();
         $data = $this->data();
         $this->postJson(route('checkout.place-order'), $data)->assertOk();
@@ -222,6 +232,7 @@ class CheckoutIdempotencyTest extends TestCase
 
     public function test_authenticated_customer_can_retry_in_another_session_but_other_accounts_cannot(): void
     {
+        $this->requireExtensions('mavyn.manual-payments');
         $customer = User::factory()->create();
         $this->actingAs($customer);
         $this->add();
@@ -236,6 +247,7 @@ class CheckoutIdempotencyTest extends TestCase
 
     public function test_admin_guard_does_not_bind_checkout_to_a_customer_with_the_same_numeric_id(): void
     {
+        $this->requireExtensions('mavyn.manual-payments');
         $customer = User::factory()->create();
         $admin = Admin::create(['name' => 'Staff', 'email' => 'staff@example.com', 'password' => 'password', 'role' => 'super_admin', 'is_active' => true]);
         $this->assertSame($customer->id, $admin->id);
@@ -264,6 +276,7 @@ class CheckoutIdempotencyTest extends TestCase
 
     public function test_validation_failure_does_not_bind_details_and_same_key_can_be_corrected(): void
     {
+        $this->requireExtensions('mavyn.manual-payments');
         $this->add();
         $data = $this->data(['payment_method' => 'bank_transfer']);
         $this->postJson(route('checkout.place-order'), $data)->assertUnprocessable()->assertJsonValidationErrors('payment_receipt');
@@ -277,6 +290,7 @@ class CheckoutIdempotencyTest extends TestCase
 
     public function test_transaction_failure_leaves_draft_retryable_and_cleans_uncommitted_receipt(): void
     {
+        $this->requireExtensions('mavyn.manual-payments');
         $this->add();
         $data = $this->data(['payment_method' => 'bank_transfer', 'payment_receipt' => UploadedFile::fake()->image('receipt.jpg')]);
         $this->mock(MediaLibraryService::class)->shouldReceive('retainOrderImage')->once()->andThrow(new RuntimeException('Injected rollback'));
@@ -300,6 +314,7 @@ class CheckoutIdempotencyTest extends TestCase
 
     public function test_price_review_does_not_complete_key_and_resubmission_consumes_it_once(): void
     {
+        $this->requireExtensions('mavyn.manual-payments');
         $this->add();
         $data = $this->data();
         $this->product->variants()->first()->update(['price' => 600]);
@@ -314,6 +329,7 @@ class CheckoutIdempotencyTest extends TestCase
 
     public function test_draft_rejects_changed_cart_and_coupon_until_checkout_is_reviewed_again(): void
     {
+        $this->requireExtensions('mavyn.manual-payments');
         $this->add();
         $data = $this->data();
         $this->add(1);
@@ -329,6 +345,7 @@ class CheckoutIdempotencyTest extends TestCase
 
     public function test_two_different_draft_keys_for_one_cart_cannot_place_two_orders(): void
     {
+        $this->requireExtensions('mavyn.manual-payments');
         $this->add();
         $first = $this->data();
         session()->forget('checkout_key');
@@ -342,6 +359,7 @@ class CheckoutIdempotencyTest extends TestCase
 
     public function test_checkout_coupon_edits_refresh_draft_key_without_reusing_completed_keys(): void
     {
+        $this->requireExtensions('mavyn.manual-payments');
         $this->add();
         Coupon::create(['code' => 'SAVE', 'type' => 'fixed', 'amount' => 10, 'is_active' => true, 'usage_limit' => 5, 'per_user_limit' => 1]);
         $original = $this->data();
@@ -359,6 +377,7 @@ class CheckoutIdempotencyTest extends TestCase
 
     public function test_checkout_reload_reuses_draft_and_recovers_completed_order_without_cart(): void
     {
+        $this->requireExtensions('mavyn.manual-payments');
         $this->add();
         $page = $this->get(route('checkout.index'))->assertOk();
         $key = session('checkout_key');
@@ -373,6 +392,7 @@ class CheckoutIdempotencyTest extends TestCase
 
     public function test_deleted_order_leaves_completed_key_that_cannot_purchase_a_new_cart(): void
     {
+        $this->requireExtensions('mavyn.manual-payments');
         $this->add();
         $data = $this->data();
         $this->postJson(route('checkout.place-order'), $data)->assertOk();
@@ -390,6 +410,7 @@ class CheckoutIdempotencyTest extends TestCase
 
     public function test_completed_key_still_replays_after_days_with_fresh_honeypot_and_equivalent_scalar_fields(): void
     {
+        $this->requireExtensions('mavyn.manual-payments');
         $this->add();
         $data = $this->data();
         $this->postJson(route('checkout.place-order'), $data)->assertOk();

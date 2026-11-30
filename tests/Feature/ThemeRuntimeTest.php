@@ -74,6 +74,7 @@ class ThemeRuntimeTest extends TestCase
 
     public function test_extracted_storefront_is_initially_selected_and_admin_stays_independent(): void
     {
+        $this->requireExtensions('mavyn.theme-happy-tea');
         $this->assertSame(self::HAPPY, DB::table('theme_selection')->value('active_theme'));
         $this->assertCount(3, app(InstalledThemeCatalog::class)->load()->all());
         $this->get('/')->assertOk()->assertSee('data-storefront-theme="'.self::HAPPY.'"', false);
@@ -83,6 +84,7 @@ class ThemeRuntimeTest extends TestCase
 
     public function test_child_overrides_home_and_inherits_product_layout_and_settings(): void
     {
+        $this->requireExtensions('mavyn.theme-happy-tea');
         $category = Category::create(['name' => 'Catalog', 'slug' => 'catalog', 'is_active' => true]);
         $product = Product::create(['category_id' => $category->id, 'title' => 'Example', 'slug' => 'example', 'price' => 10, 'in_stock' => true, 'is_active' => true]);
         app(ThemeSettings::class)->save(self::HAPPY, ['welcome_text' => 'Parent content']);
@@ -95,6 +97,7 @@ class ThemeRuntimeTest extends TestCase
 
     public function test_missing_override_uses_default_and_settings_survive_switches(): void
     {
+        $this->requireExtensions('mavyn.theme-happy-tea');
         $this->configureCatalog(function (&$data) {
             foreach ($data['packages'] as &$package) {
                 if ($package['manifest']['id'] === self::HAPPY) {
@@ -122,6 +125,7 @@ class ThemeRuntimeTest extends TestCase
 
     public function test_missing_active_resource_uses_default_and_rejects_reactivation(): void
     {
+        $this->requireExtensions('mavyn.theme-happy-tea');
         $this->configureCatalog(function (&$data) {
             foreach ($data['packages'] as &$package) {
                 if ($package['manifest']['id'] === self::HAPPY) {
@@ -136,6 +140,7 @@ class ThemeRuntimeTest extends TestCase
 
     public function test_draft_preview_is_private_authorized_and_does_not_persist_or_leak(): void
     {
+        $this->requireExtensions('mavyn.theme-happy-tea-child');
         $url = $this->previewUrl($this->actor(), self::CHILD, ['welcome_text' => 'Private draft', 'accent_color' => '#112233']);
         $this->get($url)->assertOk()->assertSee('Private draft')->assertSee('data-child-theme-example', false)->assertSee('#112233')->assertHeader('X-Robots-Tag', 'noindex, nofollow');
         $this->assertSame(self::HAPPY, DB::table('theme_selection')->value('active_theme'));
@@ -146,6 +151,7 @@ class ThemeRuntimeTest extends TestCase
 
     public function test_preview_token_rejects_tampering_expiry_another_admin_and_revoked_grant(): void
     {
+        $this->requireExtensions('mavyn.theme-happy-tea-child');
         $actor = $this->actor();
         $url = $this->previewUrl($actor);
         parse_str(parse_url($url, PHP_URL_QUERY), $query);
@@ -162,6 +168,7 @@ class ThemeRuntimeTest extends TestCase
 
     public function test_preview_cannot_mutate_or_grant_customer_order_access(): void
     {
+        $this->requireExtensions('mavyn.theme-happy-tea-child');
         $url = $this->previewUrl($this->actor());
         parse_str(parse_url($url, PHP_URL_QUERY), $query);
         $this->postJson(route('cart.add', $query), [])->assertForbidden();
@@ -173,6 +180,7 @@ class ThemeRuntimeTest extends TestCase
 
     public function test_theme_permissions_and_atomic_invalid_setting_batch(): void
     {
+        $this->requireExtensions('mavyn.theme-happy-tea');
         $viewer = $this->actor(['themes.view']);
         $this->actingAs($viewer, 'admin')->get(route('admin.themes.index'))->assertOk();
         $this->post(route('admin.themes.activate', self::CHILD))->assertForbidden();
@@ -186,6 +194,7 @@ class ThemeRuntimeTest extends TestCase
 
     public function test_required_plugin_blocks_activation_and_disabling_active_theme_dependency(): void
     {
+        $this->requireExtensions('mavyn.theme-happy-tea-child');
         $this->configureCatalog(function (&$data) {
             foreach ($data['packages'] as &$package) {
                 if ($package['manifest']['id'] === self::CHILD) {
@@ -209,6 +218,7 @@ class ThemeRuntimeTest extends TestCase
 
     public function test_repeated_activation_is_noop_and_audit_failure_rolls_back(): void
     {
+        $this->requireExtensions('mavyn.theme-happy-tea-child');
         app(ThemeManager::class)->activate(self::CHILD);
         $revision = DB::table('extension_runtime')->value('revision');
         $count = AdminAuditLog::count();
@@ -232,6 +242,7 @@ class ThemeRuntimeTest extends TestCase
 
     public function test_versioned_asset_urls_are_ordered_and_namespaced(): void
     {
+        $this->requireExtensions('mavyn.theme-happy-tea-child');
         app(ThemeManager::class)->activate(self::CHILD);
         $state = app(ThemeRuntime::class)->state();
         $styles = $state['assets']['styles'];
@@ -244,6 +255,7 @@ class ThemeRuntimeTest extends TestCase
 
     public function test_store_content_is_escaped_and_retained_across_theme_switches(): void
     {
+        $this->requireExtensions('mavyn.theme-happy-tea');
         $this->actingAs($this->actor(['settings.manage']), 'admin')->put(route('admin.settings.update'), ['about_text' => 'Merchant story <script>bad</script>'])->assertSessionHasNoErrors();
         app(ThemeManager::class)->activate(ThemeCatalog::DEFAULT);
         auth()->shouldUse('web');

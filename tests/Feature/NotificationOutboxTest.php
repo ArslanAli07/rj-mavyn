@@ -52,6 +52,7 @@ class NotificationOutboxTest extends TestCase
 
     public function test_legacy_brand_backfill_preserves_orders_and_pending_mail_after_rebranding(): void
     {
+        $this->requireExtensions('mavyn.manual-payments');
         $entry = $this->place();
         Order::query()->update(['brand_snapshot' => null]);
         $payload = $entry->payload;
@@ -71,6 +72,7 @@ class NotificationOutboxTest extends TestCase
 
     public function test_confirmation_is_durable_before_dispatch_and_replay_does_not_duplicate_it(): void
     {
+        $this->requireExtensions('mavyn.manual-payments');
         $entry = $this->place();
         $this->postJson(route('checkout.place-order'), $this->data)->assertOk()->assertJsonPath('replayed', true);
         Mail::assertNothingSent();
@@ -89,13 +91,19 @@ class NotificationOutboxTest extends TestCase
 
     public function test_checkout_failure_and_transaction_rollback_leave_no_outbox(): void
     {
+        $this->requireExtensions('mavyn.manual-payments');
         $this->postJson(route('checkout.place-order'), array_replace($this->data, ['delivery_zone_id' => 999999]))->assertUnprocessable();
         $this->assertDatabaseCount('notification_outbox', 0);
         $this->assertDatabaseCount('orders', 0);
         DB::beginTransaction();
-        $entry = $this->place();
-        $this->assertNotNull($entry);
-        DB::rollBack();
+        try {
+            $entry = $this->place();
+            $this->assertNotNull($entry);
+        } finally {
+            // Always unwind this level: a failed assertion must not leave the
+            // connection inside a transaction for every later test.
+            DB::rollBack();
+        }
         $this->assertDatabaseCount('notification_outbox', 0);
         $this->assertDatabaseCount('orders', 0);
         Queue::assertNothingPushed();
@@ -103,6 +111,7 @@ class NotificationOutboxTest extends TestCase
 
     public function test_disabled_setting_skips_new_notifications_but_does_not_cancel_existing_ones(): void
     {
+        $this->requireExtensions('mavyn.manual-payments');
         $entry = $this->place();
         Setting::set('email_order_confirmation', '0', 'email', 'boolean');
         app(NotificationOutboxService::class)->deliver($entry->id);
@@ -116,6 +125,7 @@ class NotificationOutboxTest extends TestCase
 
     public function test_delivery_uses_original_snapshot_even_after_order_edit_and_deletion(): void
     {
+        $this->requireExtensions('mavyn.manual-payments');
         $entry = $this->place();
         $order = Order::sole();
         $order->update(['customer_email' => 'changed@example.com', 'customer_name' => 'Changed Buyer', 'grand_total' => '999.99']);
@@ -137,6 +147,7 @@ class NotificationOutboxTest extends TestCase
 
     public function test_transport_failure_is_saved_and_retried_only_when_due(): void
     {
+        $this->requireExtensions('mavyn.manual-payments');
         $entry = $this->place();
         $originalMail = Mail::getFacadeRoot();
         Mail::shouldReceive('to')->once()->andThrow(new RuntimeException('Secret SMTP credential and customer email'));
@@ -158,6 +169,7 @@ class NotificationOutboxTest extends TestCase
 
     public function test_failed_queue_dispatch_releases_lease_for_recovery(): void
     {
+        $this->requireExtensions('mavyn.manual-payments');
         $entry = $this->place();
         $originalQueue = Queue::getFacadeRoot();
         Queue::shouldReceive('connection')->once()->andThrow(new RuntimeException('Queue unavailable'));
@@ -173,6 +185,7 @@ class NotificationOutboxTest extends TestCase
 
     public function test_dispatch_lease_prevents_repeated_pushes_and_recovers_lost_jobs(): void
     {
+        $this->requireExtensions('mavyn.manual-payments');
         $entry = $this->place();
         app(NotificationOutboxService::class)->dispatchPending();
         app(NotificationOutboxService::class)->dispatchPending();
@@ -190,6 +203,7 @@ class NotificationOutboxTest extends TestCase
 
     public function test_database_queue_round_trip_sends_confirmation_outside_checkout(): void
     {
+        $this->requireExtensions('mavyn.manual-payments');
         $entry = $this->place();
         Queue::swap(Queue::getFacadeRoot()->queue);
         app(NotificationOutboxService::class)->dispatchPending();
@@ -206,6 +220,7 @@ class NotificationOutboxTest extends TestCase
 
     public function test_report_only_and_invalid_limits_do_not_queue_mail(): void
     {
+        $this->requireExtensions('mavyn.manual-payments');
         $this->place();
         $this->artisan('notifications:dispatch --report')->assertSuccessful();
         $this->artisan('notifications:dispatch --limit=0')->assertFailed();

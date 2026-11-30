@@ -239,8 +239,11 @@ class MediaLifecycleTest extends TestCase
         $asset = $this->upload();
         $media = $asset->getFirstMedia('original');
         DB::beginTransaction();
-        $this->library->delete($asset, $this->admin);
-        DB::rollBack();
+        try {
+            $this->library->delete($asset, $this->admin);
+        } finally {
+            DB::rollBack();
+        }
         $this->assertSame('active', $asset->fresh()->status);
         $this->assertDatabaseCount('media_cleanup_tasks', 0);
         Storage::disk('media_public')->assertExists($media->getPathRelativeToRoot());
@@ -271,6 +274,7 @@ class MediaLifecycleTest extends TestCase
 
     public function test_checkout_records_library_image_and_retention_hold_in_its_transaction(): void
     {
+        $this->requireExtensions('mavyn.manual-payments');
         $asset = $this->upload();
         $product = $this->product();
         $this->library->setProductMainImage($product, $asset->id, $this->admin);

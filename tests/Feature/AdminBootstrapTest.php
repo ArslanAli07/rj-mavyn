@@ -56,15 +56,17 @@ class AdminBootstrapTest extends TestCase
         $asset = app(MediaLibraryService::class)->upload(UploadedFile::fake()->image('preview.jpg'), ['title' => 'Preview image', 'alt_text' => 'Image alt text', 'visibility' => 'public'], $admin);
 
         $pages = [];
-        foreach (['products', 'categories', 'occasions', 'delivery-zones', 'coupons'] as $section) {
+        // Delivery-zone screens come from the local-delivery plugin, installed per clone.
+        $hasZones = \Composer\InstalledVersions::isInstalled('mavyn/local-delivery');
+        foreach (array_filter(['products', 'categories', 'occasions', $hasZones ? 'delivery-zones' : null, 'coupons']) as $section) {
             $pages['admin.'.$section.'.index'] = [];
             $pages['admin.'.$section.'.create'] = [];
         }
         foreach (['dashboard', 'workspace', 'orders.index', 'customers.index', 'newsletter.index', 'contact-messages.index', 'seo.index', 'settings.index', 'extensions.index', 'themes.index', 'staff.index', 'audit.index', 'media.index'] as $page) {
             $pages['admin.'.$page] = [];
         }
-        foreach (['products' => $product, 'categories' => $category, 'occasions' => $occasion,
-            'delivery-zones' => $zone, 'coupons' => $coupon] as $section => $record) {
+        foreach (array_filter(['products' => $product, 'categories' => $category, 'occasions' => $occasion,
+            'delivery-zones' => $hasZones ? $zone : null, 'coupons' => $coupon]) as $section => $record) {
             $pages['admin.'.$section.'.edit'] = [$record];
         }
         $pages['admin.orders.show'] = [$order];

@@ -27,6 +27,7 @@ class SettingsSchemaTest extends TestCase
 
     public function test_invalid_values_do_not_partially_save(): void
     {
+        $this->requireExtensions('mavyn.local-delivery', 'mavyn.store-availability');
         $this->putJson(route('admin.settings.update'), ['site_name' => 'Changed', 'ordering_start_time' => '25:00', 'delivery_fee' => '-1', 'facebook_url' => 'javascript:alert(1)', 'email_order_update' => 'yes'])->assertUnprocessable()->assertJsonValidationErrors(['ordering_start_time', 'delivery_fee', 'facebook_url', 'email_order_update']);
         $this->assertDatabaseMissing('settings', ['key' => 'site_name']);
         $this->assertDatabaseMissing('settings', ['key' => 'smtp_password']);
@@ -41,6 +42,7 @@ class SettingsSchemaTest extends TestCase
 
     public function test_schema_types_replace_legacy_type_and_preserve_omitted_values(): void
     {
+        $this->requireExtensions('mavyn.local-delivery');
         Setting::set('email_order_update', '1');
         Setting::set('site_name', 'Existing');
         $this->putJson(route('admin.settings.update'), ['email_order_update' => '0', 'delivery_fee' => '12.50'])->assertRedirect();

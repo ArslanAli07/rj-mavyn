@@ -66,6 +66,7 @@ class OrderingPauseTest extends TestCase
 
     public function test_cart_and_checkout_are_blocked_when_ordering_is_disabled(): void
     {
+        $this->requireExtensions('mavyn.store-availability');
         Setting::set('ordering_enabled', '0', 'ordering', 'boolean');
         $this->setOrderingHours();
         $this->freezeKarachiTime('12:00');
@@ -111,6 +112,7 @@ class OrderingPauseTest extends TestCase
 
     public function test_shop_closed_outside_hours_blocks_cart_without_popup(): void
     {
+        $this->requireExtensions('mavyn.store-availability');
         Setting::set('ordering_enabled', '1', 'ordering', 'boolean');
         $this->setOrderingHours('09:00', '21:00');
         $this->freezeKarachiTime('22:00');

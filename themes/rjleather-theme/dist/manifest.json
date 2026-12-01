@@ -15,19 +15,19 @@
         },
         {
             "path": "dist/theme.css",
-            "sha256": "f6bb186603f46866ccd604c78906aaf9a24462a1341dec5a2d09969988fe294d"
+            "sha256": "dc04937110eff04c821bf621429a5ac9d085c9359f3ce4ddf2de49c27421ae9f"
         }
     ],
     "scripts": [
         {
-            "path": "dist/build/assets/main-C703UgIm.js",
-            "sha256": "9f5ecb76cb6024eb9ea88558018a0fe17b9a2599b2799794fe0050b0b5ba9f01"
+            "path": "dist/build/assets/main-CM5iMZj4.js",
+            "sha256": "5ee5487e0ad4eeaad714829964b0b1649010a65ef7754183efdc977628c3f00e"
         }
     ],
     "files": {
-        "dist/build/assets/main-C703UgIm.js": {
-            "path": "dist/build/assets/main-C703UgIm.js",
-            "sha256": "9f5ecb76cb6024eb9ea88558018a0fe17b9a2599b2799794fe0050b0b5ba9f01"
+        "dist/build/assets/main-CM5iMZj4.js": {
+            "path": "dist/build/assets/main-CM5iMZj4.js",
+            "sha256": "5ee5487e0ad4eeaad714829964b0b1649010a65ef7754183efdc977628c3f00e"
         },
         "dist/design/css/input.css": {
             "path": "dist/design/css/input.css",
@@ -43,7 +43,7 @@
         },
         "dist/design/js/motion.js": {
             "path": "dist/design/js/motion.js",
-            "sha256": "de842358f3527d99d40c1a9409457696c5f15849f50f08d8e1cc9a077f71841a"
+            "sha256": "cd5bcf0a8c60bf39149365ae897da6bf33470e7e393453572fa0054fdbf6a32f"
         },
         "dist/design/js/vendor/gsap.js": {
             "path": "dist/design/js/vendor/gsap.js",
@@ -383,7 +383,7 @@
         },
         "dist/theme.css": {
             "path": "dist/theme.css",
-            "sha256": "f6bb186603f46866ccd604c78906aaf9a24462a1341dec5a2d09969988fe294d"
+            "sha256": "dc04937110eff04c821bf621429a5ac9d085c9359f3ce4ddf2de49c27421ae9f"
         }
     }
 }

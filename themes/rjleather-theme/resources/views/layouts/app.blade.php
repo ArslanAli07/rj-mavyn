@@ -495,6 +495,8 @@
                 <button type="button" class="rj-mobile-menu__action" data-mobile-menu-close aria-label="Close menu"><svg class="icon"><use href="#icon-close"/></svg></button>
             </div>
         </div>
+        {{-- Top level: a section with subcategories opens its own panel (like a native app); a plain section
+             links straight to its page. Panels sit after the list and slide in over it. --}}
         @foreach($navGroups as $group)
             @php
                 $mobileChildren = $navChildren($group);
@@ -503,24 +505,32 @@
             @if($mobileChildren->isEmpty())
                 <a href="{{ route('category.show', $group->slug) }}">{{ $mobileLabel }} <svg class="icon rj-mobile-menu__chevron" aria-hidden="true"><use href="#icon-chevron"/></svg></a>
             @else
-                <div class="rj-mobile-menu__group">
-                    <div class="rj-mobile-menu__group-head">
-                        <a href="{{ route('category.show', $group->slug) }}">{{ $mobileLabel }}</a>
-                        <button type="button" class="rj-mobile-menu__toggle" data-mobile-nav-toggle aria-expanded="false" aria-controls="mobile-nav-group-{{ $group->id }}" aria-label="Show {{ $mobileLabel }} categories"><svg class="icon" aria-hidden="true"><use href="#icon-chevron"/></svg></button>
-                    </div>
-                    <div id="mobile-nav-group-{{ $group->id }}" class="rj-mobile-menu__children" hidden>
-                        @foreach($mobileChildren as $child)
-                            <a class="rj-mobile-menu__child" href="{{ route('category.show', $child->slug) }}">{{ $child->name }}</a>
-                            @foreach($navChildren($child) as $leaf)
-                                <a class="rj-mobile-menu__child rj-mobile-menu__leaf" href="{{ route('category.show', $leaf->slug) }}">{{ $leaf->name }}</a>
-                            @endforeach
-                        @endforeach
-                    </div>
-                </div>
+                <button type="button" class="rj-mobile-menu__row" data-mpanel-open="mpanel-{{ $group->id }}" aria-haspopup="true" aria-controls="mpanel-{{ $group->id }}">{{ $mobileLabel }} <svg class="icon rj-mobile-menu__chevron" aria-hidden="true"><use href="#icon-chevron"/></svg></button>
             @endif
         @endforeach
         <a href="{{ route('about') }}">Our Story <svg class="icon rj-mobile-menu__chevron" aria-hidden="true"><use href="#icon-chevron"/></svg></a>
         <a href="{{ route('contact') }}">Contact <svg class="icon rj-mobile-menu__chevron" aria-hidden="true"><use href="#icon-chevron"/></svg></a>
+        @foreach($navGroups as $group)
+            @php
+                $mobileChildren = $navChildren($group);
+                $mobileLabel = preg_replace('/^For\s+/i', '', $group->name);
+                $mobileAll = route('category.show', $group->slug).'?all=1';
+            @endphp
+            @continue($mobileChildren->isEmpty())
+            <div id="mpanel-{{ $group->id }}" class="rj-mpanel" role="group" aria-label="{{ $mobileLabel }}" hidden>
+                <div class="rj-mpanel__bar">
+                    <button type="button" class="rj-mpanel__back" data-mpanel-back><svg class="icon" aria-hidden="true"><use href="#icon-chevron"/></svg> {{ $mobileLabel }}</button>
+                    <button type="button" class="rj-mobile-menu__action" data-mobile-menu-close aria-label="Close menu"><svg class="icon"><use href="#icon-close"/></svg></button>
+                </div>
+                <div class="rj-mpanel__list">
+                    <a class="rj-mpanel__row" href="{{ $mobileAll }}">All {{ $mobileLabel }}</a>
+                    @foreach($mobileChildren as $child)
+                        <a class="rj-mpanel__row" href="{{ route('category.show', $child->slug) }}">{{ $child->name }}</a>
+                    @endforeach
+                </div>
+                <div class="rj-mpanel__foot"><a class="rj-mpanel__shop" href="{{ $mobileAll }}">Shop all {{ $mobileLabel }}</a></div>
+            </div>
+        @endforeach
     </nav>
 </header>
 @if(session('success'))<p class="rj-flash" role="status">{{ session('success') }}</p>@endif

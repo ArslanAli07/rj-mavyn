@@ -50,10 +50,15 @@ function ready() {
     });
     const toggle = $('.mobile-menu-toggle');
     const menu = $('#mobile-menu');
+    // Sub-category panels slide over the main list; closing the menu always returns to the main list.
+    function closePanels() {
+        $$('.rj-mpanel', menu || document).forEach(panel => { panel.hidden = true; panel.classList.remove('is-leaving'); });
+    }
     function closeMenu(immediate = false) {
         if (!toggle || !menu) return;
         if (menu.contains(document.activeElement)) toggle.focus({preventScroll:true});
         motion.closeMenu(menu, immediate);
+        if (immediate || reduced.matches) closePanels(); else setTimeout(closePanels, 300);
         toggle.setAttribute('aria-expanded','false');
         toggle.setAttribute('aria-label','Open menu');
     }
@@ -69,6 +74,28 @@ function ready() {
         if (panel) panel.hidden = open;
     }));
     $$('[data-mobile-menu-close]').forEach(button => button.addEventListener('click', () => closeMenu()));
+    $$('[data-mpanel-open]').forEach(button => button.addEventListener('click', () => {
+        const panel = document.getElementById(button.dataset.mpanelOpen);
+        if (!panel) return;
+        panel.classList.remove('is-leaving');
+        panel.hidden = false;
+        panel.scrollTop = 0;
+        panel.querySelector('[data-mpanel-back]')?.focus({preventScroll:true});
+    }));
+    $$('[data-mpanel-back]').forEach(button => button.addEventListener('click', () => {
+        const panel = button.closest('.rj-mpanel');
+        const opener = menu?.querySelector(`[data-mpanel-open="${panel.id}"]`);
+        const done = () => { panel.hidden = true; panel.classList.remove('is-leaving'); opener?.focus({preventScroll:true}); };
+        if (reduced.matches) return done();
+        panel.classList.add('is-leaving');
+        panel.addEventListener('animationend', done, {once:true});
+    }));
+    $$('[data-mpanel-acc]').forEach(button => button.addEventListener('click', () => {
+        const list = document.getElementById(button.getAttribute('aria-controls'));
+        const open = button.getAttribute('aria-expanded') === 'true';
+        button.setAttribute('aria-expanded', String(!open));
+        if (list) list.hidden = open;
+    }));
     // Opening search from inside the drawer swaps the drawer for the search screen.
     $$('[data-close-menu]').forEach(button => button.addEventListener('click', () => closeMenu(true)));
 

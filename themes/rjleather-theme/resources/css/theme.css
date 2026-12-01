@@ -1998,6 +1998,58 @@ body.rj-popup-open {overflow:hidden;}
     .rj-rail__link:hover {background:#f3f3f3;}
     .rj-rail__nav > .rj-rail__link.is-active:hover {background:var(--rj-ink);}
 }
+/* Phone Filter / Sort: one button opens a left-hand drawer; hidden on larger screens. */
+.rj-mfilter-bar {display:none;}
+.rj-storefront dialog.dialog.rj-fdrawer .dialog__panel {left:0;right:auto;padding:0;display:flex;flex-direction:column;width:min(400px,90vw);box-shadow:30px 0 70px -30px rgba(0,0,0,.6);}
+.rj-fdrawer__form {display:flex;flex-direction:column;height:100%;margin:0;}
+.rj-fdrawer__head {display:flex;align-items:center;gap:14px;padding:16px 18px 16px 22px;border-bottom:1px solid var(--rj-line-soft);}
+.rj-fdrawer__head h2 {margin:0 auto 0 0;font-size:14px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;outline:none;}
+.rj-fdrawer__clear {font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--rj-muted);text-decoration:underline;text-underline-offset:3px;}
+.rj-storefront dialog.dialog .rj-fdrawer__close {position:static;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;margin-right:-6px;border:0;border-radius:0;background:transparent;box-shadow:none;color:var(--rj-ink);cursor:pointer;}
+.rj-storefront dialog.dialog .rj-fdrawer__close:hover {background:transparent;opacity:.6;}
+.rj-fdrawer__close .icon {width:20px;height:20px;}
+.rj-fdrawer__body {flex:1;overflow-y:auto;overscroll-behavior:contain;padding:0 22px 8px;}
+.rj-fdrawer__section {border-bottom:1px solid var(--rj-line-soft);}
+.rj-fdrawer__heading {margin:0;padding:20px 0 12px;font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--rj-ink);}
+.rj-fdrawer__section--open {padding-bottom:14px;}
+.rj-fdrawer__toggle {display:flex;width:100%;align-items:center;gap:10px;padding:20px 0;border:0;background:transparent;font:inherit;font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--rj-ink);text-align:left;cursor:pointer;}
+.rj-fdrawer__toggle .icon {width:16px;height:16px;margin-left:auto;flex-shrink:0;transition:transform .2s var(--rj-ease);}
+.rj-fdrawer__toggle[aria-expanded="true"] .icon {transform:rotate(180deg);}
+.rj-fdrawer__current {min-width:0;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:none;color:var(--rj-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.rj-fdrawer__grid {display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;}
+.rj-fdrawer__grid--pad {padding:0 0 18px;}
+.rj-fdrawer__opt {position:relative;display:flex;align-items:flex-start;gap:10px;min-height:36px;padding:8px 0;color:var(--rj-ink);text-decoration:none;cursor:pointer;}
+.rj-fdrawer__opt input {position:absolute;opacity:0;width:1px;height:1px;pointer-events:none;}
+.rj-fdrawer__none {position:absolute;opacity:0;width:1px;height:1px;pointer-events:none;}
+.rj-fdrawer__box {flex-shrink:0;width:16px;height:16px;margin-top:1px;border:1px solid #9a9a9a;border-radius:2px;background:#fff;}
+.rj-fdrawer__dot {flex-shrink:0;width:16px;height:16px;margin-top:1px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18);}
+.rj-fdrawer__text {font-size:11.5px;font-weight:700;letter-spacing:.08em;line-height:1.45;text-transform:uppercase;}
+.rj-fdrawer__n {font-weight:500;color:var(--rj-muted);letter-spacing:.02em;}
+.rj-fdrawer__opt.is-active .rj-fdrawer__box,
+.rj-fdrawer__opt input:checked ~ .rj-fdrawer__box {border-color:var(--rj-ink);background:var(--rj-ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3'%3E%3Cpath d='m5 12 5 5L20 7'/%3E%3C/svg%3E") center/12px no-repeat;}
+.rj-fdrawer__opt input:checked ~ .rj-fdrawer__dot {box-shadow:0 0 0 2px #fff,0 0 0 3px var(--rj-ink);}
+.rj-fdrawer__opt input:focus-visible ~ .rj-fdrawer__box,
+.rj-fdrawer__opt input:focus-visible ~ .rj-fdrawer__dot {outline:2px solid var(--rj-ink);outline-offset:2px;}
+.rj-fdrawer__stock {padding:18px 0;}
+.rj-fdrawer__price {display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 0 18px;}
+.rj-fdrawer__price label {display:flex;flex-direction:column;gap:6px;font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--rj-muted);}
+.rj-fdrawer__price input {height:44px;padding:0 12px;border:1px solid var(--rj-line);border-radius:4px;font-size:15px;color:var(--rj-ink);background:#fff;}
+.rj-fdrawer__foot {padding:14px 22px calc(14px + env(safe-area-inset-bottom));background:#fff;}
+.rj-fdrawer__apply {width:100%;height:50px;border:0;border-radius:999px;background:var(--rj-ink);color:#fff;font:inherit;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;}
+/* Taps never leave a focus box on menu rows or drawer controls; keyboard focus still shows. */
+.rj-mobile-menu :focus:not(:focus-visible),
+.rj-mpanel :focus:not(:focus-visible),
+.rj-fdrawer :focus:not(:focus-visible) {outline:none;box-shadow:none;}
+@media(max-width:767px) {
+    /* Phones: the chips row and the separate sort/colour/gender lists give way to the Filter / Sort drawer. */
+    .rj-catalog__rail,
+    .rj-catalog__toolbar {display:none;}
+    .rj-mfilter-bar {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;margin-bottom:12px;border-top:1px solid var(--rj-line);border-bottom:1px solid var(--rj-line);}
+    .rj-mfilter-bar__open {display:inline-flex;align-items:center;gap:10px;min-height:40px;padding:0;border:0;background:transparent;font:inherit;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--rj-ink);cursor:pointer;}
+    .rj-mfilter-bar__open .icon {width:18px;height:18px;}
+    .rj-mfilter-bar__badge {display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--rj-ink);color:#fff;font-size:11px;letter-spacing:0;}
+    .rj-mfilter-bar__count {font-size:12px;color:var(--rj-muted);}
+}
 @media(max-width:767px) {
     /* Catalogue head */
     .rj-catalog__head {margin-top:16px;margin-bottom:18px;}

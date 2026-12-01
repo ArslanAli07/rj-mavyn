@@ -90,6 +90,26 @@ function ready() {
         panel.classList.add('is-leaving');
         panel.addEventListener('animationend', done, {once:true});
     }));
+    // Filter drawer: leave unused choices (blank price, "All colours", "Recommended") out of the address.
+    $$('.rj-fdrawer__form').forEach(form => form.addEventListener('submit', () => {
+        $$('input[name]', form).forEach(input => {
+            const unchecked = (input.type === 'radio' || input.type === 'checkbox') && !input.checked;
+            if (unchecked) return;
+            if (input.value === '' || (input.name === 'sort' && input.value === 'featured')) input.disabled = true;
+        });
+    }));
+    window.addEventListener('pageshow', () => $$('.rj-fdrawer__form input[disabled]').forEach(input => { input.disabled = false; }));
+    // Colour / gender / collection behave like checkboxes: tapping the chosen one again clears it.
+    $$('.rj-fdrawer [data-toggle-radio]').forEach(radio => {
+        radio.addEventListener('pointerdown', () => { radio.dataset.wasChecked = radio.checked ? '1' : ''; });
+        radio.addEventListener('click', () => {
+            if (radio.dataset.wasChecked !== '1') return;
+            const none = radio.form?.querySelector(`.rj-fdrawer__none[name="${radio.name}"]`);
+            radio.checked = false;
+            if (none) none.checked = true;
+            radio.dataset.wasChecked = '';
+        });
+    });
     $$('[data-mpanel-acc]').forEach(button => button.addEventListener('click', () => {
         const list = document.getElementById(button.getAttribute('aria-controls'));
         const open = button.getAttribute('aria-expanded') === 'true';

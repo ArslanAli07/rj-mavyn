@@ -117,6 +117,19 @@
             </div>
         </aside>
         <div class="rj-catalog__main">
+        @php
+            $mobileActive = collect([
+                request()->filled('color'), request()->filled('gender'), request()->filled('min_price'), request()->filled('max_price'),
+                request()->filled('sort') && request('sort') !== 'featured', request()->boolean('in_stock'), request()->filled('occasion'),
+            ])->filter()->count();
+        @endphp
+        <div class="rj-mfilter-bar">
+            <button type="button" class="rj-mfilter-bar__open" data-dialog="catalog-filter-dialog" aria-haspopup="dialog">
+                Filter / Sort <svg class="icon" aria-hidden="true"><use href="#icon-filter"/></svg>
+                @if($mobileActive)<span class="rj-mfilter-bar__badge">{{ $mobileActive }}</span>@endif
+            </button>
+            <span class="rj-mfilter-bar__count">{{ $total }} {{ $total === 1 ? 'Product' : 'Products' }}</span>
+        </div>
         <div class="rj-catalog__toolbar">
             <span class="rj-catalog__meta">{{ $total }} {{ $total === 1 ? 'Product' : 'Products' }}</span>
             <div class="rj-catalog__tools">
@@ -355,6 +368,162 @@
         </div>
     </section>
 </div>
+
+@php
+    // Phone Filter / Sort drawer. Categories are pages, so they are links (always listed, with counts);
+    // colour, gender, price and sort are form choices sent with Apply.
+    $drawerSortLabels = \App\Http\Controllers\ShopController::SORTS;
+    $drawerColor = (string) request('color');
+    $drawerGender = (string) request('gender');
+    $drawerGenders = $genderChoices->concat($unisexPresent ? ['unisex'] : [])->values();
+    $drawerColorCounts = $colorCounts ?? [];
+    $drawerSwatches = [
+        'black' => '#111111', 'dark brown' => '#3e2415', 'brown' => '#6b4226', 'tan' => '#c29a6b', 'mustard' => '#c9a227',
+        'orange' => '#d4682a', 'red' => '#a3262a', 'green' => '#4b6b3a', 'blue' => '#2f5d9b', 'grey' => '#9a9a9a',
+        'beige' => '#e6d8bd', 'off-white' => '#f3efe6', 'white' => '#ffffff',
+    ];
+    // Product counts per category, including everything filed underneath (one grouped query).
+    $drawerDirect = \App\Models\Product::active()->toBase()->selectRaw('category_id, count(*) as total')->groupBy('category_id')->pluck('total', 'category_id');
+    $drawerChildren = $categories->groupBy('parent_id');
+    $drawerCount = function ($id) use (&$drawerCount, $drawerDirect, $drawerChildren) {
+        $n = (int) ($drawerDirect[$id] ?? 0);
+        foreach ($drawerChildren->get($id, collect()) as $child) { $n += $drawerCount($child->id); }
+        return $n;
+    };
+    $drawerLinks = collect();
+    if ($selectedCategory && $tree->isNotEmpty()) {
+        $drawerRoot = $activeRoot ?? $selectedCategory;
+        $drawerRootNode = $tree->firstWhere('id', $drawerRoot->id);
+        foreach (($drawerRootNode && $drawerRootNode->children->isNotEmpty() ? $drawerRootNode->children : collect()) as $node) {
+            $drawerLinks->push(['label' => preg_replace('/^for\s+/i', '', $node->name), 'url' => route('category.show', $node->slug), 'count' => $drawerCount($node->id), 'active' => $selectedCategory->id === $node->id || $selectedCategory->parent_id === $node->id]);
+        }
+        $drawerAll = ['label' => 'All '.preg_replace('/^for\s+/i', '', $drawerRoot->name), 'url' => route('category.show', $drawerRoot->slug).'?all=1', 'count' => $drawerCount($drawerRoot->id), 'active' => $selectedCategory->id === $drawerRoot->id && request()->boolean('all')];
+    } else {
+        foreach ($tree as $node) {
+            $drawerLinks->push(['label' => preg_replace('/^for\s+/i', '', $node->name), 'url' => route('category.show', $node->slug), 'count' => $drawerCount($node->id), 'active' => $activeRoot && $activeRoot->id === $node->id]);
+        }
+        $drawerAll = ['label' => 'All products', 'url' => route('shop'), 'count' => $drawerDirect->sum(), 'active' => $isShop && !$selectedCategory];
+    }
+    $drawerLinks = $drawerLinks->filter(fn ($link) => $link['count'] > 0)->prepend($drawerAll)->values();
+    $drawerKeep = request()->except(['sort', 'color', 'gender', 'min_price', 'max_price', 'in_stock', 'occasion', 'page']);
+    $drawerKeepScalar = collect($drawerKeep)->filter(fn ($v) => is_scalar($v));
+    $drawerClear = request()->url().($drawerKeepScalar->isNotEmpty() ? '?'.http_build_query($drawerKeepScalar->all()) : '');
+@endphp
+<dialog id="catalog-filter-dialog" class="dialog filter-dialog rj-fdrawer is-left" aria-labelledby="catalog-filter-title">
+    <div class="dialog__panel">
+        <form method="GET" action="{{ request()->url() }}" class="rj-fdrawer__form">
+            @foreach($drawerKeepScalar as $key => $value)
+                <input type="hidden" name="{{ $key }}" value="{{ $value }}">
+            @endforeach
+            <div class="rj-fdrawer__head">
+                <h2 id="catalog-filter-title" tabindex="-1" autofocus>Filter</h2>
+                @if($mobileActive)<a class="rj-fdrawer__clear" href="{{ $drawerClear }}">Clear all</a>@endif
+                <button type="button" class="dialog-close rj-fdrawer__close" aria-label="Close filters"><svg class="icon"><use href="#icon-close"/></svg></button>
+            </div>
+            <div class="rj-fdrawer__body">
+                @if($drawerLinks->count() > 1)
+                    <section class="rj-fdrawer__section rj-fdrawer__section--open" aria-labelledby="fdrawer-category">
+                        <h3 id="fdrawer-category" class="rj-fdrawer__heading">Category</h3>
+                        <div class="rj-fdrawer__grid">
+                            @foreach($drawerLinks as $link)
+                                <a href="{{ $link['url'] }}" @class(['rj-fdrawer__opt', 'is-active' => $link['active']]) @if($link['active']) aria-current="page" @endif>
+                                    <span class="rj-fdrawer__box" aria-hidden="true"></span>
+                                    <span class="rj-fdrawer__text">{{ $link['label'] }} <span class="rj-fdrawer__n">({{ $link['count'] }})</span></span>
+                                </a>
+                            @endforeach
+                        </div>
+                    </section>
+                @endif
+                @if($colorChoices->isNotEmpty())
+                    <section class="rj-fdrawer__section" x-data="{ open: {{ $drawerColor !== '' ? 'true' : 'false' }} }">
+                        <button type="button" class="rj-fdrawer__toggle" @click="open = !open" :aria-expanded="open">Colour @if($drawerColor !== '')<span class="rj-fdrawer__current">{{ Illuminate\Support\Str::headline($drawerColor) }}</span>@endif <svg class="icon" aria-hidden="true"><use href="#icon-chevron"/></svg></button>
+                        <div x-show="open" x-collapse x-cloak>
+                            <input type="radio" name="color" value="" class="rj-fdrawer__none" @checked($drawerColor === '') tabindex="-1" aria-hidden="true">
+                            <div class="rj-fdrawer__grid rj-fdrawer__grid--pad">
+                                @foreach($colorChoices->sortByDesc(fn ($c) => $drawerColorCounts[$c] ?? 0)->values() as $choice)
+                                    <label class="rj-fdrawer__opt">
+                                        <input type="radio" name="color" value="{{ $choice }}" data-toggle-radio @checked($drawerColor === $choice)>
+                                        <span class="rj-fdrawer__dot" style="background: {{ $drawerSwatches[$choice] ?? '#cccccc' }}" aria-hidden="true"></span>
+                                        <span class="rj-fdrawer__text">{{ Illuminate\Support\Str::headline($choice) }}@isset($drawerColorCounts[$choice]) <span class="rj-fdrawer__n">({{ $drawerColorCounts[$choice] }})</span>@endisset</span>
+                                    </label>
+                                @endforeach
+                            </div>
+                        </div>
+                    </section>
+                @endif
+                @if($showGender)
+                    <section class="rj-fdrawer__section" x-data="{ open: {{ $drawerGender !== '' ? 'true' : 'false' }} }">
+                        <button type="button" class="rj-fdrawer__toggle" @click="open = !open" :aria-expanded="open">Gender @if($drawerGender !== '')<span class="rj-fdrawer__current">{{ ucfirst($drawerGender) }}</span>@endif <svg class="icon" aria-hidden="true"><use href="#icon-chevron"/></svg></button>
+                        <div x-show="open" x-collapse x-cloak>
+                            <input type="radio" name="gender" value="" class="rj-fdrawer__none" @checked($drawerGender === '') tabindex="-1" aria-hidden="true">
+                            <div class="rj-fdrawer__grid rj-fdrawer__grid--pad">
+                                @foreach($drawerGenders as $choice)
+                                    <label class="rj-fdrawer__opt">
+                                        <input type="radio" name="gender" value="{{ $choice }}" data-toggle-radio @checked($drawerGender === $choice)>
+                                        <span class="rj-fdrawer__box" aria-hidden="true"></span>
+                                        <span class="rj-fdrawer__text">{{ ucfirst($choice) }}</span>
+                                    </label>
+                                @endforeach
+                            </div>
+                        </div>
+                    </section>
+                @endif
+                @if(!$isSearch)
+                    <section class="rj-fdrawer__section" x-data="{ open: {{ request()->filled('min_price') || request()->filled('max_price') ? 'true' : 'false' }} }">
+                        <button type="button" class="rj-fdrawer__toggle" @click="open = !open" :aria-expanded="open">Price <svg class="icon" aria-hidden="true"><use href="#icon-chevron"/></svg></button>
+                        <div x-show="open" x-collapse x-cloak>
+                            <div class="rj-fdrawer__price">
+                                <label>Min ({{ setting('store_currency_symbol', '$') }})<input name="min_price" type="number" inputmode="decimal" min="0" step="1" placeholder="0" value="{{ request('min_price') }}"></label>
+                                <label>Max ({{ setting('store_currency_symbol', '$') }})<input name="max_price" type="number" inputmode="decimal" min="0" step="1" placeholder="Any" value="{{ request('max_price') }}"></label>
+                            </div>
+                        </div>
+                    </section>
+                @endif
+                @if($isShop && ($occasions ?? collect())->isNotEmpty())
+                    <section class="rj-fdrawer__section" x-data="{ open: {{ request()->filled('occasion') ? 'true' : 'false' }} }">
+                        <button type="button" class="rj-fdrawer__toggle" @click="open = !open" :aria-expanded="open">Collection <svg class="icon" aria-hidden="true"><use href="#icon-chevron"/></svg></button>
+                        <div x-show="open" x-collapse x-cloak>
+                            <input type="radio" name="occasion" value="" class="rj-fdrawer__none" @checked(!request()->filled('occasion')) tabindex="-1" aria-hidden="true">
+                            <div class="rj-fdrawer__grid rj-fdrawer__grid--pad">
+                                @foreach($occasions as $occasion)
+                                    <label class="rj-fdrawer__opt">
+                                        <input type="radio" name="occasion" value="{{ $occasion->slug }}" data-toggle-radio @checked(request('occasion') === $occasion->slug)>
+                                        <span class="rj-fdrawer__box" aria-hidden="true"></span>
+                                        <span class="rj-fdrawer__text">{{ $occasion->name }}</span>
+                                    </label>
+                                @endforeach
+                            </div>
+                        </div>
+                    </section>
+                @endif
+                <section class="rj-fdrawer__section" x-data="{ open: {{ request()->filled('sort') && request('sort') !== 'featured' ? 'true' : 'false' }} }">
+                    <button type="button" class="rj-fdrawer__toggle" @click="open = !open" :aria-expanded="open">Sort by <span class="rj-fdrawer__current">{{ $drawerSortLabels[$currentSort] ?? 'Recommended' }}</span> <svg class="icon" aria-hidden="true"><use href="#icon-chevron"/></svg></button>
+                    <div x-show="open" x-collapse x-cloak>
+                        <div class="rj-fdrawer__grid rj-fdrawer__grid--pad">
+                            @foreach($drawerSortLabels as $value => $label)
+                                <label class="rj-fdrawer__opt">
+                                    <input type="radio" name="sort" value="{{ $value }}" @checked(isset($drawerSortLabels[$currentSort]) ? $currentSort === $value : $value === 'featured')>
+                                    <span class="rj-fdrawer__box" aria-hidden="true"></span>
+                                    <span class="rj-fdrawer__text">{{ $label }}</span>
+                                </label>
+                            @endforeach
+                        </div>
+                    </div>
+                </section>
+                @if($isShop)
+                    <label class="rj-fdrawer__opt rj-fdrawer__stock">
+                        <input type="checkbox" name="in_stock" value="1" @checked(request()->boolean('in_stock'))>
+                        <span class="rj-fdrawer__box" aria-hidden="true"></span>
+                        <span class="rj-fdrawer__text">In stock only</span>
+                    </label>
+                @endif
+            </div>
+            <div class="rj-fdrawer__foot">
+                <button type="submit" class="rj-fdrawer__apply">Apply</button>
+            </div>
+        </form>
+    </div>
+</dialog>
 
 @if($isShop)
 <dialog id="filter-dialog" class="dialog filter-dialog" aria-labelledby="filter-title">

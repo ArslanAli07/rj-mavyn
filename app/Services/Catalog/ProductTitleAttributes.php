@@ -105,6 +105,25 @@ final class ProductTitleAttributes
             ->values();
     }
 
+    /**
+     * How many titles carry each colour, in palette order (for "Black (102)" style filter labels).
+     *
+     * @param Collection<int, string> $titles
+     * @return array<string, int>
+     */
+    public static function colorCounts(Collection $titles): array
+    {
+        $counts = [];
+        foreach ($titles as $title) {
+            foreach (self::colorsFor((string) $title) as $label) {
+                $counts[$label] = ($counts[$label] ?? 0) + 1;
+            }
+        }
+        uksort($counts, fn ($a, $b) => array_search($a, array_keys(self::PALETTE), true) <=> array_search($b, array_keys(self::PALETTE), true));
+
+        return $counts;
+    }
+
     /** Distinct genders across a set of titles ('men', 'women', 'unisex'). */
     /** @param Collection<int, string> $titles */
     public static function genders(Collection $titles): Collection

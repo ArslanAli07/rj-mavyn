@@ -54,7 +54,7 @@ class CategoryController extends Controller
         // Colour and gender facets are read from the products' own titles over
         // the whole branch, so a filter never hides a label the shopper could
         // still want to undo.
-        [$colors, $genders] = $this->facets($query);
+        [$colors, $genders, $colorCounts] = $this->facets($query);
         ProductTitleAttributes::apply($query, $this->validatedColor($colors), $this->validatedGender($genders));
         $this->applyPriceRange($query, request());
         $this->applySort($query, (string) request('sort', ''), fn (EloquentBuilder $query) => $query->orderBy('display_order')->latest());
@@ -67,7 +67,7 @@ class CategoryController extends Controller
         $tree = $this->tree->tree();
 
         return view('pages.category', compact(
-            'category', 'products', 'children', 'trail', 'categories', 'tree', 'colors', 'genders'
+            'category', 'products', 'children', 'trail', 'categories', 'tree', 'colors', 'genders', 'colorCounts'
         ) + [
             'selectedCategory' => $category,
         ]);
@@ -80,7 +80,7 @@ class CategoryController extends Controller
         // title-only select must not leak into the paged product query.
         $titles = (clone $query)->toBase()->get(['title'])->pluck('title');
 
-        return [ProductTitleAttributes::colors($titles), ProductTitleAttributes::genders($titles)];
+        return [ProductTitleAttributes::colors($titles), ProductTitleAttributes::genders($titles), ProductTitleAttributes::colorCounts($titles)];
     }
 
     /** Colour requested by the shopper, only if the category carries it. */

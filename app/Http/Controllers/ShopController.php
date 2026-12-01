@@ -64,7 +64,7 @@ class ShopController extends Controller
         // Colour and gender facets come from the products' own titles; options
         // are read across the un-filtered catalogue, matching how the shop page
         // opens before a section is chosen.
-        [$colors, $genders] = $this->facets();
+        [$colors, $genders, $colorCounts] = $this->facets();
         ProductTitleAttributes::apply($query, $this->validatedColor($colors), $this->validatedGender($genders));
 
         $this->applySort($query, (string) $request->input('sort', ''), fn (Builder $query) => $query
@@ -81,7 +81,7 @@ class ShopController extends Controller
         $tree = $this->tree->tree();
 
         return view('pages.shop', compact(
-            'products', 'categories', 'occasions', 'tree', 'selectedCategory', 'colors', 'genders'
+            'products', 'categories', 'occasions', 'tree', 'selectedCategory', 'colors', 'genders', 'colorCounts'
         ));
     }
 
@@ -91,15 +91,15 @@ class ShopController extends Controller
         // Scanning every title is the slowest part of the shop page; it only changes with the catalogue, so the
         // cache key follows the active product count and latest edit (imports that bypass models included).
         $stamp = Product::active()->toBase()->selectRaw('count(*) as total, max(updated_at) as touched')->first();
-        $key = 'shop_title_facets:'.md5(($stamp->total ?? 0).'|'.($stamp->touched ?? ''));
+        $key = 'shop_title_facets_v2:'.md5(($stamp->total ?? 0).'|'.($stamp->touched ?? ''));
 
-        [$colors, $genders] = Cache::remember($key, 86400, function () {
+        [$colors, $genders, $counts] = Cache::remember($key, 86400, function () {
             $titles = Product::active()->toBase()->pluck('title');
 
-            return [ProductTitleAttributes::colors($titles)->values()->all(), ProductTitleAttributes::genders($titles)->values()->all()];
+            return [ProductTitleAttributes::colors($titles)->values()->all(), ProductTitleAttributes::genders($titles)->values()->all(), ProductTitleAttributes::colorCounts($titles)];
         });
 
-        return [collect($colors), collect($genders)];
+        return [collect($colors), collect($genders), $counts];
     }
 
     /** Colour requested by the shopper, only if the store carries it. */

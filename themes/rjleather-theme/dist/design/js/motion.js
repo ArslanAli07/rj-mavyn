@@ -74,7 +74,7 @@
             const timeline = gsap.timeline({ onComplete: () => clear(panel, 'transform,opacity,willChange') });
             const target = { xPercent: 0, y: 0, scale: 1, opacity: 1, duration: drawer ? 0.4 : 0.28, ease: 'power3.out' };
             if (opening) {
-                timeline.fromTo(panel, drawer ? { xPercent: 100, opacity: 1 } : { y: 18, scale: 0.98, opacity: 0 }, target, 0);
+                timeline.fromTo(panel, drawer ? { xPercent: dialog.matches('.is-left') ? -100 : 100, opacity: 1 } : { y: 18, scale: 0.98, opacity: 0 }, target, 0);
                 timeline.fromTo(dialogContents(dialog), { y: 10, opacity: 0 }, {
                     y: 0, opacity: 1, duration: 0.24, stagger: 0.018,
                     ease: 'power2.out', clearProps: 'transform,opacity'
@@ -98,7 +98,7 @@
         dialog.dataset.closing = 'true';
         const drawer = dialog.matches('.filter-dialog, .drawer-dialog');
         play(dialog, () => gsap.to(dialogPanel(dialog), {
-            ...(drawer ? { xPercent: 100 } : { y: 12, scale: 0.985, opacity: 0 }),
+            ...(drawer ? { xPercent: dialog.matches('.is-left') ? -100 : 100 } : { y: 12, scale: 0.985, opacity: 0 }),
             duration: 0.24, ease: 'power2.in', onComplete: finish
         }));
     }

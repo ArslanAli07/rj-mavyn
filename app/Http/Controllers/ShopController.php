@@ -2,13 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Controllers\Concerns\SortsCatalog;
 use App\Models\Category;
 use App\Models\Occasion;
 use App\Models\Product;
 use App\Services\Catalog\CategoryTree;
 use App\Services\Catalog\ProductTitleAttributes;
 use App\Services\Pricing\PricingService;
-use App\Support\Money;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
@@ -17,6 +17,8 @@ use Illuminate\View\View;
 
 class ShopController extends Controller
 {
+    use SortsCatalog;
+
     public function __construct(private readonly CategoryTree $tree) {}
 
     public function index(Request $request): View
@@ -53,13 +55,7 @@ class ShopController extends Controller
                 ->select('product_id'));
         }
 
-        if ($request->filled('min_price')) {
-            $query->where('catalog_price_minor', '>=', Money::minor($request->min_price));
-        }
-
-        if ($request->filled('max_price')) {
-            $query->where('catalog_price_minor', '<=', Money::minor($request->max_price));
-        }
+        $this->applyPriceRange($query, $request);
 
         if ($request->boolean('in_stock')) {
             $query->where('in_stock', true);
@@ -71,7 +67,10 @@ class ShopController extends Controller
         [$colors, $genders] = $this->facets();
         ProductTitleAttributes::apply($query, $this->validatedColor($colors), $this->validatedGender($genders));
 
-        $this->applySort($query, (string) $request->input('sort', ''));
+        $this->applySort($query, (string) $request->input('sort', ''), fn (Builder $query) => $query
+            ->orderByRaw('(SELECT display_order FROM categories WHERE categories.id = products.category_id)')
+            ->orderBy('display_order')
+            ->latest());
 
         $products = $query->paginate(config('site.per_page', 12))->withQueryString();
 
@@ -117,20 +116,5 @@ class ShopController extends Controller
         $gender = trim((string) request('gender'));
 
         return $gender !== '' && ($genders?->contains($gender) ?? false) ? $gender : null;
-    }
-
-    /**
-     * Order the catalogue the way the storefront's sort control asks for.
-     */
-    private function applySort(Builder $query, string $sort): void
-    {
-        match ($sort) {
-            'price-low', 'price_asc' => $query->orderByRaw('catalog_price_minor IS NULL')->orderBy('catalog_price_minor', 'asc'),
-            'price-high', 'price_desc' => $query->orderByRaw('catalog_price_minor IS NULL')->orderBy('catalog_price_minor', 'desc'),
-            'new' => $query->orderByDesc('products.created_at')->orderByDesc('products.id'),
-            default => $query->orderByRaw('(SELECT display_order FROM categories WHERE categories.id = products.category_id)')
-                ->orderBy('display_order')
-                ->latest(),
-        };
     }
 }

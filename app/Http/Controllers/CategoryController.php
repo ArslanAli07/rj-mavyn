@@ -2,10 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Controllers\Concerns\SortsCatalog;
 use App\Models\Category;
 use App\Models\Product;
 use App\Services\Catalog\CategoryTree;
 use App\Services\Catalog\ProductTitleAttributes;
+use App\Services\Pricing\PricingService;
 use Illuminate\Database\Eloquent\Builder as EloquentBuilder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Collection;
@@ -13,6 +15,8 @@ use Illuminate\View\View;
 
 class CategoryController extends Controller
 {
+    use SortsCatalog;
+
     public function __construct(private readonly CategoryTree $tree) {}
 
     public function show(string $slug): View|RedirectResponse
@@ -33,18 +37,27 @@ class CategoryController extends Controller
             }
         }
 
-        // A group shows everything filed underneath it, not only its own products.
-        $query = Product::active()
-            ->whereIn('category_id', $category->descendantIds())
-            ->with(['category', 'images', 'variants', 'optionGroups.values'])
-            ->orderBy('display_order')
-            ->latest();
+        request()->validate([
+            'min_price' => 'nullable|numeric|min:0',
+            'max_price' => 'nullable|numeric|min:0',
+            'sort' => 'nullable|string|max:40',
+            'color' => 'nullable|string|max:40',
+            'gender' => 'nullable|string|max:40',
+        ]);
+
+        // A group shows everything filed underneath it, not only its own products. The catalogue price is joined
+        // in so the price filter and price sorts work here exactly as on the shop page.
+        $priced = app(PricingService::class)->catalogQuery(Product::active()->whereIn('category_id', $category->descendantIds()));
+        $query = Product::query()->fromSub($priced, 'products')
+            ->with(['category', 'images', 'variants', 'optionGroups.values']);
 
         // Colour and gender facets are read from the products' own titles over
         // the whole branch, so a filter never hides a label the shopper could
         // still want to undo.
         [$colors, $genders] = $this->facets($query);
         ProductTitleAttributes::apply($query, $this->validatedColor($colors), $this->validatedGender($genders));
+        $this->applyPriceRange($query, request());
+        $this->applySort($query, (string) request('sort', ''), fn (EloquentBuilder $query) => $query->orderBy('display_order')->latest());
 
         $products = $query->paginate(config('site.per_page', 12))->withQueryString();
 

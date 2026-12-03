@@ -1,4 +1,816 @@
 {
+    "BLC-1001-EN": {
+        "images": 1,
+        "category": "Motorcycle/Jackets/Men"
+    },
+    "BLC-1002-EN": {
+        "images": 1,
+        "category": "Motorcycle/Jackets/Men"
+    },
+    "BLC-1003-EN": {
+        "images": 1,
+        "category": "Motorcycle/Jackets/Touring"
+    },
+    "BMLJ-1003": {
+        "images": 6,
+        "category": "Motorcycle/Jackets/Race"
+    },
+    "BMLJ-1016": {
+        "images": 6,
+        "category": "Motorcycle/Jackets/Race"
+    },
+    "BMLJ-BMW2023": {
+        "images": 8,
+        "category": "Motorcycle/Jackets/Race"
+    },
+    "BMLJ-BMW2023-1": {
+        "images": 8,
+        "category": "Motorcycle/Jackets/Race"
+    },
+    "BMLJ-GSXR4356-EN": {
+        "images": 6,
+        "category": "Motorcycle/Jackets/Race"
+    },
+    "BMLJ-HRC2016": {
+        "images": 8,
+        "category": "Motorcycle/Jackets/Race"
+    },
+    "BMLJ-K53218-EN": {
+        "images": 4,
+        "category": "Motorcycle/Jackets/Race"
+    },
+    "BMLJ-KN750R": {
+        "images": 6,
+        "category": "Motorcycle/Jackets/Race"
+    },
+    "BMLJ-KN78652-EN": {
+        "images": 3,
+        "category": "Motorcycle/Jackets/Race"
+    },
+    "BMLJ-MV2017": {
+        "images": 6,
+        "category": "Motorcycle/Jackets/Race"
+    },
+    "BMLJ-MV2017G": {
+        "images": 6,
+        "category": "Motorcycle/Jackets/Race"
+    },
+    "BMLJ-S20222": {
+        "images": 6,
+        "category": "Motorcycle/Jackets/Race"
+    },
+    "BMLJ-mvagusta": {
+        "images": 4,
+        "category": "Motorcycle/Jackets/Race"
+    },
+    "BMLP-TS2015": {
+        "images": 3,
+        "category": "MotoGP/Pants"
+    },
+    "BMLP-XMEN-EN": {
+        "images": 3,
+        "category": "MotoGP/Pants"
+    },
+    "BMLS-1007-EN": {
+        "images": 3,
+        "category": "MotoGP/Race Suits/Moto Archives"
+    },
+    "BMLS-1008-EN": {
+        "images": 1,
+        "category": "MotoGP/Race Suits/Moto Archives"
+    },
+    "BMLS-1026-EN": {
+        "images": 4,
+        "category": "MotoGP/Race Suits/Moto Archives"
+    },
+    "BMLS-12016-EN": {
+        "images": 2,
+        "category": "MotoGP/Race Suits/Moto Archives"
+    },
+    "BMLS-3109-EN": {
+        "images": 3,
+        "category": "MotoGP/Race Suits/Moto Archives"
+    },
+    "BMLS-KN2012-EN": {
+        "images": 4,
+        "category": "MotoGP/Race Suits/Moto Archives"
+    },
+    "BMLS-MV2017": {
+        "images": 4,
+        "category": "MotoGP/Race Suits/MotoGP 2017"
+    },
+    "BMLS-MV2020": {
+        "images": 6,
+        "category": "MotoGP/Race Suits/MotoGP 2020"
+    },
+    "BMLS-TS2013-EN": {
+        "images": 3,
+        "category": "MotoGP/Race Suits/Moto Archives"
+    },
+    "FLP-1017": {
+        "images": 2,
+        "category": "For Men/Pants"
+    },
+    "MGR-AG200009-EN": {
+        "images": 2,
+        "category": "MotoGP/Race Suits/Moto Archives"
+    },
+    "MGR-AM2014": {
+        "images": 2,
+        "category": "MotoGP/Race Suits/Moto Archives"
+    },
+    "MGR-BMW2023": {
+        "images": 6,
+        "category": "MotoGP/Race Suits/MotoGP 2023"
+    },
+    "MGR-BMW2023-1": {
+        "images": 6,
+        "category": "MotoGP/Race Suits/MotoGP 2023"
+    },
+    "MGR-CT6590-EN": {
+        "images": 2,
+        "category": "MotoGP/Race Suits/Moto Archives"
+    },
+    "MGR-GM6652-EN": {
+        "images": 2,
+        "category": "MotoGP/Race Suits/Moto Archives"
+    },
+    "MGR-JH6498-EN": {
+        "images": 4,
+        "category": "MotoGP/Race Suits/Moto Archives"
+    },
+    "MGR-LM2014": {
+        "images": 2,
+        "category": "MotoGP/Race Suits/Moto Archives"
+    },
+    "MGR-MB6649-EN": {
+        "images": 2,
+        "category": "MotoGP/Race Suits/Moto Archives"
+    },
+    "MGR-MB6658-EN": {
+        "images": 2,
+        "category": "MotoGP/Race Suits/Moto Archives"
+    },
+    "MGR-NM6518-EN": {
+        "images": 4,
+        "category": "MotoGP/Race Suits/Moto Archives"
+    },
+    "MGR-RF6661-EN": {
+        "images": 2,
+        "category": "MotoGP/Race Suits/Moto Archives"
+    },
+    "MGR-RM6535-EN": {
+        "images": 4,
+        "category": "MotoGP/Race Suits/Moto Archives"
+    },
+    "MGR-TS2014": {
+        "images": 2,
+        "category": "MotoGP/Race Suits/Moto Archives"
+    },
+    "MGR-TS6662-EN": {
+        "images": 2,
+        "category": "MotoGP/Race Suits/Moto Archives"
+    },
+    "MLB-1001-EN": {
+        "images": 1,
+        "category": "Motorcycle/Footwear"
+    },
+    "MLB-1002-EN": {
+        "images": 1,
+        "category": "Motorcycle/Footwear"
+    },
+    "MLB-1003-EN": {
+        "images": 1,
+        "category": "Motorcycle/Footwear"
+    },
+    "MLB-1004-EN": {
+        "images": 1,
+        "category": "Motorcycle/Footwear"
+    },
+    "MLB-1005-EN": {
+        "images": 1,
+        "category": "Motorcycle/Footwear"
+    },
+    "MLB-1006-EN": {
+        "images": 1,
+        "category": "Motorcycle/Footwear"
+    },
+    "MLB-1007-EN": {
+        "images": 3,
+        "category": "Motorcycle/Footwear"
+    },
+    "MLB-1008-EN": {
+        "images": 1,
+        "category": "Motorcycle/Footwear"
+    },
+    "MLB-1009-EN": {
+        "images": 1,
+        "category": "Motorcycle/Footwear"
+    },
+    "MLB-1010-EN": {
+        "images": 1,
+        "category": "Motorcycle/Footwear"
+    },
+    "MLB-1011-EN": {
+        "images": 1,
+        "category": "Motorcycle/Footwear"
+    },
+    "MLB-1012-EN": {
+        "images": 1,
+        "category": "Motorcycle/Footwear"
+    },
+    "MLB-1013-EN": {
+        "images": 1,
+        "category": "Motorcycle/Footwear"
+    },
+    "MLB-1014-EN": {
+        "images": 1,
+        "category": "Motorcycle/Footwear"
+    },
+    "MLB-1015-EN": {
+        "images": 1,
+        "category": "Motorcycle/Footwear"
+    },
+    "MLB-1016-EN": {
+        "images": 1,
+        "category": "Motorcycle/Footwear"
+    },
+    "MLB-1017-EN": {
+        "images": 1,
+        "category": "Motorcycle/Footwear"
+    },
+    "MLB-1018-EN": {
+        "images": 2,
+        "category": "Motorcycle/Footwear"
+    },
+    "MLB-1019-EN": {
+        "images": 1,
+        "category": "Motorcycle/Footwear"
+    },
+    "MLB-1020-EN": {
+        "images": 2,
+        "category": "Motorcycle/Footwear"
+    },
+    "MLB-1021-EN": {
+        "images": 1,
+        "category": "Motorcycle/Footwear"
+    },
+    "MLB-1022-EN": {
+        "images": 1,
+        "category": "Motorcycle/Footwear"
+    },
+    "MLB-1023-EN": {
+        "images": 1,
+        "category": "Motorcycle/Footwear"
+    },
+    "MLB-1024-EN": {
+        "images": 1,
+        "category": "Motorcycle/Footwear"
+    },
+    "MLB-1025-EN": {
+        "images": 1,
+        "category": "Motorcycle/Footwear"
+    },
+    "MLB-1026-EN": {
+        "images": 1,
+        "category": "Motorcycle/Footwear"
+    },
+    "MLB-AXB2026": {
+        "images": 2,
+        "category": "MotoGP/Footwear/MotoGP 2026"
+    },
+    "MLB-JM2025": {
+        "images": 2,
+        "category": "MotoGP/Footwear/MotoGP 2025"
+    },
+    "MLB-JM2026": {
+        "images": 1,
+        "category": "MotoGP/Footwear/MotoGP 2026"
+    },
+    "MLB-JR2023": {
+        "images": 1,
+        "category": "MotoGP/Footwear/MotoGP 2023"
+    },
+    "MLB-MO2026": {
+        "images": 1,
+        "category": "MotoGP/Footwear/MotoGP 2026"
+    },
+    "MLB-MV2020": {
+        "images": 2,
+        "category": "Motorcycle/Footwear"
+    },
+    "MLB-MV2023-24": {
+        "images": 1,
+        "category": "MotoGP/Footwear/MotoGP 2023"
+    },
+    "MLB-MVDM2023": {
+        "images": 2,
+        "category": "MotoGP/Footwear/MotoGP 2023"
+    },
+    "MLB-RF2025": {
+        "images": 1,
+        "category": "MotoGP/Footwear/MotoGP 2025"
+    },
+    "MLB-Spiderman": {
+        "images": 2,
+        "category": "Motorcycle/Footwear"
+    },
+    "MLB-TR2024": {
+        "images": 1,
+        "category": "MotoGP/Footwear/MotoGP 2025"
+    },
+    "MLC-1009-EN": {
+        "images": 1,
+        "category": "Motorcycle/Pants"
+    },
+    "MLC-1010-EN": {
+        "images": 1,
+        "category": "Motorcycle/Pants"
+    },
+    "MLG-1-EN": {
+        "images": 2,
+        "category": "Motorcycle/Gloves"
+    },
+    "MLG-1001-EN": {
+        "images": 2,
+        "category": "Motorcycle/Gloves"
+    },
+    "MLG-1002-EN": {
+        "images": 2,
+        "category": "Motorcycle/Gloves"
+    },
+    "MLG-1003-EN": {
+        "images": 2,
+        "category": "Motorcycle/Gloves"
+    },
+    "MLG-1004-EN": {
+        "images": 2,
+        "category": "Motorcycle/Gloves"
+    },
+    "MLG-1005-EN": {
+        "images": 2,
+        "category": "Motorcycle/Gloves"
+    },
+    "MLG-1006-EN": {
+        "images": 2,
+        "category": "Motorcycle/Gloves"
+    },
+    "MLG-1007-EN": {
+        "images": 2,
+        "category": "Motorcycle/Gloves"
+    },
+    "MLG-1008-EN": {
+        "images": 1,
+        "category": "Motorcycle/Gloves"
+    },
+    "MLG-1009-EN": {
+        "images": 3,
+        "category": "Motorcycle/Gloves"
+    },
+    "MLG-1010-EN": {
+        "images": 1,
+        "category": "Motorcycle/Gloves"
+    },
+    "MLG-1011-EN": {
+        "images": 1,
+        "category": "Motorcycle/Gloves"
+    },
+    "MLG-1013-EN": {
+        "images": 1,
+        "category": "Motorcycle/Gloves"
+    },
+    "MLG-1014-EN": {
+        "images": 2,
+        "category": "Motorcycle/Gloves"
+    },
+    "MLG-1015-EN": {
+        "images": 2,
+        "category": "Motorcycle/Gloves"
+    },
+    "MLG-1016-EN": {
+        "images": 1,
+        "category": "Motorcycle/Gloves"
+    },
+    "MLG-1017-EN": {
+        "images": 2,
+        "category": "Motorcycle/Gloves"
+    },
+    "MLG-1018-EN": {
+        "images": 1,
+        "category": "Motorcycle/Gloves"
+    },
+    "MLG-1019-EN": {
+        "images": 2,
+        "category": "Motorcycle/Gloves"
+    },
+    "MLG-1020-EN": {
+        "images": 3,
+        "category": "Motorcycle/Gloves"
+    },
+    "MLG-AL2023": {
+        "images": 4,
+        "category": "MotoGP/Gloves/MotoGP 2023"
+    },
+    "MLG-AL2024": {
+        "images": 4,
+        "category": "MotoGP/Gloves/MotoGP 2024"
+    },
+    "MLG-AL2025": {
+        "images": 4,
+        "category": "MotoGP/Gloves/MotoGP 2025"
+    },
+    "MLG-B1111": {
+        "images": 1,
+        "category": "Motorcycle/Gloves"
+    },
+    "MLG-BMW2023-1": {
+        "images": 2,
+        "category": "MotoGP/Gloves/MotoGP 2023"
+    },
+    "MLG-BMW2023-2": {
+        "images": 2,
+        "category": "MotoGP/Gloves/MotoGP 2023"
+    },
+    "MLG-BW1112": {
+        "images": 1,
+        "category": "Motorcycle/Gloves"
+    },
+    "MLG-BW2015": {
+        "images": 2,
+        "category": "Motorcycle/Gloves"
+    },
+    "MLG-DP2026": {
+        "images": 4,
+        "category": "MotoGP/Gloves/MotoGP 2026"
+    },
+    "MLG-JM2025": {
+        "images": 2,
+        "category": "MotoGP/Gloves/MotoGP 2025"
+    },
+    "MLG-JM2026": {
+        "images": 4,
+        "category": "MotoGP/Gloves/MotoGP 2026"
+    },
+    "MLG-JR2023": {
+        "images": 2,
+        "category": "MotoGP/Gloves/MotoGP 2023"
+    },
+    "MLG-MV2023": {
+        "images": 4,
+        "category": "MotoGP/Gloves/MotoGP 2023"
+    },
+    "MLG-MV2024": {
+        "images": 4,
+        "category": "MotoGP/Gloves/MotoGP 2024"
+    },
+    "MLG-MVDM2023": {
+        "images": 4,
+        "category": "MotoGP/Gloves/MotoGP 2023"
+    },
+    "MLG-R1113": {
+        "images": 1,
+        "category": "Motorcycle/Gloves"
+    },
+    "MLG-RF2025": {
+        "images": 4,
+        "category": "MotoGP/Gloves/MotoGP 2025"
+    },
+    "MLG-RW2015": {
+        "images": 2,
+        "category": "Motorcycle/Gloves"
+    },
+    "MLG-TR2024": {
+        "images": 4,
+        "category": "MotoGP/Gloves/MotoGP 2024"
+    },
+    "MLJ-0399-EN": {
+        "images": 1,
+        "category": "Motorcycle/Jackets/Men"
+    },
+    "MLJ-1389-EN": {
+        "images": 1,
+        "category": "Motorcycle/Jackets/Touring"
+    },
+    "MLJ-1390-EN": {
+        "images": 1,
+        "category": "Motorcycle/Jackets/Men"
+    },
+    "MLJ-1391-EN": {
+        "images": 1,
+        "category": "Motorcycle/Jackets/Touring"
+    },
+    "MLJ-1392-EN": {
+        "images": 1,
+        "category": "Motorcycle/Jackets/Men"
+    },
+    "MLJ-1393-EN": {
+        "images": 1,
+        "category": "Motorcycle/Jackets/Touring"
+    },
+    "MLJ-1394-EN": {
+        "images": 1,
+        "category": "Motorcycle/Jackets/Men"
+    },
+    "MLJ-1395-EN": {
+        "images": 1,
+        "category": "Motorcycle/Jackets/Touring"
+    },
+    "MLJ-1396-EN": {
+        "images": 1,
+        "category": "Motorcycle/Jackets/Touring"
+    },
+    "MLJ-1397-EN": {
+        "images": 1,
+        "category": "Motorcycle/Jackets/Men"
+    },
+    "MLJ-1398-EN": {
+        "images": 1,
+        "category": "Motorcycle/Jackets/Men"
+    },
+    "MLJ-1400-EN": {
+        "images": 1,
+        "category": "Motorcycle/Jackets/Touring"
+    },
+    "MLJ-1401-EN": {
+        "images": 1,
+        "category": "Motorcycle/Jackets/Touring"
+    },
+    "MLJ-1402-EN": {
+        "images": 1,
+        "category": "Motorcycle/Jackets/Touring"
+    },
+    "MLJ-1452-EN": {
+        "images": 2,
+        "category": "Motorcycle/Jackets/Semi"
+    },
+    "MLJ-DC001": {
+        "images": 4,
+        "category": "Motorcycle/Jackets/Men"
+    },
+    "MLJ-MV2020": {
+        "images": 6,
+        "category": "Motorcycle/Jackets/Race"
+    },
+    "MLJ-SM001": {
+        "images": 4,
+        "category": "Motorcycle/Jackets/Race"
+    },
+    "MLJ-XMEN": {
+        "images": 3,
+        "category": "Motorcycle/Jackets/Race"
+    },
+    "MLS-1093-EN": {
+        "images": 3,
+        "category": "MotoGP/Race Suits/Moto Archives"
+    },
+    "MLV-1405-EN": {
+        "images": 1,
+        "category": "Motorcycle/Vests"
+    },
+    "MLV-1406-EN": {
+        "images": 1,
+        "category": "Motorcycle/Vests"
+    },
+    "MLV-1407-EN": {
+        "images": 1,
+        "category": "Motorcycle/Vests"
+    },
+    "MS-0001-EN": {
+        "images": 4,
+        "category": "Motorcycle/Race Suit/1-Piece Race Suit"
+    },
+    "MS-0002-EN": {
+        "images": 4,
+        "category": "Motorcycle/Race Suit/1-Piece Race Suit"
+    },
+    "MS-0003-EN": {
+        "images": 4,
+        "category": "Motorcycle/Race Suit/1-Piece Race Suit"
+    },
+    "MS-0004-EN": {
+        "images": 4,
+        "category": "Motorcycle/Race Suit/1-Piece Race Suit"
+    },
+    "MS-0005-EN": {
+        "images": 4,
+        "category": "Motorcycle/Race Suit/1-Piece Race Suit"
+    },
+    "MS-0006-EN": {
+        "images": 4,
+        "category": "Motorcycle/Race Suit/1-Piece Race Suit"
+    },
+    "MS-0007-EN": {
+        "images": 4,
+        "category": "Motorcycle/Race Suit/1-Piece Race Suit"
+    },
+    "MS-0008-EN": {
+        "images": 4,
+        "category": "Motorcycle/Race Suit/1-Piece Race Suit"
+    },
+    "MS-0009-EN": {
+        "images": 4,
+        "category": "Motorcycle/Race Suit/1-Piece Race Suit"
+    },
+    "MS-0010-EN": {
+        "images": 4,
+        "category": "Motorcycle/Race Suit/1-Piece Race Suit"
+    },
+    "MS-0011-EN": {
+        "images": 4,
+        "category": "Motorcycle/Race Suit/1-Piece Race Suit"
+    },
+    "MS-0012-EN": {
+        "images": 4,
+        "category": "Motorcycle/Race Suit/1-Piece Race Suit"
+    },
+    "MS-0013-EN": {
+        "images": 4,
+        "category": "Motorcycle/Race Suit/1-Piece Race Suit"
+    },
+    "MS-0014-EN": {
+        "images": 4,
+        "category": "Motorcycle/Race Suit/1-Piece Race Suit"
+    },
+    "MS-0015-EN": {
+        "images": 4,
+        "category": "Motorcycle/Race Suit/1-Piece Race Suit"
+    },
+    "MS-0016-EN": {
+        "images": 4,
+        "category": "Motorcycle/Race Suit/1-Piece Race Suit"
+    },
+    "MS-0017-EN": {
+        "images": 4,
+        "category": "Motorcycle/Race Suit/1-Piece Race Suit"
+    },
+    "MS-0018-EN": {
+        "images": 4,
+        "category": "Motorcycle/Race Suit/1-Piece Race Suit"
+    },
+    "MS-0019-EN": {
+        "images": 4,
+        "category": "Motorcycle/Race Suit/1-Piece Race Suit"
+    },
+    "MS-0020-EN": {
+        "images": 4,
+        "category": "Motorcycle/Race Suit/1-Piece Race Suit"
+    },
+    "MS-0021-EN": {
+        "images": 4,
+        "category": "Motorcycle/Race Suit/1-Piece Race Suit"
+    },
+    "MS-0022-EN": {
+        "images": 4,
+        "category": "Motorcycle/Race Suit/1-Piece Race Suit"
+    },
+    "MS-0023-EN": {
+        "images": 4,
+        "category": "Motorcycle/Race Suit/1-Piece Race Suit"
+    },
+    "MS-0024-EN": {
+        "images": 4,
+        "category": "Motorcycle/Race Suit/1-Piece Race Suit"
+    },
+    "MS-0025-EN": {
+        "images": 4,
+        "category": "Motorcycle/Race Suit/1-Piece Race Suit"
+    },
+    "MS-0026-EN": {
+        "images": 3,
+        "category": "Motorcycle/Race Suit/1-Piece Race Suit"
+    },
+    "MS-0027-EN": {
+        "images": 6,
+        "category": "Motorcycle/Race Suit/1-Piece Race Suit"
+    },
+    "MS-0028-EN": {
+        "images": 4,
+        "category": "Motorcycle/Race Suit/1-Piece Race Suit"
+    },
+    "MS-0029-EN": {
+        "images": 4,
+        "category": "Motorcycle/Race Suit/1-Piece Race Suit"
+    },
+    "MS-0030-EN": {
+        "images": 4,
+        "category": "Motorcycle/Race Suit/1-Piece Race Suit"
+    },
+    "MS-0033-EN": {
+        "images": 3,
+        "category": "Motorcycle/Race Suit/1-Piece Race Suit"
+    },
+    "MS-0034-EN": {
+        "images": 3,
+        "category": "Motorcycle/Race Suit/1-Piece Race Suit"
+    },
+    "MS-0035-EN": {
+        "images": 3,
+        "category": "Motorcycle/Race Suit/1-Piece Race Suit"
+    },
+    "MS-0036-EN": {
+        "images": 3,
+        "category": "Motorcycle/Race Suit/1-Piece Race Suit"
+    },
+    "MS-0037-EN": {
+        "images": 4,
+        "category": "Motorcycle/Race Suit/1-Piece Race Suit"
+    },
+    "MS-0038-EN": {
+        "images": 3,
+        "category": "Motorcycle/Race Suit/1-Piece Race Suit"
+    },
+    "MS-Tyro": {
+        "images": 2,
+        "category": "Motorcycle/Race Suit/1-Piece Race Suit"
+    },
+    "MS-Veteran": {
+        "images": 2,
+        "category": "Motorcycle/Race Suit/1-Piece Race Suit"
+    },
+    "MS-WHT": {
+        "images": 2,
+        "category": "Motorcycle/Race Suit/1-Piece Race Suit"
+    },
+    "MSJ-0030": {
+        "images": 4,
+        "category": "Motorcycle/Jackets/Race"
+    },
+    "MSJ-0031": {
+        "images": 4,
+        "category": "Motorcycle/Jackets/Race"
+    },
+    "PLC-1001-EN": {
+        "images": 1,
+        "category": "Motorcycle/Jackets/Touring"
+    },
+    "PLC-1002-EN": {
+        "images": 1,
+        "category": "Motorcycle/Jackets/Touring"
+    },
+    "UMLJ-1001-EN": {
+        "images": 1,
+        "category": "Motorcycle/Jackets/Men"
+    },
+    "UMLJ-1002-EN": {
+        "images": 1,
+        "category": "Motorcycle/Jackets/Men"
+    },
+    "UMLJ-1003-EN": {
+        "images": 1,
+        "category": "Motorcycle/Jackets/Touring"
+    },
+    "UMLJ-1004-EN": {
+        "images": 1,
+        "category": "Motorcycle/Jackets/Men"
+    },
+    "UMLJ-1005-EN": {
+        "images": 1,
+        "category": "Motorcycle/Jackets/Touring"
+    },
+    "UMLJ-1006-EN": {
+        "images": 1,
+        "category": "Motorcycle/Jackets/Men"
+    },
+    "UMLJ-1007-EN": {
+        "images": 1,
+        "category": "Motorcycle/Jackets/Men"
+    },
+    "UMLJ-1008-EN": {
+        "images": 1,
+        "category": "Motorcycle/Jackets/Men"
+    },
+    "UMLJ-1009-EN": {
+        "images": 1,
+        "category": "Motorcycle/Jackets/Men"
+    },
+    "UMLJ-1010-EN": {
+        "images": 5,
+        "category": "Motorcycle/Jackets/Men"
+    },
+    "UMLJ-1011-EN": {
+        "images": 1,
+        "category": "Motorcycle/Jackets/Men"
+    },
+    "UMLJ-1012-EN": {
+        "images": 1,
+        "category": "Motorcycle/Jackets/Men"
+    },
+    "UMLJ-1013-EN": {
+        "images": 1,
+        "category": "Motorcycle/Jackets/Men"
+    },
+    "UMLJ-1014-EN": {
+        "images": 2,
+        "category": "Motorcycle/Jackets/Men"
+    },
+    "UMLJ-1015-EN": {
+        "images": 1,
+        "category": "Motorcycle/Jackets/Men"
+    },
+    "UMLJ-353-EN": {
+        "images": 1,
+        "category": "Motorcycle/Jackets/Touring"
+    },
     "A2-1930-Brown": {
         "images": 6,
         "category": "For Men/Jackets/Bomber"
@@ -693,10 +1505,6 @@
     },
     "FLP-1016": {
         "images": 2,
-        "category": "For Men/Pants"
-    },
-    "FLP-1017": {
-        "images": 1,
         "category": "For Men/Pants"
     },
     "FLP-1018": {

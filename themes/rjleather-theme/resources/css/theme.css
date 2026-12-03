@@ -1521,6 +1521,16 @@
     margin-bottom: 0;
 }
 
+/* Payment badges (host partial components.payment-badges): product page, checkout */
+.pay-badges {display:flex;flex-wrap:wrap;align-items:center;gap:6px;list-style:none;margin:0;padding:0;}
+.pay-badge {display:block;line-height:0;}
+.pay-badge svg {display:block;width:38px;height:24px;}
+.rj-secure-pay {margin-top:16px;padding:16px;border:1px solid #e5e5e5;border-radius:6px;background:#fafafa;text-align:center;}
+.rj-secure-pay__title {display:flex;align-items:center;justify-content:center;gap:7px;margin:0 0 12px;font-size:13px;font-weight:600;color:#373737;}
+.rj-secure-pay .pay-badges {justify-content:center;gap:8px;}
+.rj-secure-pay .pay-badge svg {width:54px;height:34px;}
+@media (max-width:420px) {.rj-secure-pay .pay-badges {gap:6px;} .rj-secure-pay .pay-badge svg {width:46px;height:29px;}}
+
 /* Sizing Controls (Demographics & Unit Switches) */
 .rj-size-controls {
     display: flex;

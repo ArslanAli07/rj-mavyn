@@ -178,10 +178,12 @@
 .rj-nav__list {display:flex;align-items:center;justify-content:flex-start;gap:clamp(14px,1.4vw,28px);flex-wrap:nowrap;padding:0;height:100%;}
 .rj-header__tools {display:flex;align-items:center;justify-content:flex-end;gap:14px;}
 /* Pill search field, always visible in the row. */
-.rj-search {display:inline-flex;align-items:center;gap:10px;width:min(300px,24vw);height:42px;padding:0 18px;border:1px solid var(--rj-line);border-radius:100px;background:#fff;color:var(--rj-muted);transition:border-color .2s var(--rj-ease);}
-.rj-search:focus-within {border-color:var(--rj-ink);}
-.rj-search .icon {width:16px;height:16px;flex-shrink:0;}
-.rj-search input {flex:1;min-width:0;border:0 !important;outline:0 !important;box-shadow:none !important;background:transparent;font-size:13px;color:var(--rj-ink);padding:0;}
+.rj-search {display:inline-flex;align-items:center;gap:12px;width:min(280px,24vw);height:44px;padding:0 20px 0 18px;border:1px solid #d4d4d4;border-radius:100px;background:#fff;color:var(--rj-ink);transition:border-color .2s var(--rj-ease), box-shadow .2s var(--rj-ease);}
+.rj-search:hover {border-color:#b5b5b5;}
+.rj-search:focus-within {border-color:var(--rj-ink);box-shadow:0 0 0 1px var(--rj-ink);}
+.rj-search .icon {width:19px;height:19px;flex-shrink:0;color:var(--rj-ink);}
+.rj-search input {flex:1;min-width:0;border:0 !important;outline:0 !important;box-shadow:none !important;background:transparent;font-size:14px;color:var(--rj-ink);padding:0;text-overflow:ellipsis;}
+.rj-search input::placeholder {color:#3d3d3d;opacity:1;}
 .rj-search input:focus,
 .rj-search input:focus-visible {outline:none !important;box-shadow:none !important;border:0 !important;}
 .rj-search input::-webkit-search-decoration,
@@ -210,7 +212,6 @@
 .rj-tool {position:relative;display:inline-flex;align-items:center;gap:7px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--rj-ink);transition:opacity .2s ease;}
 .rj-tool:hover {opacity:.6;}
 .rj-tool .icon {width:20px;height:20px;}
-.rj-tool--country {color:#373737;}
 .rj-tool__count {position:absolute;top:-6px;right:-8px;min-width:15px;height:15px;padding:0 4px;border-radius:999px;background:var(--rj-ink);color:#fff;font-size:9px;font-weight:700;line-height:15px;text-align:center;}
 .rj-nav__list>li {white-space:nowrap;}
 .rj-nav__item {display:inline-flex;align-items:center;gap:5px;font-size:13.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--rj-ink);transition:opacity .2s ease;}
@@ -1810,16 +1811,17 @@
 /* ---------- Responsive ---------- */
 /* Laptop widths: the larger menu needs the room, so the search pill gives way first. */
 @media(max-width:1599px) and (min-width:1351px) {
-    .rj-search {width:200px;}
+    .rj-search {width:250px;}
     .rj-nav__item {font-size:13px;}
 }
 /* Between the full header and the mobile drawer the row gets tight: smaller
    search field, tighter links, no country switcher. */
 @media(max-width:1350px) and (min-width:1151px) {
-    .rj-search {width:170px;}
+    .rj-search {width:226px;gap:10px;padding:0 16px;}
+    .rj-search .icon {width:17px;height:17px;}
+    .rj-search input {font-size:13px;}
     .rj-nav__item {font-size:12.5px;}
     .rj-nav__list {gap:18px;}
-    .rj-tool--country {display:none;}
 }
 /* Small laptops: secondary pages (Our Story, Contact) move to the footer/drawer so the menu never runs under the search. */
 @media(max-width:1279px) and (min-width:1150px) {
@@ -1834,9 +1836,9 @@
     .rj-nav__list {gap:13px;}
     .rj-header__main > .rj-logo img {height:46px;}
     .rj-nav__minor {display:none;}
-    .rj-search {width:120px;}
-    .rj-search input {font-size:12px;}
-    .rj-tool--country {display:none;}
+    .rj-search {width:150px;gap:8px;padding:0 14px;}
+    .rj-search .icon {width:17px;height:17px;}
+    .rj-search input {font-size:13px;}
     .rj-header__tools {gap:10px;}
     /* Viewport-capped mega panels would let their columns spill past the
        panel edge at this width — let the panel scroll its columns instead. */
@@ -1991,7 +1993,6 @@ body.rj-popup-open {overflow:hidden;}
    that keeps to one line. */
 .rj-tool--search {display:none;}
 @media(max-width:899px) {
-    .rj-tool--country {display:none;}
     .rj-tool--search {display:inline-flex;}
     .rj-header__toggle {border:0;width:32px;}
 }

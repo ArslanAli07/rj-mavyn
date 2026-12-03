@@ -13,8 +13,6 @@
          */
         $pageTitle = $seo->meta_title ?? $title ?? $storeName;
         $description = $metaDescription ?? ($seo->meta_description ?? setting('site_tagline', ''));
-        $locale = strtoupper((string) setting('store_locale', 'en'));
-        $countryCode = (string) setting('store_country_code', config('site.country_code', 'PK'));
 
         // Open Graph locale for the target market (US/UK/AU English): a
         // lowercase language plus an uppercase region, e.g. en_US.
@@ -466,7 +464,7 @@
                         <svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg>
                         <label class="sr-only" for="header-search-input">Search products</label>
                         <input id="header-search-input" type="search" name="q" placeholder="Search for... Jackets" value="{{ request('q') }}" maxlength="255" autocomplete="off"
-                               data-rotating-placeholder data-placeholder-terms="Jackets,Motorcycle gear,MotoGP suits,Gloves,Coats,Chaps">
+                               data-rotating-placeholder data-placeholder-terms="Jackets,MotoGP suits,Gloves,Coats,Chaps">
                     </form>
                     <div class="rj-search__panel" data-search-panel hidden>
                         <p class="rj-search__label">Popular categories</p>
@@ -477,7 +475,6 @@
                         </ul>
                     </div>
                 </div>
-                <span class="rj-tool rj-tool--country">{{ $countryCode }} | {{ $locale }}</span>
                 <button type="button" class="rj-tool rj-tool--search" data-dialog="search-dialog" aria-label="Search products" aria-haspopup="dialog"><svg class="icon"><use href="#icon-search"/></svg></button>
                 <a class="rj-tool" href="{{ auth('web')->check() ? route('account.dashboard') : route('login') }}" aria-label="Your account"><svg class="icon"><use href="#icon-user"/></svg></a>
                 <a class="rj-tool wishlist-toggle" data-wishlist-link href="{{ route('wishlist.index') }}" aria-label="Your wishlist"><svg class="icon"><use href="#icon-heart"/></svg><span class="rj-tool__count wishlist-count" hidden>0</span></a>

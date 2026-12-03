@@ -11,23 +11,23 @@
         },
         {
             "path": "dist/storefront.css",
-            "sha256": "d35e825316ca12e540d04094a9863e787b9e65409ddb05556f983a12d3355869"
+            "sha256": "d1638460d306a9640b88bddfa4a510ac0e1d86d58f004ee48184aabc0be96866"
         },
         {
             "path": "dist/theme.css",
-            "sha256": "dc04937110eff04c821bf621429a5ac9d085c9359f3ce4ddf2de49c27421ae9f"
+            "sha256": "7bf2fa0cf0dfc042815c08cad8791b87a8d99a51763e72898559e56b5c05b952"
         }
     ],
     "scripts": [
         {
-            "path": "dist/build/assets/main-CM5iMZj4.js",
-            "sha256": "5ee5487e0ad4eeaad714829964b0b1649010a65ef7754183efdc977628c3f00e"
+            "path": "dist/build/assets/main-BgyiW_RS.js",
+            "sha256": "7e788baa32dc071d875e7ccbb965e56fd65d80ab072615b4d08651ec77c78e77"
         }
     ],
     "files": {
-        "dist/build/assets/main-CM5iMZj4.js": {
-            "path": "dist/build/assets/main-CM5iMZj4.js",
-            "sha256": "5ee5487e0ad4eeaad714829964b0b1649010a65ef7754183efdc977628c3f00e"
+        "dist/build/assets/main-BgyiW_RS.js": {
+            "path": "dist/build/assets/main-BgyiW_RS.js",
+            "sha256": "7e788baa32dc071d875e7ccbb965e56fd65d80ab072615b4d08651ec77c78e77"
         },
         "dist/design/css/input.css": {
             "path": "dist/design/css/input.css",
@@ -379,11 +379,11 @@
         },
         "dist/storefront.css": {
             "path": "dist/storefront.css",
-            "sha256": "d35e825316ca12e540d04094a9863e787b9e65409ddb05556f983a12d3355869"
+            "sha256": "d1638460d306a9640b88bddfa4a510ac0e1d86d58f004ee48184aabc0be96866"
         },
         "dist/theme.css": {
             "path": "dist/theme.css",
-            "sha256": "dc04937110eff04c821bf621429a5ac9d085c9359f3ce4ddf2de49c27421ae9f"
+            "sha256": "7bf2fa0cf0dfc042815c08cad8791b87a8d99a51763e72898559e56b5c05b952"
         }
     }
 }

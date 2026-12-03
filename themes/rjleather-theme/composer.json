@@ -109,7 +109,8 @@
                 "pages.privacy": "resources/views/pages/privacy.blade.php",
                 "pages.terms": "resources/views/pages/terms.blade.php",
                 "pages.returns": "resources/views/pages/returns.blade.php",
-                "pages.shipping": "resources/views/pages/shipping.blade.php"
+                "pages.shipping": "resources/views/pages/shipping.blade.php",
+                "pages.checkout": "resources/views/pages/checkout.blade.php"
             },
             "asset_manifest": "dist/manifest.json"
         }

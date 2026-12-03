@@ -98,6 +98,18 @@
 @endphp
 {{-- The sprite contains presentation icons only. --}}
 @include('components.breadcrumb', ['iconsOnly' => true])
+@php
+    // Checkout drops the menu, search and footer (logo + bag only) so nothing pulls the customer away.
+    $minimalChrome = request()->routeIs('checkout.index');
+@endphp
+@if($minimalChrome)
+<header class="rj-checkout-header">
+    <div class="rj-checkout-header__inner">
+        <a class="rj-checkout-header__logo" href="{{ route('home') }}" aria-label="{{ $storeName }} home"><img src="{{ $logo }}" alt="{{ $storeName }}" width="208" height="88"></a>
+        <a class="rj-checkout-header__bag" href="{{ route('cart.index') }}" aria-label="Return to cart ({{ cart_count() }} items)"><svg class="icon"><use href="#icon-bag"/></svg></a>
+    </div>
+</header>
+@else
 <header class="rj-header">
     <a class="rj-announcement" href="{{ route('shop') }}"><span class="rj-announcement__text">{{ $theme['settings']['announcement_text'] }}</span> <svg class="icon icon-sm"><use href="#icon-arrow"/></svg></a>
     @unless(ordering_enabled())
@@ -530,10 +542,12 @@
         @endforeach
     </nav>
 </header>
+@endif
 @if(session('success'))<p class="rj-flash" role="status">{{ session('success') }}</p>@endif
 @if(session('error'))<p class="rj-flash rj-error" role="alert">{{ session('error') }}</p>@endif
 @if($errors->any())<div class="rj-flash rj-error" role="alert"><p>Please check the following:</p><ul>@foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>@endif
 <main id="main-content">{{ $slot }}</main>
+@unless($minimalChrome)
 @php
     $footerAddress = trim((string) setting('site_address'));
     $footerPhone = trim((string) setting('site_phone'));
@@ -655,6 +669,7 @@
         </svg>
     </div>
 </footer>
+@endunless
 <dialog id="bag-dialog" class="dialog drawer-dialog" aria-labelledby="bag-title">
     <div class="dialog__panel">
         <button class="dialog-close" aria-label="Close shopping bag"><svg class="icon"><use href="#icon-close"/></svg></button>
@@ -682,6 +697,7 @@
         </div>
     </div>
 </dialog>
+@unless($minimalChrome)
 <dialog id="search-dialog" class="dialog search-dialog" aria-label="Search {{ $storeName }}">
     <div class="dialog__panel rj-search-overlay">
         <form action="{{ route('search') }}" class="rj-search-overlay__bar" role="search" data-search-overlay-form>
@@ -735,6 +751,7 @@
         </div>
     </div>
 </dialog>
+@endunless
 <dialog id="gallery-dialog" class="dialog lightbox-dialog" aria-label="Product image gallery">
     <div class="lightbox-shell dialog__panel">
         <div class="lightbox-rail" data-lightbox-thumbs hidden></div>

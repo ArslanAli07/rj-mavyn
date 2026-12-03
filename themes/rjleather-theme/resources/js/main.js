@@ -630,7 +630,9 @@ function ready() {
         const isNewsletter = form.matches('.rj-newsletter-form');
         if ((!isCart && !isRemove && !isNewsletter) || event.defaultPrevented) return;
         event.preventDefault();
-        const button = $('button[type=submit]',form); if (form.dataset.submitting) return;
+        // "Buy it now" posts the same form, then skips the bag drawer and opens checkout.
+        const buyNow = isCart && event.submitter?.matches('[data-buy-now]') ? event.submitter : null;
+        const button = buyNow || $('button[type=submit]',form); if (form.dataset.submitting) return;
         form.dataset.submitting = 'true'; if (button) button.disabled = true;
         try {
             const body = new FormData(form);
@@ -638,6 +640,7 @@ function ready() {
             const data = await response.json();
             if (!response.ok || !data.success) throw new Error(data.message || Object.values(data.errors || {}).flat()[0] || 'Please check your selections.');
             if (isNewsletter) { $('[data-form-status]',form).textContent = 'Thank you for subscribing.'; form.reset(); form.dispatchEvent(new CustomEvent('newsletter:subscribed',{bubbles:true})); }
+            else if (buyNow) { location.assign(buyNow.dataset.checkoutUrl); return; }
             else { await window.updateCartDrawer(); if (isCart) motion.openDialog($('#bag-dialog')); toast(isRemove ? 'Removed from bag.' : data.message); }
         } catch (error) { if (isNewsletter) $('[data-form-status]',form).textContent = error.message; else toast(error.message); }
         finally { delete form.dataset.submitting; if (button) button.disabled = false; }

@@ -711,11 +711,21 @@
 
                         {{-- Add to Bag / Purchase Action --}}
                         <div class="purchase-actions">
-                            <button type="submit" class="rj-btn-add-to-bag" :disabled="!configurationValid()">ADD TO CART</button>
+                            <button type="submit" class="rj-btn-add-to-bag rj-btn-add-to-bag--outline" :disabled="!configurationValid()">ADD TO CART</button>
+                            {{-- Adds the item like "Add to cart", then goes straight to checkout (handled in main.js). --}}
+                            <button type="submit" class="rj-btn-buy-now" data-buy-now data-checkout-url="{{ route('checkout.index') }}" :disabled="!configurationValid()">BUY IT NOW</button>
                             <button type="button" class="purchase-favorite" data-favorite="{{ $product->id }}" @auth data-wishlist-url="{{ route('wishlist.toggle', $product->id) }}" @endauth aria-label="Save {{ $product->title }} to wishlist" aria-pressed="{{ auth('web')->check() && in_array($product->id, $storeWishlistedIds) ? 'true' : 'false' }}"><svg class="icon"><use href="#icon-heart"/></svg></button>
                         </div>
-                        <p class="rj-checkout-secure-caption">Continue to secure checkout</p>
                         @endif
+
+                        {{-- Payment methods Stripe Checkout accepts, under the purchase button (also for builder products). --}}
+                        <div class="rj-secure-pay">
+                            <p class="rj-secure-pay__title">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                                Guaranteed safe &amp; secure checkout
+                            </p>
+                            @include('components.payment-badges')
+                        </div>
 
                         {{-- Service list directly under the purchase actions: a compact row on desktop, an icon list on phones. --}}
                         <div class="rj-product-features">
@@ -724,7 +734,7 @@
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>
                                 </span>
                                 <span class="rj-feature-card__title">Made To Order</span>
-                                <span class="rj-feature-card__sub">Cut and finished by hand after you order. See how it works.</span>
+                                <span class="rj-feature-card__sub">Cut and finished by hand after you order.</span>
                             </a>
                             <a href="{{ route('shipping') }}" class="rj-feature-card">
                                 <span class="rj-feature-card__icon">
@@ -738,14 +748,14 @@
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
                                 </span>
                                 <span class="rj-feature-card__title">Delivery &amp; Returns</span>
-                                <span class="rj-feature-card__sub">Express tracked courier once your piece is made. View timelines &amp; policy.</span>
+                                <span class="rj-feature-card__sub">Tracked courier once made. See our policy.</span>
                             </a>
                             <button type="button" class="rj-feature-card" @click="openSizeModal = true">
                                 <span class="rj-feature-card__icon">
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.3 8.7 8.7 21.3a2.4 2.4 0 0 1-3.4 0l-2.6-2.6a2.4 2.4 0 0 1 0-3.4L15.3 2.7a2.4 2.4 0 0 1 3.4 0l2.6 2.6a2.4 2.4 0 0 1 0 3.4Z"/><path d="m7.5 10.5 2 2"/><path d="m10.5 7.5 2 2"/><path d="m13.5 4.5 2 2"/></svg>
                                 </span>
                                 <span class="rj-feature-card__title">Size Guide</span>
-                                <span class="rj-feature-card__sub">Find your fit, or order a custom size made to your measurements.</span>
+                                <span class="rj-feature-card__sub">Find your fit or get a custom size.</span>
                             </button>
                         </div>
                         @if($builder)

@@ -1513,14 +1513,14 @@
     opacity: 0.5;
     cursor: not-allowed;
 }
-.rj-checkout-secure-caption {
-    text-align: center;
-    font-size: 11px;
-    color: #6f6f6f;
-    margin-top: 8px;
-    margin-bottom: 0;
-}
-
+/* With "Buy it now" below, Add to cart becomes the secondary (outlined) action. */
+.rj-btn-add-to-bag--outline {background:#fff;color:var(--rj-ink);box-shadow:inset 0 0 0 1.5px var(--rj-ink);}
+.rj-btn-add-to-bag--outline:hover {background:var(--rj-ink);color:#fff;}
+.rj-btn-buy-now {flex:1;min-width:0;height:48px;padding:0 10px;white-space:nowrap;background:var(--rj-ink);color:#fff;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border:none;border-radius:100px;cursor:pointer;font-family:inherit;transition:background-color .3s var(--rj-ease), color .3s var(--rj-ease), box-shadow .3s var(--rj-ease);}
+.rj-btn-buy-now:hover {background:transparent;color:var(--rj-ink);box-shadow:inset 0 0 0 1.5px var(--rj-ink);}
+.rj-btn-buy-now:disabled {opacity:.5;cursor:not-allowed;}
+.purchase-actions .rj-btn-add-to-bag {min-width:0;padding:0 10px;white-space:nowrap;}
+@media (max-width:420px) {.purchase-actions .rj-btn-add-to-bag, .rj-btn-buy-now {font-size:12px;letter-spacing:.05em;}}
 /* Payment badges (host partial components.payment-badges): product page, checkout */
 .pay-badges {display:flex;flex-wrap:wrap;align-items:center;gap:6px;list-style:none;margin:0;padding:0;}
 .pay-badge {display:block;line-height:0;}
@@ -2275,6 +2275,17 @@ form.rj-cart__quantity span {min-width:30px;}
 /* ---------- Service list (product page + landing) ---------- */
 .rj-product-features {grid-template-columns:repeat(4,1fr);}
 .rj-feature-card__sub {max-width:22ch;}
+/* Desktop: four even tiles in a rounded box (matches the secure-checkout box above), icon in a soft circle. */
+@media(min-width:768px) {
+    .rj-product-features {border:1px solid #e5e5e5;border-radius:6px;margin-block:12px 0;}
+    .rj-feature-card {justify-content:flex-start;padding:18px 6px 16px;border-right-color:#ececec;}
+    .rj-feature-card:hover {background:#fafafa;}
+    .rj-feature-card__icon {width:40px;height:40px;margin-bottom:10px;border-radius:50%;background:#f3efea;color:var(--rj-ink);transition:background-color .2s ease,color .2s ease;}
+    .rj-feature-card__icon svg {width:19px;height:19px;}
+    .rj-feature-card:hover .rj-feature-card__icon {background:var(--rj-ink);color:#fff;}
+    .rj-feature-card__title {font-size:11px;letter-spacing:.04em;white-space:nowrap;}
+    .rj-feature-card__sub {max-width:20ch;margin-top:5px;font-size:11.5px;line-height:1.45;color:var(--rj-muted);}
+}
 .rj-usp__items {grid-template-columns:repeat(4,minmax(0,1fr));}
 
 @media(max-width:767px) {
